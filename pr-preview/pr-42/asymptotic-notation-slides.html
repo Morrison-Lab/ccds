@@ -264,7 +264,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-07 12:35:09 (PST)</p>
+  <p class="date">Last modified: 2026-12-07 12:43:53 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -273,16 +273,14 @@
 <section id="sec-asymptotic-bounds" class="slide level2" data-number="1">
 <h2><span class="header-section-number">1</span> Upper, lower and tight bounds</h2>
 <div id="rem-asymptotic-notation-in-mcs" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Where the notation is defined). </span></p>
-<span id="def-big-o"></span><span id="def-big-omega"></span><span id="def-big-theta"></span><span id="def-little-o"></span><span id="rem-big-o-equals-sign"></span>
-<p>These notes use the asymptotic notation that the <a href="https://morrison-lab.github.io/mcs/growth-rates.html">Growth Rates</a> page of <a href="https://morrison-lab.github.io/mcs/"><em>Math for Computer Science</em></a> defines:</p>
+<p><span class="proof-title"><em>Remark 1</em> (Where the notation is defined). </span><span id="def-big-o"></span><span id="def-big-omega"></span><span id="def-big-theta"></span><span id="def-little-o"></span><span id="rem-big-o-equals-sign"></span> These notes use the asymptotic notation that the <a href="https://morrison-lab.github.io/mcs/growth-rates.html">Growth Rates</a> page of <a href="https://morrison-lab.github.io/mcs/"><em>Math for Computer Science</em></a> defines. In each, a bound holds for every integer <span class="math inline">\(n\)</span> from some threshold <span class="math inline">\(N\)</span> on:</p>
 <ul>
-<li><a href="https://morrison-lab.github.io/mcs/growth-rates.html#def-big-o">big-O</a>, written <span class="math inline">\(f(n) = O(g(n))\)</span>: from some point on, <span class="math inline">\(f\)</span> is at most a constant multiple of <span class="math inline">\(g\)</span>;</li>
-<li><a href="https://morrison-lab.github.io/mcs/growth-rates.html#def-big-omega">big-Omega</a>, written <span class="math inline">\(f(n) = \Omega(g(n))\)</span>: from some point on, <span class="math inline">\(f\)</span> is at least a positive constant multiple of <span class="math inline">\(g\)</span>;</li>
+<li><a href="https://morrison-lab.github.io/mcs/growth-rates.html#def-big-o">big-O</a>, written <span class="math inline">\(f(n) = O(g(n))\)</span>: <span class="math inline">\(f\)</span> is at most a constant multiple of <span class="math inline">\(g\)</span>;</li>
+<li><a href="https://morrison-lab.github.io/mcs/growth-rates.html#def-big-omega">big-Omega</a>, written <span class="math inline">\(f(n) = \Omega(g(n))\)</span>: <span class="math inline">\(f\)</span> is at least a positive constant multiple of <span class="math inline">\(g\)</span>;</li>
 <li><a href="https://morrison-lab.github.io/mcs/growth-rates.html#def-big-theta">big-Theta</a>, written <span class="math inline">\(f(n) = \Theta(g(n))\)</span>: both of these at once;</li>
-<li><a href="https://morrison-lab.github.io/mcs/growth-rates.html#def-little-o">little-o</a>, written <span class="math inline">\(f(n) = o(g(n))\)</span>: from some point on, <span class="math inline">\(f\)</span> is at most any fixed fraction of <span class="math inline">\(g\)</span>, and we say that <span class="math inline">\(g\)</span> dominates <span class="math inline">\(f\)</span>.</li>
+<li><a href="https://morrison-lab.github.io/mcs/growth-rates.html#def-little-o">little-o</a>, written <span class="math inline">\(f(n) = o(g(n))\)</span>: <span class="math inline">\(f\)</span> is at most any fixed fraction of <span class="math inline">\(g\)</span>. Then we say that <span class="math inline">\(g\)</span> dominates <span class="math inline">\(f\)</span>.</li>
 </ul>
-<p>The equals sign in this notation <a href="https://morrison-lab.github.io/mcs/growth-rates.html#rem-big-o-equals-sign">is one-way</a>: <span class="math inline">\(n = O(n^2)\)</span> is true, but <span class="math inline">\(n^2 = O(n)\)</span> is false.</p>
+<p>The equals sign in this notation <a href="https://morrison-lab.github.io/mcs/growth-rates.html#rem-big-o-equals-sign">is one-way</a>. So <span class="math inline">\(n = O(n^2)\)</span> is true. But <span class="math inline">\(n^2 = O(n)\)</span> is false.</p>
 </div>
 </section>
 <section id="sec-asymptotic-examples" class="slide level2" data-number="2">
