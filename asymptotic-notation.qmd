@@ -18,29 +18,7 @@ ignoring constant factors and small inputs.
 
 ## Upper, lower and tight bounds {#sec-asymptotic-bounds}
 
-<!-- No slidebreak here: the heading shares its slide with the def-big-o div. -->
-
-{{< include cds/_subfiles/_def-big-o.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include cds/_subfiles/_def-big-omega.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include cds/_subfiles/_def-big-theta.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include cds/_subfiles/_rem-big-o-equals-sign.qmd >}}
-
-## Dominance {#sec-asymptotic-dominance}
-
-{{< include cds/_subfiles/_def-little-o.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include cds/_subfiles/_exm-cubic-dominates-quadratic.qmd >}}
+{{< include cds/_subfiles/_rem-asymptotic-notation-in-mcs.qmd >}}
 
 ## Examples {#sec-asymptotic-examples}
 

@@ -23,7 +23,7 @@ They are new.
 The pages written so far are:
 
 - [Asymptotic notation](asymptotic-notation.qmd):
-  big-O, big-Omega and big-Theta, and what it means for a computation to cost $O(D)$
+  where big-O, big-Omega and big-Theta are defined, and what it means for a computation to cost $O(D)$
 - [P and NP](p-and-np.qmd):
   decision problems, polynomial running time, and the classes P and NP
 - [Reductions and NP-completeness](reductions.qmd):
