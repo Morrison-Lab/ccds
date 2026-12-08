@@ -9,8 +9,8 @@ If $L \le_p L'$ (@def-reduction) and $L'$ is in
 ::: {.proof}
 
 Let $f$ be the reduction.
-A big-O bound holds from some $n_0$ on,
-and raising its constant to cover the finitely many lengths below $n_0$
+A big-O bound holds from some $N$ on,
+and raising its constant to cover the finitely many lengths below $N$
 turns it into a bound for every length.
 So there are constants $a, b \ge 1$ and $c, d \ge 0$ such that,
 on inputs of every length $n \ge 0$,

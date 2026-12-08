@@ -20,7 +20,7 @@ project:
 
 website:
   title: "Computational Complexity for Data Science"
-  site-url: https://morrison-lab.github.io/cds/
+  site-url: https://morrison-lab.github.io/ccds/
   description: "Computational complexity for data science courses"
   # https://quarto.org/docs/websites/website-llms.html --- use `llms-txt:`, not `llms:` (schema error)
   llms-txt: true
@@ -33,7 +33,7 @@ website:
   # Ctrl/Cmd-F (find in page) and Ctrl/Cmd-S (save). Keep only "/".
   search:
     keyboard-shortcut: ["/"]
-  repo-url: https://github.com/Morrison-Lab/cds
+  repo-url: https://github.com/Morrison-Lab/ccds
   repo-actions: [edit, issue, source]
   navbar:
     # The left-hand menus below mirror the sidebar's `contents` one-for-one
@@ -58,7 +58,7 @@ website:
           - kolmogorov-complexity.qmd
     right:
       - icon: github
-        href: https://github.com/Morrison-Lab/cds
+        href: https://github.com/Morrison-Lab/ccds
         aria-label: GitHub
   sidebar:
     # Topic pages in reading order, grouped into sections, each group

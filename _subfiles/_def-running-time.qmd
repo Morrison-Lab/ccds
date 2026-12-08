@@ -6,6 +6,6 @@ An algorithm **runs in time** $T(n)$
 if on every input $x$ it halts within $T(|x|)$ steps.
 It runs in **polynomial time**
 if it runs in time $T(n)$ with $T(n) = O(n^c)$ for some constant $c$,
-where $O$ is [big-O notation](asymptotic-notation.qmd#def-big-o).
+where $O$ is [big-O notation](https://morrison-lab.github.io/mcs/growth-rates.html#def-big-o).
 
 :::

@@ -22,7 +22,8 @@ simulate each other with at most a polynomial increase in
 [running time](p-and-np.qmd#def-running-time).
 It ends with the universal machine,
 one Turing machine that can run every other.
-The [asymptotic notation](asymptotic-notation.qmd) page defines the $\asymub{\cdot}$ notation used here.
+The $\asymub{\cdot}$ notation used here is
+[big-O notation](https://morrison-lab.github.io/mcs/growth-rates.html#def-big-o).
 
 ## Turing machines {#sec-turing-machines}
 

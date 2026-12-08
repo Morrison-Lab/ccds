@@ -1,9 +1,0 @@
-:::{#def-big-theta}
-#### Big-Theta notation
-
-For $f$ and $g$ as in @def-big-o,
-we write $f(n) = \Theta(g(n))$
-if both $f(n) = O(g(n))$ (@def-big-o) and $f(n) = \Omega(g(n))$ (@def-big-omega).
-Then $f$ and $g$ grow at the same rate, up to constant factors.
-
-:::
