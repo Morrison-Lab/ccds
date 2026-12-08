@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 23:20:49 (PST)
+Last modified: 2026-12-08 00:13:11 (PST)
 
 Shannon entropy measures the information in a random source: how many binary digits, on average, its outcomes need. Kolmogorov complexity measures the information in one string: the length of the shortest program that prints it. This page defines Kolmogorov complexity, shows that most strings cannot be compressed and that no program computes it, and shows that its expected value per symbol approaches the entropy. It builds on the [entropy](https://morrison-lab.github.io/ids/entropy.html) and [source coding](https://morrison-lab.github.io/ids/source-coding.html) pages in *Information Theory for Data Science*.
 
@@ -112,19 +112,19 @@ Shannon entropy measures the information in a random source: how many binary dig
 
 > **NOTE:**
 >
-> **Theorem 5 (Expected Kolmogorov complexity per symbol approaches the entropy)** Let $X_1, X_2, \ldots$ be independent copies of a random variable $X$ that takes values in a finite set $\mathcal{X}$, each value written as a different binary string of one fixed length, and let ${H\mathopen{}\left(X\right)\mathclose{}}$ be the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) of $X$ with base-2 logarithms. Write $X^n = (X_1, \ldots, X_n)$. There is a constant $c$, which depends on $\mathcal{X}$ and $U$ but not on $n$, such that, for every $n \ge 1$,
+> **Theorem 5 (Expected Kolmogorov complexity per symbol approaches the entropy)** Let $X_1, X_2, \ldots$ be independent copies of a random variable $X$ that takes values in a finite set $\mathcal{X}$, each value written as a different binary string of one fixed length, and let ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ be the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) of $X$ with base-2 logarithms. Write $X^n = (X_1, \ldots, X_n)$. There is a constant $c$, which depends on $\mathcal{X}$ and $U$ but not on $n$, such that, for every $n \ge 1$,
 >
-> $${H\mathopen{}\left(X\right)\mathclose{}}
+> $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}
 > \le \frac{1}{n} {\mathbb{E}\mathopen{}\left[{K\mathopen{}\left(X^n \mid n\right)\mathclose{}}\right]\mathclose{}}
-> \le {H\mathopen{}\left(X\right)\mathclose{}} + \frac{(\mathopen{}\left|\mathcal{X}\right|\mathclose{} - 1) \log_2 n}{n} + \frac{c}{n}.$$
+> \le {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + \frac{(\mathopen{}\left|\mathcal{X}\right|\mathclose{} - 1) \log_2 n}{n} + \frac{c}{n}.$$
 >
-> So $\frac{1}{n} {\mathbb{E}\mathopen{}\left[{K\mathopen{}\left(X^n \mid n\right)\mathclose{}}\right]\mathclose{}} \to {H\mathopen{}\left(X\right)\mathclose{}}$ as $n \to \infty$. This is Theorem 14.3.1 of Cover and Thomas ([2006](#ref-cover2006elements)).
+> So $\frac{1}{n} {\mathbb{E}\mathopen{}\left[{K\mathopen{}\left(X^n \mid n\right)\mathclose{}}\right]\mathclose{}} \to {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ as $n \to \infty$. This is Theorem 14.3.1 of Cover and Thomas ([2006](#ref-cover2006elements)).
 
 > **NOTE:**
 >
-> *Proof*. For the lower bound, send each outcome $x^n$ of $X^n$ to a shortest program that outputs it given $n$. Different outcomes get different programs, because a program determines its output, and no halting program is a prefix of another, so this is a prefix code for $X^n$, which makes it [uniquely decodable](https://morrison-lab.github.io/ids/source-coding.html#def-uniquely-decodable). Its [expected length](https://morrison-lab.github.io/ids/source-coding.html#def-expected-length) is ${\mathbb{E}\mathopen{}\left[{K\mathopen{}\left(X^n \mid n\right)\mathclose{}}\right]\mathclose{}}$. If $X$ takes only one value with positive probability, then ${H\mathopen{}\left(X\right)\mathclose{}} = 0$ and the lower bound holds trivially. Otherwise, $X^n$ also takes at least two values with positive probability, and part 1 of the [source coding theorem](https://morrison-lab.github.io/ids/source-coding.html#thm-source-coding) gives ${\mathbb{E}\mathopen{}\left[{K\mathopen{}\left(X^n \mid n\right)\mathclose{}}\right]\mathclose{}} \ge {H\mathopen{}\left(X^n\right)\mathclose{}}$. Applying the [chain rule for entropy](https://morrison-lab.github.io/ids/entropy.html#thm-entropy-chain-rule) $n - 1$ times, and using that conditioning on independent variables does not change entropy, gives ${H\mathopen{}\left(X^n\right)\mathclose{}} = n {H\mathopen{}\left(X\right)\mathclose{}}$. Dividing by $n$ gives the lower bound.
+> *Proof*. For the lower bound, send each outcome $x^n$ of $X^n$ to a shortest program that outputs it given $n$. Different outcomes get different programs, because a program determines its output, and no halting program is a prefix of another, so this is a prefix code for $X^n$, which makes it [uniquely decodable](https://morrison-lab.github.io/ids/source-coding.html#def-uniquely-decodable). Its [expected length](https://morrison-lab.github.io/ids/source-coding.html#def-expected-length) is ${\mathbb{E}\mathopen{}\left[{K\mathopen{}\left(X^n \mid n\right)\mathclose{}}\right]\mathclose{}}$. If $X$ takes only one value with positive probability, then ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = 0$ and the lower bound holds trivially. Otherwise, $X^n$ also takes at least two values with positive probability, and part 1 of the [source coding theorem](https://morrison-lab.github.io/ids/source-coding.html#thm-source-coding) gives ${\mathbb{E}\mathopen{}\left[{K\mathopen{}\left(X^n \mid n\right)\mathclose{}}\right]\mathclose{}} \ge {\mathbb{H}\mathopen{}\left(X^n\right)\mathclose{}}$. Applying the [chain rule for entropy](https://morrison-lab.github.io/ids/entropy.html#thm-entropy-chain-rule) $n - 1$ times, and using that conditioning on independent variables does not change entropy, gives ${\mathbb{H}\mathopen{}\left(X^n\right)\mathclose{}} = n {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$. Dividing by $n$ gives the lower bound.
 >
-> For the upper bound, Cover and Thomas ([2006, sec. 14.3](#ref-cover2006elements)) describe $x^n$ in two parts: first how many times each value in $\mathcal{X}$ occurs, which takes about $(\mathopen{}\left|\mathcal{X}\right|\mathclose{} - 1) \log_2 n$ digits, then which of the strings with those counts $x^n$ is, which takes about $n {H\mathopen{}\left(X\right)\mathclose{}}$ digits on average.
+> For the upper bound, Cover and Thomas ([2006, sec. 14.3](#ref-cover2006elements)) describe $x^n$ in two parts: first how many times each value in $\mathcal{X}$ occurs, which takes about $(\mathopen{}\left|\mathcal{X}\right|\mathclose{} - 1) \log_2 n$ digits, then which of the strings with those counts $x^n$ is, which takes about $n {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ digits on average.
 
 > **NOTE:**
 >
