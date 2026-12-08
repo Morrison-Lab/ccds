@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 22:58:57 (PST)
+Last modified: 2026-12-07 23:03:30 (PST)
 
 Shannon entropy measures the information in a random source: how many binary digits, on average, its outcomes need. Kolmogorov complexity measures the information in one string: the length of the shortest program that prints it. This page defines Kolmogorov complexity, shows that most strings cannot be compressed and that no program computes it, and shows that its expected value per symbol approaches the entropy. It builds on the [entropy](https://morrison-lab.github.io/ids/entropy.html) and [source coding](https://morrison-lab.github.io/ids/source-coding.html) pages in *Information Theory for Data Science*.
 
@@ -12,7 +12,7 @@ Shannon entropy measures the information in a random source: how many binary dig
 
 > **NOTE:**
 >
-> **Definition 1 (Kolmogorov complexity)** Fix a universal computer $U$: a Turing machine, or an interpreter for a programming language, that reads a program $p$, a finite string of binary digits, and either runs forever or halts and outputs a binary string $U(p)$. Assume no program on which $U$ halts is a proper prefix of another, as happens when $U$ reads its program one digit at a time and must itself decide where the program ends.
+> **Definition 1 (Kolmogorov complexity)** Fix a universal computer $U$: a [Turing machine](models-of-computation.llms.md#def-turing-machine), or an interpreter for a programming language, that reads a program $p$, a finite string of binary digits, and either runs forever or halts and outputs a binary string $U(p)$. Assume no program on which $U$ halts is a proper prefix of another, as happens when $U$ reads its program one digit at a time and must itself decide where the program ends.
 >
 > The **Kolmogorov complexity** of a binary string $x$ is the length of a shortest program that outputs $x$:
 >

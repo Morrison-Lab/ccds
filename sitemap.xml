@@ -2,42 +2,58 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://morrison-lab.github.io/cds/reductions.html</loc>
-    <lastmod>2026-12-08T06:58:57.519Z</lastmod>
+    <lastmod>2026-12-08T07:03:30.486Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/cds/reductions-slides.html</loc>
-    <lastmod>2026-12-08T06:58:57.519Z</lastmod>
+    <lastmod>2026-12-08T07:03:30.486Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/cds/kolmogorov-complexity.html</loc>
-    <lastmod>2026-12-08T06:58:57.519Z</lastmod>
+    <loc>https://morrison-lab.github.io/cds/models-of-computation.html</loc>
+    <lastmod>2026-12-08T07:03:30.486Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/cds/kolmogorov-complexity-slides.html</loc>
-    <lastmod>2026-12-08T06:58:57.519Z</lastmod>
-  </url>
-  <url>
-    <loc>https://morrison-lab.github.io/cds/asymptotic-notation.html</loc>
-    <lastmod>2026-12-08T06:58:57.518Z</lastmod>
-  </url>
-  <url>
-    <loc>https://morrison-lab.github.io/cds/asymptotic-notation-slides.html</loc>
-    <lastmod>2026-12-08T06:58:57.518Z</lastmod>
-  </url>
-  <url>
-    <loc>https://morrison-lab.github.io/cds/index-slides.html</loc>
-    <lastmod>2026-12-08T06:58:57.519Z</lastmod>
+    <loc>https://morrison-lab.github.io/cds/models-of-computation-slides.html</loc>
+    <lastmod>2026-12-08T07:03:30.486Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/cds/index.html</loc>
-    <lastmod>2026-12-08T06:58:57.519Z</lastmod>
+    <lastmod>2026-12-08T07:03:30.485Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/cds/index-slides.html</loc>
+    <lastmod>2026-12-08T07:03:30.485Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/cds/asymptotic-notation.html</loc>
+    <lastmod>2026-12-08T07:03:30.485Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/cds/asymptotic-notation-slides.html</loc>
+    <lastmod>2026-12-08T07:03:30.485Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/cds/computability-slides.html</loc>
+    <lastmod>2026-12-08T07:03:30.485Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/cds/computability.html</loc>
+    <lastmod>2026-12-08T07:03:30.485Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/cds/kolmogorov-complexity-slides.html</loc>
+    <lastmod>2026-12-08T07:03:30.485Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/cds/kolmogorov-complexity.html</loc>
+    <lastmod>2026-12-08T07:03:30.485Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/cds/p-and-np-slides.html</loc>
-    <lastmod>2026-12-08T06:58:57.519Z</lastmod>
+    <lastmod>2026-12-08T07:03:30.486Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/cds/p-and-np.html</loc>
-    <lastmod>2026-12-08T06:58:57.519Z</lastmod>
+    <lastmod>2026-12-08T07:03:30.486Z</lastmod>
   </url>
 </urlset>

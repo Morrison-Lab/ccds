@@ -39,6 +39,78 @@
    "external": false
   },
   {
+   "id": "cds/computability#def-decidable",
+   "site": "cds",
+   "page": "computability",
+   "div": "def-decidable",
+   "kind": "def",
+   "title": "Decidable problem",
+   "external": false
+  },
+  {
+   "id": "cds/computability#def-diagonal-problem",
+   "site": "cds",
+   "page": "computability",
+   "div": "def-diagonal-problem",
+   "kind": "def",
+   "title": "The diagonal problem",
+   "external": false
+  },
+  {
+   "id": "cds/computability#def-dtime",
+   "site": "cds",
+   "page": "computability",
+   "div": "def-dtime",
+   "kind": "def",
+   "title": "Time complexity class",
+   "external": false
+  },
+  {
+   "id": "cds/computability#def-halting-problem",
+   "site": "cds",
+   "page": "computability",
+   "div": "def-halting-problem",
+   "kind": "def",
+   "title": "The halting problem",
+   "external": false
+  },
+  {
+   "id": "cds/computability#thm-halting-undecidable",
+   "site": "cds",
+   "page": "computability",
+   "div": "thm-halting-undecidable",
+   "kind": "thm",
+   "title": "The halting problem is undecidable",
+   "external": false
+  },
+  {
+   "id": "cds/computability#thm-time-hierarchy",
+   "site": "cds",
+   "page": "computability",
+   "div": "thm-time-hierarchy",
+   "kind": "thm",
+   "title": "More time decides more problems",
+   "external": false
+  },
+  {
+   "id": "cds/computability#thm-time-hierarchy-general",
+   "site": "cds",
+   "page": "computability",
+   "div": "thm-time-hierarchy-general",
+   "kind": "thm",
+   "title": "The time hierarchy theorem",
+   "external": false
+  },
+  {
+   "id": "cds/computability#thm-uc-undecidable",
+   "site": "cds",
+   "page": "computability",
+   "div": "thm-uc-undecidable",
+   "kind": "thm",
+   "title": "The diagonal problem is undecidable",
+   "external": false
+  },
+  {
    "id": "cds/kolmogorov-complexity#def-conditional-kolmogorov-complexity",
    "site": "cds",
    "page": "kolmogorov-complexity",
@@ -99,6 +171,69 @@
    "div": "thm-kolmogorov-upper-bound",
    "kind": "thm",
    "title": "A string is never much more complex than its length",
+   "external": false
+  },
+  {
+   "id": "cds/models-of-computation#def-pair-encoding",
+   "site": "cds",
+   "page": "models-of-computation",
+   "div": "def-pair-encoding",
+   "kind": "def",
+   "title": "Pair encoding",
+   "external": false
+  },
+  {
+   "id": "cds/models-of-computation#def-time-constructible",
+   "site": "cds",
+   "page": "models-of-computation",
+   "div": "def-time-constructible",
+   "kind": "def",
+   "title": "Time-constructible function",
+   "external": false
+  },
+  {
+   "id": "cds/models-of-computation#def-tm-computes",
+   "site": "cds",
+   "page": "models-of-computation",
+   "div": "def-tm-computes",
+   "kind": "def",
+   "title": "Computing a function",
+   "external": false
+  },
+  {
+   "id": "cds/models-of-computation#def-tm-description",
+   "site": "cds",
+   "page": "models-of-computation",
+   "div": "def-tm-description",
+   "kind": "def",
+   "title": "Machines as strings",
+   "external": false
+  },
+  {
+   "id": "cds/models-of-computation#def-turing-machine",
+   "site": "cds",
+   "page": "models-of-computation",
+   "div": "def-turing-machine",
+   "kind": "def",
+   "title": "Turing machine",
+   "external": false
+  },
+  {
+   "id": "cds/models-of-computation#thm-tm-robustness",
+   "site": "cds",
+   "page": "models-of-computation",
+   "div": "thm-tm-robustness",
+   "kind": "thm",
+   "title": "The details of the model change running time only polynomially",
+   "external": false
+  },
+  {
+   "id": "cds/models-of-computation#thm-universal-tm",
+   "site": "cds",
+   "page": "models-of-computation",
+   "div": "thm-universal-tm",
+   "kind": "thm",
+   "title": "A universal Turing machine",
    "external": false
   },
   {
@@ -301,8 +436,100 @@
    "cds/asymptotic-notation#def-big-o"
   ],
   [
+   "cds/computability#def-decidable",
+   "cds/models-of-computation#def-tm-computes"
+  ],
+  [
+   "cds/computability#def-decidable",
+   "cds/models-of-computation#def-turing-machine"
+  ],
+  [
+   "cds/computability#def-decidable",
+   "cds/p-and-np#def-decision-problem"
+  ],
+  [
+   "cds/computability#def-diagonal-problem",
+   "cds/models-of-computation#def-tm-description"
+  ],
+  [
+   "cds/computability#def-diagonal-problem",
+   "cds/models-of-computation#def-turing-machine"
+  ],
+  [
+   "cds/computability#def-diagonal-problem",
+   "cds/p-and-np#def-decision-problem"
+  ],
+  [
+   "cds/computability#def-dtime",
+   "cds/asymptotic-notation#def-big-o"
+  ],
+  [
+   "cds/computability#def-dtime",
+   "cds/models-of-computation#def-tm-computes"
+  ],
+  [
+   "cds/computability#def-dtime",
+   "cds/models-of-computation#def-turing-machine"
+  ],
+  [
+   "cds/computability#def-dtime",
+   "cds/p-and-np#def-decision-problem"
+  ],
+  [
+   "cds/computability#def-dtime",
+   "cds/p-and-np#def-running-time"
+  ],
+  [
+   "cds/computability#def-halting-problem",
+   "cds/models-of-computation#def-pair-encoding"
+  ],
+  [
+   "cds/computability#def-halting-problem",
+   "cds/models-of-computation#def-tm-description"
+  ],
+  [
+   "cds/computability#def-halting-problem",
+   "cds/p-and-np#def-decision-problem"
+  ],
+  [
+   "cds/computability#thm-halting-undecidable",
+   "cds/computability#def-decidable"
+  ],
+  [
+   "cds/computability#thm-halting-undecidable",
+   "cds/computability#def-halting-problem"
+  ],
+  [
+   "cds/computability#thm-time-hierarchy",
+   "cds/computability#def-dtime"
+  ],
+  [
+   "cds/computability#thm-time-hierarchy-general",
+   "cds/asymptotic-notation#def-little-o"
+  ],
+  [
+   "cds/computability#thm-time-hierarchy-general",
+   "cds/computability#def-dtime"
+  ],
+  [
+   "cds/computability#thm-time-hierarchy-general",
+   "cds/models-of-computation#def-time-constructible"
+  ],
+  [
+   "cds/computability#thm-uc-undecidable",
+   "cds/computability#def-decidable"
+  ],
+  [
+   "cds/computability#thm-uc-undecidable",
+   "cds/computability#def-diagonal-problem"
+  ],
+  [
    "cds/kolmogorov-complexity#def-conditional-kolmogorov-complexity",
    "cds/kolmogorov-complexity#def-kolmogorov-complexity"
+  ],
+  [
+   "cds/kolmogorov-complexity#def-kolmogorov-complexity",
+   "cds/models-of-computation#def-turing-machine"
   ],
   [
    "cds/kolmogorov-complexity#thm-kolmogorov-entropy",
@@ -315,6 +542,50 @@
   [
    "cds/kolmogorov-complexity#thm-kolmogorov-invariance",
    "cds/kolmogorov-complexity#def-kolmogorov-complexity"
+  ],
+  [
+   "cds/models-of-computation#def-time-constructible",
+   "cds/models-of-computation#def-tm-computes"
+  ],
+  [
+   "cds/models-of-computation#def-time-constructible",
+   "cds/models-of-computation#def-turing-machine"
+  ],
+  [
+   "cds/models-of-computation#def-tm-computes",
+   "cds/models-of-computation#def-turing-machine"
+  ],
+  [
+   "cds/models-of-computation#def-tm-computes",
+   "cds/p-and-np#def-decision-problem"
+  ],
+  [
+   "cds/models-of-computation#def-tm-description",
+   "cds/models-of-computation#def-turing-machine"
+  ],
+  [
+   "cds/models-of-computation#thm-tm-robustness",
+   "cds/models-of-computation#def-time-constructible"
+  ],
+  [
+   "cds/models-of-computation#thm-tm-robustness",
+   "cds/models-of-computation#def-tm-computes"
+  ],
+  [
+   "cds/models-of-computation#thm-tm-robustness",
+   "cds/models-of-computation#def-turing-machine"
+  ],
+  [
+   "cds/models-of-computation#thm-universal-tm",
+   "cds/models-of-computation#def-pair-encoding"
+  ],
+  [
+   "cds/models-of-computation#thm-universal-tm",
+   "cds/models-of-computation#def-tm-description"
+  ],
+  [
+   "cds/models-of-computation#thm-universal-tm",
+   "cds/models-of-computation#def-turing-machine"
   ],
   [
    "cds/p-and-np#def-class-np",

@@ -264,7 +264,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-07 22:58:57 (PST)</p>
+  <p class="date">Last modified: 2026-12-07 23:03:30 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -274,7 +274,7 @@
 <h2><span class="header-section-number">1</span> Shortest descriptions</h2>
 <!-- No slidebreak here: the heading shares its slide with the def-kolmogorov-complexity div. -->
 <div id="def-kolmogorov-complexity" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Kolmogorov complexity)</strong></span> Fix a universal computer <span class="math inline">\(U\)</span>: a Turing machine, or an interpreter for a programming language, that reads a program <span class="math inline">\(p\)</span>, a finite string of binary digits, and either runs forever or halts and outputs a binary string <span class="math inline">\(U(p)\)</span>. Assume no program on which <span class="math inline">\(U\)</span> halts is a proper prefix of another, as happens when <span class="math inline">\(U\)</span> reads its program one digit at a time and must itself decide where the program ends.</p>
+<p><span class="theorem-title"><strong>Definition 1 (Kolmogorov complexity)</strong></span> Fix a universal computer <span class="math inline">\(U\)</span>: a <a href="./models-of-computation.html#def-turing-machine">Turing machine</a>, or an interpreter for a programming language, that reads a program <span class="math inline">\(p\)</span>, a finite string of binary digits, and either runs forever or halts and outputs a binary string <span class="math inline">\(U(p)\)</span>. Assume no program on which <span class="math inline">\(U\)</span> halts is a proper prefix of another, as happens when <span class="math inline">\(U\)</span> reads its program one digit at a time and must itself decide where the program ends.</p>
 <p>The <strong>Kolmogorov complexity</strong> of a binary string <span class="math inline">\(x\)</span> is the length of a shortest program that outputs <span class="math inline">\(x\)</span>:</p>
 <p><span class="math display">\[{K\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}\min {\mathopen{}\left\{{\mathopen{}\left|p\right|\mathclose{}} : U(p) = x\right\}\mathclose{}},\]</span></p>
 <p>where <span class="math inline">\({\mathopen{}\left|p\right|\mathclose{}}\)</span> is the number of digits in <span class="math inline">\(p\)</span>. This is the definition of <span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, sec. 14.2</a>)</span>.</p>
