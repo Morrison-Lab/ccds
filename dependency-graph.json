@@ -3,42 +3,6 @@
  "meaning": "edge [A, B] means A uses B: B is a prerequisite of A, A a postrequisite of B",
  "nodes": [
   {
-   "id": "cds/asymptotic-notation#def-big-o",
-   "site": "cds",
-   "page": "asymptotic-notation",
-   "div": "def-big-o",
-   "kind": "def",
-   "title": "Big-O notation",
-   "external": false
-  },
-  {
-   "id": "cds/asymptotic-notation#def-big-omega",
-   "site": "cds",
-   "page": "asymptotic-notation",
-   "div": "def-big-omega",
-   "kind": "def",
-   "title": "Big-Omega notation",
-   "external": false
-  },
-  {
-   "id": "cds/asymptotic-notation#def-big-theta",
-   "site": "cds",
-   "page": "asymptotic-notation",
-   "div": "def-big-theta",
-   "kind": "def",
-   "title": "Big-Theta notation",
-   "external": false
-  },
-  {
-   "id": "cds/asymptotic-notation#def-little-o",
-   "site": "cds",
-   "page": "asymptotic-notation",
-   "div": "def-little-o",
-   "kind": "def",
-   "title": "Little-o notation (dominates)",
-   "external": false
-  },
-  {
    "id": "cds/computability#def-decidable",
    "site": "cds",
    "page": "computability",
@@ -408,6 +372,26 @@
    "external": false
   },
   {
+   "id": "mcs/growth-rates#def-big-o",
+   "site": "mcs",
+   "page": "growth-rates",
+   "div": "def-big-o",
+   "kind": "def",
+   "title": "big o",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/growth-rates.html#def-big-o"
+  },
+  {
+   "id": "mcs/growth-rates#def-little-o",
+   "site": "mcs",
+   "page": "growth-rates",
+   "div": "def-little-o",
+   "kind": "def",
+   "title": "little o",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/growth-rates.html#def-little-o"
+  },
+  {
    "id": "pds/expectation#def-entropy",
    "site": "pds",
    "page": "expectation",
@@ -419,22 +403,6 @@
   }
  ],
  "edges": [
-  [
-   "cds/asymptotic-notation#def-big-omega",
-   "cds/asymptotic-notation#def-big-o"
-  ],
-  [
-   "cds/asymptotic-notation#def-big-theta",
-   "cds/asymptotic-notation#def-big-o"
-  ],
-  [
-   "cds/asymptotic-notation#def-big-theta",
-   "cds/asymptotic-notation#def-big-omega"
-  ],
-  [
-   "cds/asymptotic-notation#def-little-o",
-   "cds/asymptotic-notation#def-big-o"
-  ],
   [
    "cds/computability#def-decidable",
    "cds/models-of-computation#def-tm-computes"
@@ -461,10 +429,6 @@
   ],
   [
    "cds/computability#def-dtime",
-   "cds/asymptotic-notation#def-big-o"
-  ],
-  [
-   "cds/computability#def-dtime",
    "cds/models-of-computation#def-tm-computes"
   ],
   [
@@ -478,6 +442,10 @@
   [
    "cds/computability#def-dtime",
    "cds/p-and-np#def-running-time"
+  ],
+  [
+   "cds/computability#def-dtime",
+   "mcs/growth-rates#def-big-o"
   ],
   [
    "cds/computability#def-halting-problem",
@@ -505,15 +473,15 @@
   ],
   [
    "cds/computability#thm-time-hierarchy-general",
-   "cds/asymptotic-notation#def-little-o"
-  ],
-  [
-   "cds/computability#thm-time-hierarchy-general",
    "cds/computability#def-dtime"
   ],
   [
    "cds/computability#thm-time-hierarchy-general",
    "cds/models-of-computation#def-time-constructible"
+  ],
+  [
+   "cds/computability#thm-time-hierarchy-general",
+   "mcs/growth-rates#def-little-o"
   ],
   [
    "cds/computability#thm-uc-undecidable",
@@ -601,7 +569,7 @@
   ],
   [
    "cds/p-and-np#def-running-time",
-   "cds/asymptotic-notation#def-big-o"
+   "mcs/growth-rates#def-big-o"
   ],
   [
    "cds/p-and-np#thm-p-subset-np",

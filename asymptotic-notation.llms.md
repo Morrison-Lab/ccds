@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 23:03:30 (PST)
+Last modified: 2026-12-07 23:20:49 (PST)
 
 The cost of an algorithm depends on the size $n$ of its input. Asymptotic notation compares how two costs grow as $n$ grows, ignoring constant factors and small inputs.
 
@@ -12,55 +12,20 @@ The cost of an algorithm depends on the size $n$ of its input. Asymptotic notati
 
 > **NOTE:**
 >
-> **Definition 1 (Big-O notation)** Let $f$ and $g$ be functions from the positive integers to $[0, \infty)$. We write $f(n) = O(g(n))$ if there are a constant $c > 0$ and an integer $n_0$ such that
+> *Remark 1* (Where the notation is defined). These notes use the asymptotic notation that the [Growth Rates](https://morrison-lab.github.io/mcs/growth-rates.html) page of [*Math for Computer Science*](https://morrison-lab.github.io/mcs/) defines. In each, a bound holds for every integer $n$ from some threshold $N$ on:
 >
-> $$f(n) \le c \, g(n) \quad \text{for every } n \ge n_0.$$
+> - [big-O](https://morrison-lab.github.io/mcs/growth-rates.html#def-big-o), written $f(n) = O(g(n))$: $f$ is at most a constant multiple of $g$;
+> - [big-Omega](https://morrison-lab.github.io/mcs/growth-rates.html#def-big-omega), written $f(n) = \Omega(g(n))$: $f$ is at least a positive constant multiple of $g$;
+> - [big-Theta](https://morrison-lab.github.io/mcs/growth-rates.html#def-big-theta), written $f(n) = \Theta(g(n))$: both of these at once;
+> - [little-o](https://morrison-lab.github.io/mcs/growth-rates.html#def-little-o), written $f(n) = o(g(n))$: $f$ is at most any fixed fraction of $g$. Then we say that $g$ dominates $f$.
 >
-> That is, $f$ grows no faster than a constant multiple of $g$ once $n$ is large enough. This is the definition of Arora and Barak ([2009, sec. 0.3](#ref-arora2009computational)).
+> The equals sign in this notation [is one-way](https://morrison-lab.github.io/mcs/growth-rates.html#rem-big-o-equals-sign). So $n = O(n^2)$ is true. But $n^2 = O(n)$ is false.
+
+## 2 Examples
 
 > **NOTE:**
 >
-> **Definition 2 (Big-Omega notation)** For $f$ and $g$ as in [Definition 1](#def-big-o), we write $f(n) = \Omega(g(n))$ if there are a constant $c > 0$ and an integer $n_0$ such that
->
-> $$f(n) \ge c \, g(n) \quad \text{for every } n \ge n_0.$$
->
-> Dividing by $c$ shows that this holds exactly when $g(n) = O(f(n))$, with constant $1/c$.
-
-> **NOTE:**
->
-> **Definition 3 (Big-Theta notation)** For $f$ and $g$ as in [Definition 1](#def-big-o), we write $f(n) = \Theta(g(n))$ if both $f(n) = O(g(n))$ ([Definition 1](#def-big-o)) and $f(n) = \Omega(g(n))$ ([Definition 2](#def-big-omega)). Then $f$ and $g$ grow at the same rate, up to constant factors.
-
-> **NOTE:**
->
-> *Remark 1* (The equals sign is one-way). $O(g(n))$ stands for a set of functions, and $f(n) = O(g(n))$ says that $f$ belongs to it. So $n = O(n^2)$ is true, but $n^2 = O(n)$ is false, and the statement cannot be read from right to left. Cormen et al. ([2009, sec. 3.1](#ref-cormen2009introduction)) reads the notation this way.
-
-## 2 Dominance
-
-> **NOTE:**
->
-> **Definition 4 (Little-o notation (dominates))** Let $f$ and $g$ be functions from the positive integers to $[0, \infty)$ with $g(n) > 0$ for every $n$. We write $f(n) = o(g(n))$ if, for every constant $\varepsilon> 0$, there is an integer $n_0$ such that
->
-> $$f(n) \le \varepsilon\, g(n) \quad \text{for every } n \ge n_0.$$
->
-> That is, $f$ is eventually smaller than any fixed fraction of $g$, which is the strict counterpart of [Definition 1](#def-big-o). In this case we also say that $g(n)$ **dominates** $f(n)$.
-
-> **NOTE:**
->
-> **Example 1**  
->
-> #### A cubic dominates a quadratic
->
-> Let $f(n) = n^2$ and $g(n) = n^3$. Let $\varepsilon> 0$. Choose an integer $n_0 \ge 1/\varepsilon$. For every $n \ge n_0$ we have $1/n \le 1/n_0 \le \varepsilon$, so
->
-> $$f(n) = n^2 = \frac{1}{n} \, n^3 \le \varepsilon\, n^3 = \varepsilon\, g(n).$$
->
-> Hence $n^2 = o(n^3)$ by [Definition 4](#def-little-o), so $n^3$ dominates $n^2$.
-
-## 3 Examples
-
-> **NOTE:**
->
-> **Example 2 (A quadratic is** $O(n^2)$ but not $O(n)$) Let $f(n) = 3n^2 + 5n$.
+> **Example 1 (A quadratic is** $O(n^2)$ but not $O(n)$) Let $f(n) = 3n^2 + 5n$.
 >
 > For $n \ge 5$, we have $5n \le n \cdot n = n^2$, so
 >
@@ -71,22 +36,18 @@ The cost of an algorithm depends on the size $n$ of its input. Asymptotic notati
 > &= 4n^2.
 > \end{aligned}$$
 >
-> So $f(n) = O(n^2)$, with $c = 4$ and $n_0 = 5$ in [Definition 1](#def-big-o). Since $f(n) \ge 3n^2$ for every $n$, also $f(n) = \Omega(n^2)$ ([Definition 2](#def-big-omega)), and so $f(n) = \Theta(n^2)$ ([Definition 3](#def-big-theta)).
+> So $f(n) = O(n^2)$, with $c = 4$ and $N = 5$ in the definition of [big-O](https://morrison-lab.github.io/mcs/growth-rates.html#def-big-o). Since $f(n) \ge 3n^2$ for every $n$, also $f(n) = \Omega(n^2)$ ([big-Omega](https://morrison-lab.github.io/mcs/growth-rates.html#def-big-omega)), and so $f(n) = \Theta(n^2)$ ([big-Theta](https://morrison-lab.github.io/mcs/growth-rates.html#def-big-theta)).
 >
-> But $f(n)$ is not $O(n)$. If it were, there would be $c > 0$ and $n_0$ with $3n^2 + 5n \le c \, n$ for every $n \ge n_0$. Dividing both sides by $n > 0$ gives $3n + 5 \le c$ for every $n \ge n_0$, which fails for any $n$ larger than both $n_0$ and $(c - 5)/3$.
+> But $f(n)$ is not $O(n)$. If it were, there would be $c > 0$ and $N$ with $3n^2 + 5n \le c \, n$ for every $n \ge N$. Dividing both sides by $n > 0$ gives $3n + 5 \le c$ for every $n \ge N$, which fails for any $n$ larger than both $N$ and $(c - 5)/3$.
 
 > **NOTE:**
 >
-> **Example 3 (Counting the operations in an inner product)** The inner product of two vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\in \mathbb{R}^D$ is
+> **Example 2 (Counting the operations in an inner product)** The inner product of two vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\in \mathbb{R}^D$ is
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^\top \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}= x_1 z_1 + x_2 z_2 + \cdots + x_D z_D.$$
 >
-> Computing it takes $D$ multiplications, one for each product $x_d z_d$, and $D - 1$ additions to sum the $D$ products: $2D - 1$ arithmetic operations in all. Since $2D - 1 \le 2D$ for every $D \ge 1$, the cost is $O(D)$, with $D$ in the role of $n$, $c = 2$ and $n_0 = 1$ in [Definition 1](#def-big-o). Since $2D - 1 \ge D$ for every $D \ge 1$, it is also $\Omega(D)$ ([Definition 2](#def-big-omega)), so it is $\Theta(D)$ ([Definition 3](#def-big-theta)). When a machine learning text says an inner product “costs $O(D)$”, it means this count of operations, up to a constant factor.
+> Computing it takes $D$ multiplications, one for each product $x_d z_d$, and $D - 1$ additions to sum the $D$ products: $2D - 1$ arithmetic operations in all. Since $2D - 1 \le 2D$ for every $D \ge 1$, the cost is $O(D)$, with $D$ in the role of $n$, $c = 2$ and $N = 1$ in the definition of [big-O](https://morrison-lab.github.io/mcs/growth-rates.html#def-big-o). Since $2D - 1 \ge D$ for every $D \ge 1$, it is also $\Omega(D)$ ([big-Omega](https://morrison-lab.github.io/mcs/growth-rates.html#def-big-omega)), so it is $\Theta(D)$ ([big-Theta](https://morrison-lab.github.io/mcs/growth-rates.html#def-big-theta)). When a machine learning text says an inner product “costs $O(D)$”, it means this count of operations, up to a constant factor.
 
 ## References
-
-Arora, Sanjeev, and Boaz Barak. 2009. *Computational Complexity: A Modern Approach*. Cambridge University Press. <https://doi.org/10.1017/CBO9780511804090>.
-
-Cormen, Thomas H., Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein. 2009. *Introduction to Algorithms*. 3rd ed. MIT Press.
 
 Back to top

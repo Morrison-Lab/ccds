@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 23:03:30 (PST)
+Last modified: 2026-12-07 23:20:49 (PST)
 
 Some problems have fast algorithms; for others, the best known algorithms take time that grows exponentially with the size of the input. This page defines the class P of problems with fast algorithms, and the class NP of problems whose yes answers can be checked fast, measuring speed with [asymptotic notation](asymptotic-notation.llms.md).
 
@@ -16,7 +16,7 @@ Some problems have fast algorithms; for others, the best known algorithms take t
 
 > **NOTE:**
 >
-> **Definition 2 (Running time)** Let $T$ be a function from the nonnegative integers to the nonnegative integers. An algorithm **runs in time** $T(n)$ if on every input $x$ it halts within $T(|x|)$ steps. It runs in **polynomial time** if it runs in time $T(n)$ with $T(n) = O(n^c)$ for some constant $c$, where $O$ is [big-O notation](asymptotic-notation.llms.md#def-big-o).
+> **Definition 2 (Running time)** Let $T$ be a function from the nonnegative integers to the nonnegative integers. An algorithm **runs in time** $T(n)$ if on every input $x$ it halts within $T(|x|)$ steps. It runs in **polynomial time** if it runs in time $T(n)$ with $T(n) = O(n^c)$ for some constant $c$, where $O$ is [big-O notation](https://morrison-lab.github.io/mcs/growth-rates.html#def-big-o).
 
 ## 2 The class P
 

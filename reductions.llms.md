@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 23:03:30 (PST)
+Last modified: 2026-12-07 23:20:49 (PST)
 
 A reduction turns every question about one problem into a question about another, so that a fast algorithm for the second gives one for the first. Reductions compare the difficulty of the problems in [NP](p-and-np.llms.md#def-class-np), and single out the hardest of them.
 
@@ -24,7 +24,7 @@ A reduction turns every question about one problem into a question about another
 
 > **NOTE:**
 >
-> *Proof*. Let $f$ be the reduction. A big-O bound holds from some $n_0$ on, and raising its constant to cover the finitely many lengths below $n_0$ turns it into a bound for every length. So there are constants $a, b \ge 1$ and $c, d \ge 0$ such that, on inputs of every length $n \ge 0$, computing $f$ takes at most $a (n + 1)^{c}$ steps, and some algorithm decides $L'$ within $b (n + 1)^{d}$ steps.
+> *Proof*. Let $f$ be the reduction. A big-O bound holds from some $N$ on, and raising its constant to cover the finitely many lengths below $N$ turns it into a bound for every length. So there are constants $a, b \ge 1$ and $c, d \ge 0$ such that, on inputs of every length $n \ge 0$, computing $f$ takes at most $a (n + 1)^{c}$ steps, and some algorithm decides $L'$ within $b (n + 1)^{d}$ steps.
 >
 > On input $x$ of length $n$, compute $f(x)$ and then decide whether $f(x) \in L'$. The answer is correct because $x \in L$ exactly when $f(x) \in L'$.
 >

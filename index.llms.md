@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 23:03:30 (PST)
+Last modified: 2026-12-07 23:20:49 (PST)
 
 ## Welcome
 
@@ -12,7 +12,7 @@ Computational complexity asks how much time, memory or randomness a problem need
 
 These notes collect the computational complexity that data science courses use. They are new. The pages written so far are:
 
-- [Asymptotic notation](asymptotic-notation.llms.md): big-O, big-Omega and big-Theta, and what it means for a computation to cost $O(D)$
+- [Asymptotic notation](asymptotic-notation.llms.md): links to the definitions of big-O, big-Omega and big-Theta, and what it means for a computation to cost $O(D)$
 - [Models of computation](models-of-computation.llms.md): [Turing machines](models-of-computation.llms.md#def-turing-machine), why the details of the model hardly matter, and the universal machine that runs every other machine
 - [Computability](computability.llms.md): problems that no algorithm [decides](models-of-computation.llms.md#def-tm-computes), such as the [halting problem](computability.llms.md#def-halting-problem), and the theorem that more time decides more problems
 - [P and NP](p-and-np.llms.md): decision problems, polynomial running time, and the classes P and NP
