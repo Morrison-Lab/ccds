@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 22:59:23 (PST)
+Last modified: 2026-12-07 23:07:01 (PST)
 
 Some problems have fast algorithms; for others, the best known algorithms take time that grows exponentially with the size of the input. This page defines the class P of problems with fast algorithms, and the class NP of problems whose yes answers can be checked fast, measuring speed with [asymptotic notation](asymptotic-notation.llms.md).
 
@@ -26,7 +26,7 @@ Some problems have fast algorithms; for others, the best known algorithms take t
 
 > **NOTE:**
 >
-> *Remark 1* (What counts as an algorithm and a step). Arora and Barak ([2009, chap. 1](#ref-arora2009computational)) make “algorithm” precise as a Turing machine, and count one step as one move of the machine. These notes have not yet defined Turing machines, so read “algorithm” as any program for an ordinary computer, with one step per basic operation on a bounded number of bits. The two models can simulate each other with at most a polynomial increase in running time ([Arora and Barak 2009, chap. 1](#ref-arora2009computational)), so they agree on which problems are in P.
+> *Remark 1* (What counts as an algorithm and a step). Arora and Barak ([2009, chap. 1](#ref-arora2009computational)) make “algorithm” precise as a [Turing machine](models-of-computation.llms.md#def-turing-machine), and count one step as one move of the machine. Read “algorithm” either way: as a Turing machine, or as any program for an ordinary computer, with one step per basic operation on a bounded number of bits. The two models can simulate each other with at most a polynomial increase in running time ([Arora and Barak 2009, chap. 1](#ref-arora2009computational)), so they agree on which problems are in P.
 
 > **NOTE:**
 >

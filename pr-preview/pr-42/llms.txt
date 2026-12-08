@@ -5,7 +5,9 @@
 ## Pages
 
 - [Reductions and NP-completeness](https://morrison-lab.github.io/ccds/reductions.llms.md)
-- [Kolmogorov complexity](https://morrison-lab.github.io/ccds/kolmogorov-complexity.llms.md)
-- [Asymptotic notation](https://morrison-lab.github.io/ccds/asymptotic-notation.llms.md)
+- [Models of computation](https://morrison-lab.github.io/ccds/models-of-computation.llms.md)
 - [Computational Complexity for Data Science](https://morrison-lab.github.io/ccds/index.llms.md)
+- [Asymptotic notation](https://morrison-lab.github.io/ccds/asymptotic-notation.llms.md)
+- [Computability](https://morrison-lab.github.io/ccds/computability.llms.md)
+- [Kolmogorov complexity](https://morrison-lab.github.io/ccds/kolmogorov-complexity.llms.md)
 - [P and NP](https://morrison-lab.github.io/ccds/p-and-np.llms.md)
