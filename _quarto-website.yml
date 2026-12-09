@@ -205,6 +205,12 @@ format:
     number-depth: 3
     df-print: paged
   docx:
+    filters:
+      # Word's math converter cannot read the tilde-under that \vecf draws
+      # with \smash, so it prints the raw TeX and warns "Could not convert TeX
+      # math". This rewrites each vector to \tilde{...} in Word only; HTML,
+      # slides and PDF keep the tilde-under.
+      - latex-macros/docx-vecf.lua
     number-sections: true
     number-depth: 3
     df-print: tibble
