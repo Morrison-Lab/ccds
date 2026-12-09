@@ -3,7 +3,7 @@
 
 Let $f$ and $g$ be [time-constructible functions](models-of-computation.qmd#def-time-constructible)
 with $f(n) \log_2 f(n) = o(g(n))$
-([little-o notation](https://morrison-lab.github.io/mcs/growth-rates.html#def-little-o)).
+([little-o notation](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-little-o)).
 Then the [time complexity class](#def-dtime) $\text{DTIME}(f(n))$
 is a proper subset of $\text{DTIME}(g(n))$
 [@arora2009computational, section 3.1].
