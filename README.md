@@ -1,11 +1,11 @@
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# cds (Computational Complexity for Data Science)
+# ccds (Computational Complexity for Data Science)
 
 <!-- badges: start -->
 <!-- badges: end -->
 
-`cds` collects the computational complexity that data science courses use,
+`ccds` collects the computational complexity that data science courses use,
 as [Quarto](https://quarto.org/) fragments.
 It renders on its own as a website,
 and course sites link to its pages by URL.
@@ -13,8 +13,8 @@ and course sites link to its pages by URL.
 ## Using these notes in another site
 
 Link to the pages by URL.
-A host site that keeps a copy of this repository at its root, named `cds`,
-can also include fragments with paths that start with `cds/`.
+A host site that keeps a copy of this repository at its root, named `ccds`,
+can also include fragments with paths that start with `ccds/`.
 
 Quarto resolves `@id` cross-references only within one rendered page,
 so a host site that links to a result here

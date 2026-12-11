@@ -2,7 +2,7 @@ project:
   type: website
   output-dir: _site
   # Writes dependency-graph.json: the prerequisite graph of the definitions and results (#15).
-  pre-render: python3 tools/build_dependency_graph.py --pages . --site cds --out dependency-graph.json
+  pre-render: python3 tools/build_dependency_graph.py --pages . --site ccds --out dependency-graph.json
   resources:
     - dependency-graph.js
     - dependency-graph.json
@@ -16,7 +16,7 @@ project:
     # directly: macros-table.qmd uses DT::datatable() (an HTML widget) that
     # errors when the project also renders to PDF.
     - "!latex-macros/"
-    - "!cds/"
+    - "!ccds/"
 
 website:
   title: "Computational Complexity for Data Science"
