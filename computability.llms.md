@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 10:50:56 (PST)
+Last modified: 2026-12-11 10:57:04 (PST)
 
 Some problems have no algorithm at all, however much time is allowed. No [Turing machine](models-of-computation.llms.md#def-turing-machine) [decides](models-of-computation.llms.md#def-tm-computes) whether a program [halts](models-of-computation.llms.md#def-turing-machine). The proof uses an argument called diagonalization, and the same argument shows that more time lets machines decide more problems. These results build on the [models of computation](models-of-computation.llms.md) page, which defines Turing machines, their [descriptions](models-of-computation.llms.md#def-tm-description) as strings, and the universal machine.
 
@@ -16,7 +16,7 @@ Some problems have no algorithm at all, however much time is allowed. No [Turing
 
 > **NOTE:**
 >
-> **Example 1 (Decidable problems from P and NP)** The palindromes are [decidable](#def-decidable), because the machine of [the palindrome example](models-of-computation.llms.md#exm-palindrome-machine) [decides](models-of-computation.llms.md#def-tm-computes) them. [INDSET](p-and-np.llms.md#def-indset) is decidable too, even though no [polynomial-time](p-and-np.llms.md#def-running-time) algorithm for it is known. It is in [NP](p-and-np.llms.md#def-class-np), whose definition gives a verifier and a certificate length $q({\mathopen{}\left|x\right|\mathclose{}})$. A machine can run the verifier on each of the $2^{q({\mathopen{}\left|x\right|\mathclose{}})}$ possible certificates in turn, and accept if any certificate passes. That search takes exponential time, but it always [halts](models-of-computation.llms.md#def-turing-machine). Decidability asks only whether a machine that always halts exists, not how long it takes.
+> **Example 1 (Decidable problems from P and NP)** The palindromes are [decidable](#def-decidable), because the machine of [the palindrome example](models-of-computation.llms.md#exm-palindrome-machine) [decides](models-of-computation.llms.md#def-tm-computes) them. [INDSET](p-and-np.llms.md#def-indset) is decidable too, even though no [polynomial-time](p-and-np.llms.md#def-runs-in-time) algorithm for it is known. It is in [NP](p-and-np.llms.md#def-class-np), whose definition gives a verifier and a certificate length $q({\mathopen{}\left|x\right|\mathclose{}})$. A machine can run the verifier on each of the $2^{q({\mathopen{}\left|x\right|\mathclose{}})}$ possible certificates in turn, and accept if any certificate passes. That search takes exponential time, but it always [halts](models-of-computation.llms.md#def-turing-machine). Decidability asks only whether a machine that always halts exists, not how long it takes.
 
 ## 2 An undecidable problem
 
@@ -85,11 +85,11 @@ Some problems have no algorithm at all, however much time is allowed. No [Turing
 
 > **NOTE:**
 >
-> **Definition 4 (Time complexity class)** Let $T$ be a function from the nonnegative integers to the nonnegative real numbers. The class $\text{DTIME}(T(n))$ is the set of [decision problems](p-and-np.llms.md#def-decision-problem) $L$ such that some [Turing machine](models-of-computation.llms.md#def-turing-machine) [decides](models-of-computation.llms.md#def-tm-computes) $L$ and [runs in time](p-and-np.llms.md#def-running-time) $T'(n)$ for some function $T'$ with $T'(n) = {O\mathopen{}\left(T(n)\right)\mathclose{}}$ ([big-O notation](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o)) (adapted from [Arora and Barak 2009, sec. 1.6](#ref-arora2009computational)).
+> **Definition 4 (Time complexity class)** Let $T$ be a function from the nonnegative integers to the nonnegative real numbers. The class $\text{DTIME}(T(n))$ is the set of [decision problems](p-and-np.llms.md#def-decision-problem) $L$ such that some [Turing machine](models-of-computation.llms.md#def-turing-machine) [decides](models-of-computation.llms.md#def-tm-computes) $L$ and [runs in time](p-and-np.llms.md#def-runs-in-time) $T'(n)$ for some function $T'$ with $T'(n) = {O\mathopen{}\left(T(n)\right)\mathclose{}}$ ([big-O notation](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o)) (adapted from [Arora and Barak 2009, sec. 1.6](#ref-arora2009computational)).
 
 > **NOTE:**
 >
-> **Example 4 (Palindromes and the class P)** The [palindrome machine](models-of-computation.llms.md#exm-palindromes-linear-time) [runs in time](p-and-np.llms.md#def-running-time) $3n + 4$, which is at most $7n$ for every $n \ge 1$ and so is ${O\mathopen{}\left(n\right)\mathclose{}}$, so PAL is in $\text{DTIME}(n)$ ([time complexity class](#def-dtime)). [The class P](p-and-np.llms.md#def-class-p) is the union of $\text{DTIME}(n^c)$ over all constants $c \ge 1$.
+> **Example 4 (Palindromes and the class P)** The [palindrome machine](models-of-computation.llms.md#exm-palindromes-linear-time) [runs in time](p-and-np.llms.md#def-runs-in-time) $3n + 4$, which is at most $7n$ for every $n \ge 1$ and so is ${O\mathopen{}\left(n\right)\mathclose{}}$, so PAL is in $\text{DTIME}(n)$ ([time complexity class](#def-dtime)). [The class P](p-and-np.llms.md#def-class-p) is the union of $\text{DTIME}(n^c)$ over all constants $c \ge 1$.
 
 > **NOTE:**
 >

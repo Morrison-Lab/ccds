@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 10:50:56 (PST)
+Last modified: 2026-12-11 10:57:04 (PST)
 
 Some problems have fast algorithms; for others, the best known algorithms take time that grows exponentially with the size of the input. This page defines the class P of problems with fast algorithms, and the class NP of problems whose yes answers can be checked fast, measuring speed with [asymptotic notation](asymptotic-notation.llms.md).
 
@@ -16,13 +16,13 @@ Some problems have fast algorithms; for others, the best known algorithms take t
 
 > **NOTE:**
 >
-> **Definition 2 (Running time)** Let $T$ be a function from the nonnegative integers to the nonnegative integers. An algorithm **runs in time** $T(n)$ if on every input $x$ it halts within $T(|x|)$ steps. It runs in **polynomial time** if it runs in time $T(n)$ with $T(n) = O(n^c)$ for some constant $c$, where $O$ is [big-O notation](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o).
+> **Definition 2 (Runs in time** $T(n)$, polynomial time) Let $T$ be a function from the nonnegative integers to the nonnegative integers. An algorithm **runs in time** $T(n)$ if its [running time](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time) is at most $T(n)$ for every $n$, that is, if on every input $x$ it halts within $T(|x|)$ steps. It runs in **polynomial time** if it runs in time $T(n)$ with $T(n) = O(n^c)$ for some constant $c$, where $O$ is [big-O notation](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o).
 
 ## 2 The class P
 
 > **NOTE:**
 >
-> **Definition 3 (The class P)** **P** is the set of [decision problems](#def-decision-problem) that some algorithm decides in [polynomial time](#def-running-time) ([Arora and Barak 2009, sec. 1.6](#ref-arora2009computational)).
+> **Definition 3 (The class P)** **P** is the set of [decision problems](#def-decision-problem) that some algorithm decides in [polynomial time](#def-runs-in-time) ([Arora and Barak 2009, sec. 1.6](#ref-arora2009computational)).
 
 > **NOTE:**
 >

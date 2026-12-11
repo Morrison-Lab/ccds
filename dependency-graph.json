@@ -246,12 +246,12 @@
    "external": false
   },
   {
-   "id": "cds/p-and-np#def-running-time",
+   "id": "cds/p-and-np#def-runs-in-time",
    "site": "cds",
    "page": "p-and-np",
-   "div": "def-running-time",
+   "div": "def-runs-in-time",
    "kind": "def",
-   "title": "Running time",
+   "title": "Runs in time $T(n)$, polynomial time",
    "external": false
   },
   {
@@ -421,7 +421,7 @@
   ],
   [
    "cds/computability#def-dtime",
-   "cds/p-and-np#def-running-time"
+   "cds/p-and-np#def-runs-in-time"
   ],
   [
    "cds/computability#def-halting-problem",
@@ -537,7 +537,7 @@
   ],
   [
    "cds/p-and-np#def-class-p",
-   "cds/p-and-np#def-running-time"
+   "cds/p-and-np#def-runs-in-time"
   ],
   [
    "cds/p-and-np#thm-p-subset-np",
@@ -561,7 +561,7 @@
   ],
   [
    "cds/reductions#def-reduction",
-   "cds/p-and-np#def-running-time"
+   "cds/p-and-np#def-runs-in-time"
   ],
   [
    "cds/reductions#thm-cook-levin",

@@ -264,7 +264,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-11 10:50:56 (PST)</p>
+  <p class="date">Last modified: 2026-12-11 10:57:04 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -279,15 +279,16 @@
 </section>
 <section class="slide level2">
 
-<div id="def-running-time" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Running time)</strong></span> Let <span class="math inline">\(T\)</span> be a function from the nonnegative integers to the nonnegative integers. An algorithm <strong>runs in time</strong> <span class="math inline">\(T(n)\)</span> if on every input <span class="math inline">\(x\)</span> it halts within <span class="math inline">\(T(|x|)\)</span> steps. It runs in <strong>polynomial time</strong> if it runs in time <span class="math inline">\(T(n)\)</span> with <span class="math inline">\(T(n) = O(n^c)\)</span> for some constant <span class="math inline">\(c\)</span>, where <span class="math inline">\(O\)</span> is <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o">big-O notation</a>.</p>
+<p><span id="def-running-time"></span></p>
+<div id="def-runs-in-time" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (Runs in time <span class="math inline">\(T(n)\)</span>, polynomial time)</strong></span> Let <span class="math inline">\(T\)</span> be a function from the nonnegative integers to the nonnegative integers. An algorithm <strong>runs in time</strong> <span class="math inline">\(T(n)\)</span> if its <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time">running time</a> is at most <span class="math inline">\(T(n)\)</span> for every <span class="math inline">\(n\)</span>, that is, if on every input <span class="math inline">\(x\)</span> it halts within <span class="math inline">\(T(|x|)\)</span> steps. It runs in <strong>polynomial time</strong> if it runs in time <span class="math inline">\(T(n)\)</span> with <span class="math inline">\(T(n) = O(n^c)\)</span> for some constant <span class="math inline">\(c\)</span>, where <span class="math inline">\(O\)</span> is <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o">big-O notation</a>.</p>
 </div>
 </section>
 <section id="sec-class-p" class="slide level2" data-number="2">
 <h2><span class="header-section-number">2</span> The class P</h2>
 <!-- No slidebreak here: the heading shares its slide with the def-class-p div. -->
 <div id="def-class-p" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (The class P)</strong></span> <strong>P</strong> is the set of <a href="#/def-decision-problem">decision problems</a> that some algorithm decides in <a href="#/def-running-time">polynomial time</a> <span class="citation" data-cites="arora2009computational">(<a href="#/references" role="doc-biblioref" onclick="">Arora and Barak 2009, sec. 1.6</a>)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 3 (The class P)</strong></span> <strong>P</strong> is the set of <a href="#/def-decision-problem">decision problems</a> that some algorithm decides in <a href="#/def-runs-in-time">polynomial time</a> <span class="citation" data-cites="arora2009computational">(<a href="#/references" role="doc-biblioref" onclick="">Arora and Barak 2009, sec. 1.6</a>)</span>.</p>
 </div>
 </section>
 <section class="slide level2">

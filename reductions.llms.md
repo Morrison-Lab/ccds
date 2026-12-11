@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 10:50:56 (PST)
+Last modified: 2026-12-11 10:57:04 (PST)
 
 A reduction turns every question about one problem into a question about another, so that a fast algorithm for the second gives one for the first. Reductions compare the difficulty of the problems in [NP](p-and-np.llms.md#def-class-np), and single out the hardest of them.
 
@@ -12,7 +12,7 @@ A reduction turns every question about one problem into a question about another
 
 > **NOTE:**
 >
-> **Definition 1 (Polynomial-time reduction)** A [decision problem](p-and-np.llms.md#def-decision-problem) $L$ **reduces in polynomial time** to a decision problem $L'$, written $L \le_p L'$, if there is a function $f \colon \{0, 1\}^* \to \{0, 1\}^*$, computable in [polynomial time](p-and-np.llms.md#def-running-time), such that for every $x \in \{0, 1\}^*$,
+> **Definition 1 (Polynomial-time reduction)** A [decision problem](p-and-np.llms.md#def-decision-problem) $L$ **reduces in polynomial time** to a decision problem $L'$, written $L \le_p L'$, if there is a function $f \colon \{0, 1\}^* \to \{0, 1\}^*$, computable in [polynomial time](p-and-np.llms.md#def-runs-in-time), such that for every $x \in \{0, 1\}^*$,
 >
 > $$x \in L \quad \text{if and only if} \quad f(x) \in L'$$
 >

@@ -4,9 +4,9 @@ Code
 
 Published
 
-Last modified: 2026-12-11 10:50:56 (PST)
+Last modified: 2026-12-11 10:57:04 (PST)
 
-To say that a problem needs a certain number of steps, we must first fix what a step is. This page defines the [Turing machine](#def-turing-machine), the model of computation that complexity theory uses, and shows why the choice of model hardly matters: the variants of the model, and ordinary computers, simulate each other with at most a polynomial increase in [running time](p-and-np.llms.md#def-running-time). It ends with the universal machine, one Turing machine that can run every other. The ${O\mathopen{}\left(\cdot\right)\mathclose{}}$ notation used here is [big-O notation](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o).
+To say that a problem needs a certain number of steps, we must first fix what a step is. This page defines the [Turing machine](#def-turing-machine), the model of computation that complexity theory uses, and shows why the choice of model hardly matters: the variants of the model, and ordinary computers, simulate each other with at most a polynomial increase in [running time](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time). It ends with the universal machine, one Turing machine that can run every other. The ${O\mathopen{}\left(\cdot\right)\mathclose{}}$ notation used here is [big-O notation](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o).
 
 ## 1 Turing machines
 
@@ -39,11 +39,11 @@ To say that a problem needs a certain number of steps, we must first fix what a 
 
 > **NOTE:**
 >
-> **Example 2 (Palindromes in linear time)** Let PAL be the [decision problem](p-and-np.llms.md#def-decision-problem) whose yes inputs are the palindromes. The machine of [Example 1](#exm-palindrome-machine) [computes](#def-tm-computes) the function that is $1$ on palindromes and $0$ on other strings, so it [decides](#def-tm-computes) PAL. On an input of length $n$, the copy phase takes $n + 1$ steps, the rewind phase exactly $n + 2$, and the compare phase at most $n + 1$. So the machine [runs in time](p-and-np.llms.md#def-running-time) $3n + 4$, which is ${O\mathopen{}\left(n\right)\mathclose{}}$, and PAL is in [P](p-and-np.llms.md#def-class-p). Palindromes take all $3n + 4$ steps, and other inputs stop sooner, at their first mismatch.
+> **Example 2 (Palindromes in linear time)** Let PAL be the [decision problem](p-and-np.llms.md#def-decision-problem) whose yes inputs are the palindromes. The machine of [Example 1](#exm-palindrome-machine) [computes](#def-tm-computes) the function that is $1$ on palindromes and $0$ on other strings, so it [decides](#def-tm-computes) PAL. On an input of length $n$, the copy phase takes $n + 1$ steps, the rewind phase exactly $n + 2$, and the compare phase at most $n + 1$. So the machine [runs in time](p-and-np.llms.md#def-runs-in-time) $3n + 4$, which is ${O\mathopen{}\left(n\right)\mathclose{}}$, and PAL is in [P](p-and-np.llms.md#def-class-p). Palindromes take all $3n + 4$ steps, and other inputs stop sooner, at their first mismatch.
 
 > **NOTE:**
 >
-> *Remark 1* (Steps and running time). The [running time](p-and-np.llms.md#def-running-time) of a [Turing machine](#def-turing-machine) counts the steps of [Definition 1](#def-turing-machine), one application of the transition function each. One step moves each head by at most one cell, so reaching a cell $m$ cells away takes at least $m$ steps. An ordinary computer can jump to any memory address in one operation, so a Turing machine can need more steps than an ordinary program for the same task. [Theorem 1](#thm-tm-robustness) and [Remark 4](#rem-church-turing) explain why that gap does not change which problems have [polynomial-time](p-and-np.llms.md#def-running-time) algorithms.
+> *Remark 1* (Steps and running time). The [running time](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time) of a [Turing machine](#def-turing-machine) counts the steps of [Definition 1](#def-turing-machine), one application of the transition function each. One step moves each head by at most one cell, so reaching a cell $m$ cells away takes at least $m$ steps. An ordinary computer can jump to any memory address in one operation, so a Turing machine can need more steps than an ordinary program for the same task. [Theorem 1](#thm-tm-robustness) and [Remark 4](#rem-church-turing) explain why that gap does not change which problems have [polynomial-time](p-and-np.llms.md#def-runs-in-time) algorithms.
 
 ## 2 Robustness of the model
 
@@ -53,7 +53,7 @@ To say that a problem needs a certain number of steps, we must first fix what a 
 
 > **NOTE:**
 >
-> **Example 3 (Common time-constructible functions)** Four common examples, $n$, $n {\mathopen{}\left\lceil\log_2 (n + 1)\right\rceil\mathclose{}}$, $n^2$, and $2^n$, are all [time-constructible](#def-time-constructible) ([Arora and Barak 2009, sec. 1.3](#ref-arora2009computational)). A machine that is allowed ${O\mathopen{}\left(T(n)\right)\mathclose{}}$ steps on inputs of length $n$ can, when $T$ is time-constructible, first write $T(n)$ on a work tape and then use it as a clock that stops a computation after $T(n)$ of its steps. The functions that bound [running times](p-and-np.llms.md#def-running-time) in these notes are all of this kind. Time-constructibility rules out functions such as ${\mathopen{}\left\lceil\log_2 (n + 1)\right\rceil\mathclose{}}$, which is smaller than $n$ once $n \ge 3$, so a machine cannot even read its whole input in that many steps.
+> **Example 3 (Common time-constructible functions)** Four common examples, $n$, $n {\mathopen{}\left\lceil\log_2 (n + 1)\right\rceil\mathclose{}}$, $n^2$, and $2^n$, are all [time-constructible](#def-time-constructible) ([Arora and Barak 2009, sec. 1.3](#ref-arora2009computational)). A machine that is allowed ${O\mathopen{}\left(T(n)\right)\mathclose{}}$ steps on inputs of length $n$ can, when $T$ is time-constructible, first write $T(n)$ on a work tape and then use it as a clock that stops a computation after $T(n)$ of its steps. The functions that bound [running times](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time) in these notes are all of this kind. Time-constructibility rules out functions such as ${\mathopen{}\left\lceil\log_2 (n + 1)\right\rceil\mathclose{}}$, which is smaller than $n$ once $n \ge 3$, so a machine cannot even read its whole input in that many steps.
 
 > **NOTE:**
 >
@@ -75,7 +75,7 @@ To say that a problem needs a certain number of steps, we must first fix what a 
 
 > **NOTE:**
 >
-> *Remark 4* (The Church-Turing thesis). Every model of computation that has been proposed and that can be built, from programming languages to random-access machines, can be simulated by a [Turing machine](#def-turing-machine). The *Church-Turing thesis* claims that every function a physical device can compute, a Turing machine can compute. It is a claim about the physical world, not a theorem. A stronger version, which quantum computers may refute, says the simulation costs at most a polynomial increase in [running time](p-and-np.llms.md#def-running-time) ([Arora and Barak 2009, sec. 1.6](#ref-arora2009computational)). Under that version, [the class P](p-and-np.llms.md#def-class-p) is the same whichever reasonable model it is defined with, as [Theorem 1](#thm-tm-robustness) shows for the variations of the Turing machine itself.
+> *Remark 4* (The Church-Turing thesis). Every model of computation that has been proposed and that can be built, from programming languages to random-access machines, can be simulated by a [Turing machine](#def-turing-machine). The *Church-Turing thesis* claims that every function a physical device can compute, a Turing machine can compute. It is a claim about the physical world, not a theorem. A stronger version, which quantum computers may refute, says the simulation costs at most a polynomial increase in [running time](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time) ([Arora and Barak 2009, sec. 1.6](#ref-arora2009computational)). Under that version, [the class P](p-and-np.llms.md#def-class-p) is the same whichever reasonable model it is defined with, as [Theorem 1](#thm-tm-robustness) shows for the variations of the Turing machine itself.
 
 ## 3 The universal machine
 
