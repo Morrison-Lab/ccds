@@ -1,9 +1,12 @@
-:::{#def-running-time}
-#### Running time
+[]{#def-running-time}
+
+:::{#def-runs-in-time}
+#### Runs in time $T(n)$, polynomial time
 
 Let $T$ be a function from the nonnegative integers to the nonnegative integers.
 An algorithm **runs in time** $T(n)$
-if on every input $x$ it halts within $T(|x|)$ steps.
+if its [running time](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time) is at most $T(n)$ for every $n$,
+that is, if on every input $x$ it halts within $T(|x|)$ steps.
 It runs in **polynomial time**
 if it runs in time $T(n)$ with $T(n) = O(n^c)$ for some constant $c$,
 where $O$ is [big-O notation](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o).

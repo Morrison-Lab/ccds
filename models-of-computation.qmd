@@ -19,7 +19,7 @@ the model of computation that complexity theory uses,
 and shows why the choice of model hardly matters:
 the variants of the model, and ordinary computers,
 simulate each other with at most a polynomial increase in
-[running time](p-and-np.qmd#def-running-time).
+[running time](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time).
 It ends with the universal machine,
 one Turing machine that can run every other.
 The $\asymub{\cdot}$ notation used here is
