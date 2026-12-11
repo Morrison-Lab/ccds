@@ -20,8 +20,8 @@ This page defines Kolmogorov complexity,
 shows that most strings cannot be compressed and that no program computes it,
 and shows that its expected value per symbol approaches the entropy.
 It builds on the
-[entropy](https://morrison-lab.github.io/ids/entropy.html) and
-[source coding](https://morrison-lab.github.io/ids/source-coding.html) pages
+[entropy](https://morrison-lab.github.io/itds/entropy.html) and
+[source coding](https://morrison-lab.github.io/itds/source-coding.html) pages
 in *Information Theory for Data Science*.
 
 ## Shortest descriptions {#sec-kolmogorov-definition}
