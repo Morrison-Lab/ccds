@@ -42,9 +42,10 @@ website:
     # link round out the navbar.
     search: true
     left:
+      # A group of one page is a direct link, labeled with the group's name
+      # (psw: link a one-page module directly in the sidebar).
       - text: "Measuring cost"
-        menu:
-          - asymptotic-notation.qmd
+        href: asymptotic-notation.qmd
       - text: "Hardness"
         menu:
           - p-and-np.qmd
@@ -54,8 +55,7 @@ website:
           - models-of-computation.qmd
           - computability.qmd
       - text: "Compression"
-        menu:
-          - kolmogorov-complexity.qmd
+        href: kolmogorov-complexity.qmd
     right:
       - icon: github
         href: https://github.com/Morrison-Lab/ccds
@@ -67,9 +67,8 @@ website:
     style: docked
     search: false
     contents:
-      - section: "Measuring cost"
-        contents:
-          - asymptotic-notation.qmd
+      - text: "Measuring cost"
+        href: asymptotic-notation.qmd
       - section: "Hardness"
         contents:
           - p-and-np.qmd
@@ -78,9 +77,8 @@ website:
         contents:
           - models-of-computation.qmd
           - computability.qmd
-      - section: "Compression"
-        contents:
-          - kolmogorov-complexity.qmd
+      - text: "Compression"
+        href: kolmogorov-complexity.qmd
 
 callouty-theorem:
   thm:
