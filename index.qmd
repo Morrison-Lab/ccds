@@ -50,7 +50,7 @@ The planned topics still to come are:
 - communication and information complexity
 
 Information theory has its own library,
-[*Information Theory for Data Science*](https://morrison-lab.github.io/ids/).
+[*Information Theory for Data Science*](https://morrison-lab.github.io/itds/).
 Results that connect the two live in the library that holds
 their main statement, and the other links to them.
 
