@@ -26,8 +26,8 @@ This repository uses the `latex-macros` submodule for its LaTeX macros,
 so clone it with submodules:
 
 ```sh
-git clone --recurse-submodules https://github.com/Morrison-Lab/cds.git
-cd cds
+git clone --recurse-submodules https://github.com/Morrison-Lab/ccds.git
+cd ccds
 quarto preview
 ```
 

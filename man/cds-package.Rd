@@ -11,8 +11,8 @@ Computational complexity for data science courses, written as Quarto fragments t
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/Morrison-Lab/cds}
-  \item Report bugs at \url{https://github.com/Morrison-Lab/cds/issues}
+  \item \url{https://github.com/Morrison-Lab/ccds}
+  \item Report bugs at \url{https://github.com/Morrison-Lab/ccds/issues}
 }
 
 }
