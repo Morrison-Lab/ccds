@@ -4,7 +4,7 @@ Project guidance for Claude Code (CLI, IDE, and the GitHub Action). The same con
 
 ## Project context
 
-`cds` holds the computational complexity that the Morrison-Lab data science courses use, as [Quarto](https://quarto.org/) fragments. It renders on its own as a website, and course sites such as `lds` link to its pages by URL, so a page's path and its `#id` anchors are an interface: renaming either breaks those links. The scaffolding came from the `qwt` template, with the fragment-library setup of [`pds`](https://github.com/Morrison-Lab/pds).
+`ccds` holds the computational complexity that the Morrison-Lab data science courses use, as [Quarto](https://quarto.org/) fragments. It renders on its own as a website, and course sites such as `lds` link to its pages by URL, so a page's path and its `#id` anchors are an interface: renaming either breaks those links. The scaffolding came from the `qwt` template, with the fragment-library setup of [`pds`](https://github.com/Morrison-Lab/pds).
 
 Authoritative style guides:
 
@@ -23,22 +23,22 @@ Authoritative style guides:
   render (`!references.qmd` in `_quarto-website.yml`), so it isn't part of the
   normal site build
 - `_quarto.yml`, `_quarto-website.yml` --- Quarto project + website config
-- `cds` --- a self-referential symlink (`cds -> .`), so include paths written
-  as `cds/...` (the paths a host site that keeps a copy of this repo at its root would use)
+- `ccds` --- a self-referential symlink (`ccds -> .`), so include paths written
+  as `ccds/...` (the paths a host site that keeps a copy of this repo at its root would use)
   also resolve when this repo renders standalone. This creates an unbounded
-  `cds/cds/cds/...` path loop; `_quarto-website.yml`'s `!cds/` render
+  `ccds/ccds/ccds/...` path loop; `_quarto-website.yml`'s `!ccds/` render
   exclusion keeps Quarto's own render-list glob from walking into it, but the
   symlink is not otherwise sandboxed --- avoid recursive/symlink-following
   operations (`find -L`, `rsync -a --copy-links`, unscoped `grep -r`) rooted
   at the repo root; scope such commands to real subdirectories instead.
   **lintr cannot be pointed away from it via `.lintr.R`'s `exclusions` field**:
   `lintr::normalize_exclusions()` always resolves exclusion paths with
-  `normalize_path()`, which follows symlinks, so any exclusion naming `cds`
+  `normalize_path()`, which follows symlinks, so any exclusion naming `ccds`
   (the directory, or a file under it) collapses onto the exact same absolute
   path as the real file it aliases and silently excludes that real file too
   --- there is no exclusions-list syntax that can single out the symlinked
   duplicate without also matching the original. `lint-project.yaml` and
-  `lint-changed-files.yaml` instead `rm -f cds` right after checkout, before
+  `lint-changed-files.yaml` instead `rm -f ccds` right after checkout, before
   invoking lintr, so its directory walk never sees the symlink at all.
 - `_extensions/` --- vendored Quarto extensions
 - `latex-macros/` --- git submodule for shortcode/macro definitions (see `.gitmodules`)
