@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 02:49:40 (PST)
+Last modified: 2026-12-11 10:39:42 (PST)
 
 ## Welcome
 
@@ -25,7 +25,7 @@ The planned topics still to come are:
 - randomized computation
 - communication and information complexity
 
-Information theory has its own library, [*Information Theory for Data Science*](https://morrison-lab.github.io/ids/). Results that connect the two live in the library that holds their main statement, and the other links to them.
+Information theory has its own library, [*Information Theory for Data Science*](https://morrison-lab.github.io/itds/). Results that connect the two live in the library that holds their main statement, and the other links to them.
 
 ## Starting materials
 
