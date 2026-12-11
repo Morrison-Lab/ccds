@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 10:57:04 (PST)
+Last modified: 2026-12-11 13:45:37 (PST)
 
 ## Welcome
 
@@ -39,7 +39,7 @@ These notes are written fresh, but they draw on the following books and Stanford
 
 ## Using these notes in another site
 
-Course sites link to these pages by URL; they do not include this repository as a git submodule. A host site that keeps a copy of this repository at its root, named `cds`, can still include fragments with paths that start with `cds/`. This site includes its own fragments the same way, through a `cds` symlink that points at the repository root.
+Course sites link to these pages by URL; they do not include this repository as a git submodule. A host site that keeps a copy of this repository at its root, named `ccds`, can still include fragments with paths that start with `ccds/`. This site includes its own fragments the same way, through a `ccds` symlink that points at the repository root.
 
 Quarto resolves `@id` cross-references only within one rendered page, so a host site that links to a result here uses an explicit link to the page and anchor.
 

@@ -1,10 +1,10 @@
 {
- "site": "cds",
+ "site": "ccds",
  "meaning": "edge [A, B] means A uses B: B is a prerequisite of A, A a postrequisite of B",
  "nodes": [
   {
-   "id": "cds/computability#def-decidable",
-   "site": "cds",
+   "id": "ccds/computability#def-decidable",
+   "site": "ccds",
    "page": "computability",
    "div": "def-decidable",
    "kind": "def",
@@ -12,8 +12,8 @@
    "external": false
   },
   {
-   "id": "cds/computability#def-diagonal-problem",
-   "site": "cds",
+   "id": "ccds/computability#def-diagonal-problem",
+   "site": "ccds",
    "page": "computability",
    "div": "def-diagonal-problem",
    "kind": "def",
@@ -21,8 +21,8 @@
    "external": false
   },
   {
-   "id": "cds/computability#def-dtime",
-   "site": "cds",
+   "id": "ccds/computability#def-dtime",
+   "site": "ccds",
    "page": "computability",
    "div": "def-dtime",
    "kind": "def",
@@ -30,8 +30,8 @@
    "external": false
   },
   {
-   "id": "cds/computability#def-halting-problem",
-   "site": "cds",
+   "id": "ccds/computability#def-halting-problem",
+   "site": "ccds",
    "page": "computability",
    "div": "def-halting-problem",
    "kind": "def",
@@ -39,8 +39,8 @@
    "external": false
   },
   {
-   "id": "cds/computability#thm-halting-undecidable",
-   "site": "cds",
+   "id": "ccds/computability#thm-halting-undecidable",
+   "site": "ccds",
    "page": "computability",
    "div": "thm-halting-undecidable",
    "kind": "thm",
@@ -48,8 +48,8 @@
    "external": false
   },
   {
-   "id": "cds/computability#thm-time-hierarchy",
-   "site": "cds",
+   "id": "ccds/computability#thm-time-hierarchy",
+   "site": "ccds",
    "page": "computability",
    "div": "thm-time-hierarchy",
    "kind": "thm",
@@ -57,8 +57,8 @@
    "external": false
   },
   {
-   "id": "cds/computability#thm-time-hierarchy-general",
-   "site": "cds",
+   "id": "ccds/computability#thm-time-hierarchy-general",
+   "site": "ccds",
    "page": "computability",
    "div": "thm-time-hierarchy-general",
    "kind": "thm",
@@ -66,8 +66,8 @@
    "external": false
   },
   {
-   "id": "cds/computability#thm-uc-undecidable",
-   "site": "cds",
+   "id": "ccds/computability#thm-uc-undecidable",
+   "site": "ccds",
    "page": "computability",
    "div": "thm-uc-undecidable",
    "kind": "thm",
@@ -75,8 +75,8 @@
    "external": false
   },
   {
-   "id": "cds/kolmogorov-complexity#def-conditional-kolmogorov-complexity",
-   "site": "cds",
+   "id": "ccds/kolmogorov-complexity#def-conditional-kolmogorov-complexity",
+   "site": "ccds",
    "page": "kolmogorov-complexity",
    "div": "def-conditional-kolmogorov-complexity",
    "kind": "def",
@@ -84,8 +84,8 @@
    "external": false
   },
   {
-   "id": "cds/kolmogorov-complexity#def-kolmogorov-complexity",
-   "site": "cds",
+   "id": "ccds/kolmogorov-complexity#def-kolmogorov-complexity",
+   "site": "ccds",
    "page": "kolmogorov-complexity",
    "div": "def-kolmogorov-complexity",
    "kind": "def",
@@ -93,8 +93,8 @@
    "external": false
   },
   {
-   "id": "cds/kolmogorov-complexity#thm-incompressible-strings",
-   "site": "cds",
+   "id": "ccds/kolmogorov-complexity#thm-incompressible-strings",
+   "site": "ccds",
    "page": "kolmogorov-complexity",
    "div": "thm-incompressible-strings",
    "kind": "thm",
@@ -102,8 +102,8 @@
    "external": false
   },
   {
-   "id": "cds/kolmogorov-complexity#thm-kolmogorov-entropy",
-   "site": "cds",
+   "id": "ccds/kolmogorov-complexity#thm-kolmogorov-entropy",
+   "site": "ccds",
    "page": "kolmogorov-complexity",
    "div": "thm-kolmogorov-entropy",
    "kind": "thm",
@@ -111,8 +111,8 @@
    "external": false
   },
   {
-   "id": "cds/kolmogorov-complexity#thm-kolmogorov-invariance",
-   "site": "cds",
+   "id": "ccds/kolmogorov-complexity#thm-kolmogorov-invariance",
+   "site": "ccds",
    "page": "kolmogorov-complexity",
    "div": "thm-kolmogorov-invariance",
    "kind": "thm",
@@ -120,8 +120,8 @@
    "external": false
   },
   {
-   "id": "cds/kolmogorov-complexity#thm-kolmogorov-uncomputable",
-   "site": "cds",
+   "id": "ccds/kolmogorov-complexity#thm-kolmogorov-uncomputable",
+   "site": "ccds",
    "page": "kolmogorov-complexity",
    "div": "thm-kolmogorov-uncomputable",
    "kind": "thm",
@@ -129,8 +129,8 @@
    "external": false
   },
   {
-   "id": "cds/kolmogorov-complexity#thm-kolmogorov-upper-bound",
-   "site": "cds",
+   "id": "ccds/kolmogorov-complexity#thm-kolmogorov-upper-bound",
+   "site": "ccds",
    "page": "kolmogorov-complexity",
    "div": "thm-kolmogorov-upper-bound",
    "kind": "thm",
@@ -138,8 +138,8 @@
    "external": false
   },
   {
-   "id": "cds/models-of-computation#def-pair-encoding",
-   "site": "cds",
+   "id": "ccds/models-of-computation#def-pair-encoding",
+   "site": "ccds",
    "page": "models-of-computation",
    "div": "def-pair-encoding",
    "kind": "def",
@@ -147,8 +147,8 @@
    "external": false
   },
   {
-   "id": "cds/models-of-computation#def-time-constructible",
-   "site": "cds",
+   "id": "ccds/models-of-computation#def-time-constructible",
+   "site": "ccds",
    "page": "models-of-computation",
    "div": "def-time-constructible",
    "kind": "def",
@@ -156,8 +156,8 @@
    "external": false
   },
   {
-   "id": "cds/models-of-computation#def-tm-computes",
-   "site": "cds",
+   "id": "ccds/models-of-computation#def-tm-computes",
+   "site": "ccds",
    "page": "models-of-computation",
    "div": "def-tm-computes",
    "kind": "def",
@@ -165,8 +165,8 @@
    "external": false
   },
   {
-   "id": "cds/models-of-computation#def-tm-description",
-   "site": "cds",
+   "id": "ccds/models-of-computation#def-tm-description",
+   "site": "ccds",
    "page": "models-of-computation",
    "div": "def-tm-description",
    "kind": "def",
@@ -174,8 +174,8 @@
    "external": false
   },
   {
-   "id": "cds/models-of-computation#def-turing-machine",
-   "site": "cds",
+   "id": "ccds/models-of-computation#def-turing-machine",
+   "site": "ccds",
    "page": "models-of-computation",
    "div": "def-turing-machine",
    "kind": "def",
@@ -183,8 +183,8 @@
    "external": false
   },
   {
-   "id": "cds/models-of-computation#thm-tm-robustness",
-   "site": "cds",
+   "id": "ccds/models-of-computation#thm-tm-robustness",
+   "site": "ccds",
    "page": "models-of-computation",
    "div": "thm-tm-robustness",
    "kind": "thm",
@@ -192,8 +192,8 @@
    "external": false
   },
   {
-   "id": "cds/models-of-computation#thm-universal-tm",
-   "site": "cds",
+   "id": "ccds/models-of-computation#thm-universal-tm",
+   "site": "ccds",
    "page": "models-of-computation",
    "div": "thm-universal-tm",
    "kind": "thm",
@@ -201,8 +201,8 @@
    "external": false
   },
   {
-   "id": "cds/p-and-np#def-class-np",
-   "site": "cds",
+   "id": "ccds/p-and-np#def-class-np",
+   "site": "ccds",
    "page": "p-and-np",
    "div": "def-class-np",
    "kind": "def",
@@ -210,8 +210,8 @@
    "external": false
   },
   {
-   "id": "cds/p-and-np#def-class-p",
-   "site": "cds",
+   "id": "ccds/p-and-np#def-class-p",
+   "site": "ccds",
    "page": "p-and-np",
    "div": "def-class-p",
    "kind": "def",
@@ -219,8 +219,8 @@
    "external": false
   },
   {
-   "id": "cds/p-and-np#def-decision-problem",
-   "site": "cds",
+   "id": "ccds/p-and-np#def-decision-problem",
+   "site": "ccds",
    "page": "p-and-np",
    "div": "def-decision-problem",
    "kind": "def",
@@ -228,8 +228,8 @@
    "external": false
   },
   {
-   "id": "cds/p-and-np#def-indset",
-   "site": "cds",
+   "id": "ccds/p-and-np#def-indset",
+   "site": "ccds",
    "page": "p-and-np",
    "div": "def-indset",
    "kind": "def",
@@ -237,8 +237,8 @@
    "external": false
   },
   {
-   "id": "cds/p-and-np#def-path",
-   "site": "cds",
+   "id": "ccds/p-and-np#def-path",
+   "site": "ccds",
    "page": "p-and-np",
    "div": "def-path",
    "kind": "def",
@@ -246,8 +246,8 @@
    "external": false
   },
   {
-   "id": "cds/p-and-np#def-runs-in-time",
-   "site": "cds",
+   "id": "ccds/p-and-np#def-runs-in-time",
+   "site": "ccds",
    "page": "p-and-np",
    "div": "def-runs-in-time",
    "kind": "def",
@@ -255,8 +255,8 @@
    "external": false
   },
   {
-   "id": "cds/p-and-np#thm-p-subset-np",
-   "site": "cds",
+   "id": "ccds/p-and-np#thm-p-subset-np",
+   "site": "ccds",
    "page": "p-and-np",
    "div": "thm-p-subset-np",
    "kind": "thm",
@@ -264,8 +264,8 @@
    "external": false
   },
   {
-   "id": "cds/reductions#def-clique",
-   "site": "cds",
+   "id": "ccds/reductions#def-clique",
+   "site": "ccds",
    "page": "reductions",
    "div": "def-clique",
    "kind": "def",
@@ -273,8 +273,8 @@
    "external": false
   },
   {
-   "id": "cds/reductions#def-complement-graph",
-   "site": "cds",
+   "id": "ccds/reductions#def-complement-graph",
+   "site": "ccds",
    "page": "reductions",
    "div": "def-complement-graph",
    "kind": "def",
@@ -282,8 +282,8 @@
    "external": false
   },
   {
-   "id": "cds/reductions#def-np-complete",
-   "site": "cds",
+   "id": "ccds/reductions#def-np-complete",
+   "site": "ccds",
    "page": "reductions",
    "div": "def-np-complete",
    "kind": "def",
@@ -291,8 +291,8 @@
    "external": false
   },
   {
-   "id": "cds/reductions#def-reduction",
-   "site": "cds",
+   "id": "ccds/reductions#def-reduction",
+   "site": "ccds",
    "page": "reductions",
    "div": "def-reduction",
    "kind": "def",
@@ -300,8 +300,8 @@
    "external": false
   },
   {
-   "id": "cds/reductions#def-sat",
-   "site": "cds",
+   "id": "ccds/reductions#def-sat",
+   "site": "ccds",
    "page": "reductions",
    "div": "def-sat",
    "kind": "def",
@@ -309,8 +309,8 @@
    "external": false
   },
   {
-   "id": "cds/reductions#def-vertex-cover",
-   "site": "cds",
+   "id": "ccds/reductions#def-vertex-cover",
+   "site": "ccds",
    "page": "reductions",
    "div": "def-vertex-cover",
    "kind": "def",
@@ -318,8 +318,8 @@
    "external": false
   },
   {
-   "id": "cds/reductions#thm-cook-levin",
-   "site": "cds",
+   "id": "ccds/reductions#thm-cook-levin",
+   "site": "ccds",
    "page": "reductions",
    "div": "thm-cook-levin",
    "kind": "thm",
@@ -327,8 +327,8 @@
    "external": false
   },
   {
-   "id": "cds/reductions#thm-indset-np-complete",
-   "site": "cds",
+   "id": "ccds/reductions#thm-indset-np-complete",
+   "site": "ccds",
    "page": "reductions",
    "div": "thm-indset-np-complete",
    "kind": "thm",
@@ -336,8 +336,8 @@
    "external": false
   },
   {
-   "id": "cds/reductions#thm-np-complete-by-reduction",
-   "site": "cds",
+   "id": "ccds/reductions#thm-np-complete-by-reduction",
+   "site": "ccds",
    "page": "reductions",
    "div": "thm-np-complete-by-reduction",
    "kind": "thm",
@@ -345,8 +345,8 @@
    "external": false
   },
   {
-   "id": "cds/reductions#thm-np-complete-in-p",
-   "site": "cds",
+   "id": "ccds/reductions#thm-np-complete-in-p",
+   "site": "ccds",
    "page": "reductions",
    "div": "thm-np-complete-in-p",
    "kind": "thm",
@@ -354,8 +354,8 @@
    "external": false
   },
   {
-   "id": "cds/reductions#thm-reduction-preserves-p",
-   "site": "cds",
+   "id": "ccds/reductions#thm-reduction-preserves-p",
+   "site": "ccds",
    "page": "reductions",
    "div": "thm-reduction-preserves-p",
    "kind": "thm",
@@ -363,8 +363,8 @@
    "external": false
   },
   {
-   "id": "cds/reductions#thm-reduction-transitive",
-   "site": "cds",
+   "id": "ccds/reductions#thm-reduction-transitive",
+   "site": "ccds",
    "page": "reductions",
    "div": "thm-reduction-transitive",
    "kind": "thm",
@@ -384,232 +384,232 @@
  ],
  "edges": [
   [
-   "cds/computability#def-decidable",
-   "cds/models-of-computation#def-tm-computes"
+   "ccds/computability#def-decidable",
+   "ccds/models-of-computation#def-tm-computes"
   ],
   [
-   "cds/computability#def-decidable",
-   "cds/models-of-computation#def-turing-machine"
+   "ccds/computability#def-decidable",
+   "ccds/models-of-computation#def-turing-machine"
   ],
   [
-   "cds/computability#def-decidable",
-   "cds/p-and-np#def-decision-problem"
+   "ccds/computability#def-decidable",
+   "ccds/p-and-np#def-decision-problem"
   ],
   [
-   "cds/computability#def-diagonal-problem",
-   "cds/models-of-computation#def-tm-description"
+   "ccds/computability#def-diagonal-problem",
+   "ccds/models-of-computation#def-tm-description"
   ],
   [
-   "cds/computability#def-diagonal-problem",
-   "cds/models-of-computation#def-turing-machine"
+   "ccds/computability#def-diagonal-problem",
+   "ccds/models-of-computation#def-turing-machine"
   ],
   [
-   "cds/computability#def-diagonal-problem",
-   "cds/p-and-np#def-decision-problem"
+   "ccds/computability#def-diagonal-problem",
+   "ccds/p-and-np#def-decision-problem"
   ],
   [
-   "cds/computability#def-dtime",
-   "cds/models-of-computation#def-tm-computes"
+   "ccds/computability#def-dtime",
+   "ccds/models-of-computation#def-tm-computes"
   ],
   [
-   "cds/computability#def-dtime",
-   "cds/models-of-computation#def-turing-machine"
+   "ccds/computability#def-dtime",
+   "ccds/models-of-computation#def-turing-machine"
   ],
   [
-   "cds/computability#def-dtime",
-   "cds/p-and-np#def-decision-problem"
+   "ccds/computability#def-dtime",
+   "ccds/p-and-np#def-decision-problem"
   ],
   [
-   "cds/computability#def-dtime",
-   "cds/p-and-np#def-runs-in-time"
+   "ccds/computability#def-dtime",
+   "ccds/p-and-np#def-runs-in-time"
   ],
   [
-   "cds/computability#def-halting-problem",
-   "cds/models-of-computation#def-pair-encoding"
+   "ccds/computability#def-halting-problem",
+   "ccds/models-of-computation#def-pair-encoding"
   ],
   [
-   "cds/computability#def-halting-problem",
-   "cds/models-of-computation#def-tm-description"
+   "ccds/computability#def-halting-problem",
+   "ccds/models-of-computation#def-tm-description"
   ],
   [
-   "cds/computability#def-halting-problem",
-   "cds/p-and-np#def-decision-problem"
+   "ccds/computability#def-halting-problem",
+   "ccds/p-and-np#def-decision-problem"
   ],
   [
-   "cds/computability#thm-halting-undecidable",
-   "cds/computability#def-decidable"
+   "ccds/computability#thm-halting-undecidable",
+   "ccds/computability#def-decidable"
   ],
   [
-   "cds/computability#thm-halting-undecidable",
-   "cds/computability#def-halting-problem"
+   "ccds/computability#thm-halting-undecidable",
+   "ccds/computability#def-halting-problem"
   ],
   [
-   "cds/computability#thm-time-hierarchy",
-   "cds/computability#def-dtime"
+   "ccds/computability#thm-time-hierarchy",
+   "ccds/computability#def-dtime"
   ],
   [
-   "cds/computability#thm-time-hierarchy-general",
-   "cds/computability#def-dtime"
+   "ccds/computability#thm-time-hierarchy-general",
+   "ccds/computability#def-dtime"
   ],
   [
-   "cds/computability#thm-time-hierarchy-general",
-   "cds/models-of-computation#def-time-constructible"
+   "ccds/computability#thm-time-hierarchy-general",
+   "ccds/models-of-computation#def-time-constructible"
   ],
   [
-   "cds/computability#thm-uc-undecidable",
-   "cds/computability#def-decidable"
+   "ccds/computability#thm-uc-undecidable",
+   "ccds/computability#def-decidable"
   ],
   [
-   "cds/computability#thm-uc-undecidable",
-   "cds/computability#def-diagonal-problem"
+   "ccds/computability#thm-uc-undecidable",
+   "ccds/computability#def-diagonal-problem"
   ],
   [
-   "cds/kolmogorov-complexity#def-conditional-kolmogorov-complexity",
-   "cds/kolmogorov-complexity#def-kolmogorov-complexity"
+   "ccds/kolmogorov-complexity#def-conditional-kolmogorov-complexity",
+   "ccds/kolmogorov-complexity#def-kolmogorov-complexity"
   ],
   [
-   "cds/kolmogorov-complexity#def-kolmogorov-complexity",
-   "cds/models-of-computation#def-turing-machine"
+   "ccds/kolmogorov-complexity#def-kolmogorov-complexity",
+   "ccds/models-of-computation#def-turing-machine"
   ],
   [
-   "cds/kolmogorov-complexity#thm-kolmogorov-entropy",
+   "ccds/kolmogorov-complexity#thm-kolmogorov-entropy",
    "pds/expectation#def-entropy"
   ],
   [
-   "cds/kolmogorov-complexity#thm-kolmogorov-invariance",
-   "cds/kolmogorov-complexity#def-conditional-kolmogorov-complexity"
+   "ccds/kolmogorov-complexity#thm-kolmogorov-invariance",
+   "ccds/kolmogorov-complexity#def-conditional-kolmogorov-complexity"
   ],
   [
-   "cds/kolmogorov-complexity#thm-kolmogorov-invariance",
-   "cds/kolmogorov-complexity#def-kolmogorov-complexity"
+   "ccds/kolmogorov-complexity#thm-kolmogorov-invariance",
+   "ccds/kolmogorov-complexity#def-kolmogorov-complexity"
   ],
   [
-   "cds/models-of-computation#def-time-constructible",
-   "cds/models-of-computation#def-tm-computes"
+   "ccds/models-of-computation#def-time-constructible",
+   "ccds/models-of-computation#def-tm-computes"
   ],
   [
-   "cds/models-of-computation#def-time-constructible",
-   "cds/models-of-computation#def-turing-machine"
+   "ccds/models-of-computation#def-time-constructible",
+   "ccds/models-of-computation#def-turing-machine"
   ],
   [
-   "cds/models-of-computation#def-tm-computes",
-   "cds/models-of-computation#def-turing-machine"
+   "ccds/models-of-computation#def-tm-computes",
+   "ccds/models-of-computation#def-turing-machine"
   ],
   [
-   "cds/models-of-computation#def-tm-computes",
-   "cds/p-and-np#def-decision-problem"
+   "ccds/models-of-computation#def-tm-computes",
+   "ccds/p-and-np#def-decision-problem"
   ],
   [
-   "cds/models-of-computation#def-tm-description",
-   "cds/models-of-computation#def-turing-machine"
+   "ccds/models-of-computation#def-tm-description",
+   "ccds/models-of-computation#def-turing-machine"
   ],
   [
-   "cds/models-of-computation#thm-tm-robustness",
-   "cds/models-of-computation#def-time-constructible"
+   "ccds/models-of-computation#thm-tm-robustness",
+   "ccds/models-of-computation#def-time-constructible"
   ],
   [
-   "cds/models-of-computation#thm-tm-robustness",
-   "cds/models-of-computation#def-tm-computes"
+   "ccds/models-of-computation#thm-tm-robustness",
+   "ccds/models-of-computation#def-tm-computes"
   ],
   [
-   "cds/models-of-computation#thm-tm-robustness",
-   "cds/models-of-computation#def-turing-machine"
+   "ccds/models-of-computation#thm-tm-robustness",
+   "ccds/models-of-computation#def-turing-machine"
   ],
   [
-   "cds/models-of-computation#thm-universal-tm",
-   "cds/models-of-computation#def-pair-encoding"
+   "ccds/models-of-computation#thm-universal-tm",
+   "ccds/models-of-computation#def-pair-encoding"
   ],
   [
-   "cds/models-of-computation#thm-universal-tm",
-   "cds/models-of-computation#def-tm-description"
+   "ccds/models-of-computation#thm-universal-tm",
+   "ccds/models-of-computation#def-tm-description"
   ],
   [
-   "cds/models-of-computation#thm-universal-tm",
-   "cds/models-of-computation#def-turing-machine"
+   "ccds/models-of-computation#thm-universal-tm",
+   "ccds/models-of-computation#def-turing-machine"
   ],
   [
-   "cds/p-and-np#def-class-np",
-   "cds/p-and-np#def-decision-problem"
+   "ccds/p-and-np#def-class-np",
+   "ccds/p-and-np#def-decision-problem"
   ],
   [
-   "cds/p-and-np#def-class-p",
-   "cds/p-and-np#def-decision-problem"
+   "ccds/p-and-np#def-class-p",
+   "ccds/p-and-np#def-decision-problem"
   ],
   [
-   "cds/p-and-np#def-class-p",
-   "cds/p-and-np#def-runs-in-time"
+   "ccds/p-and-np#def-class-p",
+   "ccds/p-and-np#def-runs-in-time"
   ],
   [
-   "cds/p-and-np#thm-p-subset-np",
-   "cds/p-and-np#def-class-np"
+   "ccds/p-and-np#thm-p-subset-np",
+   "ccds/p-and-np#def-class-np"
   ],
   [
-   "cds/p-and-np#thm-p-subset-np",
-   "cds/p-and-np#def-class-p"
+   "ccds/p-and-np#thm-p-subset-np",
+   "ccds/p-and-np#def-class-p"
   ],
   [
-   "cds/reductions#def-np-complete",
-   "cds/p-and-np#def-class-np"
+   "ccds/reductions#def-np-complete",
+   "ccds/p-and-np#def-class-np"
   ],
   [
-   "cds/reductions#def-np-complete",
-   "cds/reductions#def-reduction"
+   "ccds/reductions#def-np-complete",
+   "ccds/reductions#def-reduction"
   ],
   [
-   "cds/reductions#def-reduction",
-   "cds/p-and-np#def-decision-problem"
+   "ccds/reductions#def-reduction",
+   "ccds/p-and-np#def-decision-problem"
   ],
   [
-   "cds/reductions#def-reduction",
-   "cds/p-and-np#def-runs-in-time"
+   "ccds/reductions#def-reduction",
+   "ccds/p-and-np#def-runs-in-time"
   ],
   [
-   "cds/reductions#thm-cook-levin",
-   "cds/reductions#def-np-complete"
+   "ccds/reductions#thm-cook-levin",
+   "ccds/reductions#def-np-complete"
   ],
   [
-   "cds/reductions#thm-cook-levin",
-   "cds/reductions#def-sat"
+   "ccds/reductions#thm-cook-levin",
+   "ccds/reductions#def-sat"
   ],
   [
-   "cds/reductions#thm-indset-np-complete",
-   "cds/p-and-np#def-indset"
+   "ccds/reductions#thm-indset-np-complete",
+   "ccds/p-and-np#def-indset"
   ],
   [
-   "cds/reductions#thm-indset-np-complete",
-   "cds/reductions#def-np-complete"
+   "ccds/reductions#thm-indset-np-complete",
+   "ccds/reductions#def-np-complete"
   ],
   [
-   "cds/reductions#thm-np-complete-by-reduction",
-   "cds/p-and-np#def-class-np"
+   "ccds/reductions#thm-np-complete-by-reduction",
+   "ccds/p-and-np#def-class-np"
   ],
   [
-   "cds/reductions#thm-np-complete-by-reduction",
-   "cds/reductions#def-np-complete"
+   "ccds/reductions#thm-np-complete-by-reduction",
+   "ccds/reductions#def-np-complete"
   ],
   [
-   "cds/reductions#thm-np-complete-by-reduction",
-   "cds/reductions#def-reduction"
+   "ccds/reductions#thm-np-complete-by-reduction",
+   "ccds/reductions#def-reduction"
   ],
   [
-   "cds/reductions#thm-np-complete-in-p",
-   "cds/p-and-np#def-class-p"
+   "ccds/reductions#thm-np-complete-in-p",
+   "ccds/p-and-np#def-class-p"
   ],
   [
-   "cds/reductions#thm-np-complete-in-p",
-   "cds/reductions#def-np-complete"
+   "ccds/reductions#thm-np-complete-in-p",
+   "ccds/reductions#def-np-complete"
   ],
   [
-   "cds/reductions#thm-reduction-preserves-p",
-   "cds/p-and-np#def-class-p"
+   "ccds/reductions#thm-reduction-preserves-p",
+   "ccds/p-and-np#def-class-p"
   ],
   [
-   "cds/reductions#thm-reduction-preserves-p",
-   "cds/reductions#def-reduction"
+   "ccds/reductions#thm-reduction-preserves-p",
+   "ccds/reductions#def-reduction"
   ],
   [
-   "cds/reductions#thm-reduction-transitive",
-   "cds/reductions#def-reduction"
+   "ccds/reductions#thm-reduction-transitive",
+   "ccds/reductions#def-reduction"
   ]
  ],
  "cycles": [],

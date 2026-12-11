@@ -157,7 +157,7 @@
     "href": "index.html#using-these-notes-in-another-site",
     "title": "Computational Complexity for Data Science",
     "section": "Using these notes in another site",
-    "text": "Using these notes in another site\nCourse sites link to these pages by URL; they do not include this repository as a git submodule. A host site that keeps a copy of this repository at its root, named cds, can still include fragments with paths that start with cds/. This site includes its own fragments the same way, through a cds symlink that points at the repository root.\nQuarto resolves @id cross-references only within one rendered page, so a host site that links to a result here uses an explicit link to the page and anchor."
+    "text": "Using these notes in another site\nCourse sites link to these pages by URL; they do not include this repository as a git submodule. A host site that keeps a copy of this repository at its root, named ccds, can still include fragments with paths that start with ccds/. This site includes its own fragments the same way, through a ccds symlink that points at the repository root.\nQuarto resolves @id cross-references only within one rendered page, so a host site that links to a result here uses an explicit link to the page and anchor."
   },
   {
     "objectID": "asymptotic-notation.html",
