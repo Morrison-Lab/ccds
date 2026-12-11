@@ -6,7 +6,7 @@ The class $\text{DTIME}(T(n))$ is the set of
 [decision problems](p-and-np.qmd#def-decision-problem) $L$
 such that some [Turing machine](models-of-computation.qmd#def-turing-machine)
 [decides](models-of-computation.qmd#def-tm-computes) $L$
-and [runs in time](p-and-np.qmd#def-running-time) $T'(n)$
+and [runs in time](p-and-np.qmd#def-runs-in-time) $T'(n)$
 for some function $T'$ with $T'(n) = \asymub{T(n)}$
 ([big-O notation](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o))
 [adapted from @arora2009computational, section 1.6].

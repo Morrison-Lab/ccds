@@ -8,7 +8,7 @@ The *Church-Turing thesis* claims that every function a physical device can comp
 a Turing machine can compute.
 It is a claim about the physical world, not a theorem.
 A stronger version, which quantum computers may refute,
-says the simulation costs at most a polynomial increase in [running time](p-and-np.qmd#def-running-time)
+says the simulation costs at most a polynomial increase in [running time](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time)
 [@arora2009computational, section 1.6].
 Under that version, [the class P](p-and-np.qmd#def-class-p) is the same
 whichever reasonable model it is defined with,

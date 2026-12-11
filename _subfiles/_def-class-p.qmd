@@ -2,7 +2,7 @@
 #### The class P
 
 **P** is the set of [decision problems](#def-decision-problem)
-that some algorithm decides in [polynomial time](#def-running-time)
+that some algorithm decides in [polynomial time](#def-runs-in-time)
 [@arora2009computational, section 1.6].
 
 :::
