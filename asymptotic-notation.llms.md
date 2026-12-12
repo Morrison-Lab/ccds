@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-12 00:01:20 (PST)
+Last modified: 2026-12-12 00:29:52 (PST)
 
 The cost of an algorithm depends on the size $n$ of its input. Asymptotic notation compares how two costs grow as $n$ grows, ignoring constant factors and small inputs.
 
@@ -26,7 +26,7 @@ The cost of an algorithm depends on the size $n$ of its input. Asymptotic notati
 >
 > - [big-O](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o), written $f(n) = {O\mathopen{}\left(g(n)\right)\mathclose{}}$: $f$ is at most a constant multiple of $g$;
 > - [big-Omega](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-omega), written $f(n) = {\Omega\mathopen{}\left(g(n)\right)\mathclose{}}$: $f$ is at least a positive constant multiple of $g$;
-> - [big-Theta](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-theta), written $f(n) = {\Theta\mathopen{}\left(g(n)\right)\mathclose{}}$: both of these at once;
+> - [big-Theta](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-theta), written $f(n) = {\Theta\mathopen{}\left(g(n)\right)\mathclose{}}$: both the big-O and the big-Omega bound at once;
 > - [little-o](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-little-o), written $f(n) = o(g(n))$: $f$ is at most any fixed fraction of $g$. Then we say that $g$ dominates $f$.
 >
 > The equals sign in this notation [is one-way](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#rem-big-o-equals-sign). So $n = {O\mathopen{}\left(n^2\right)\mathclose{}}$ is true. But $n^2 = {O\mathopen{}\left(n\right)\mathclose{}}$ is false.
@@ -109,7 +109,7 @@ Figure 1: Five common growth rates for input sizes $n$ from 1 to 20. The vertic
 
 > **NOTE:**
 >
-> **Example 2 (Counting the operations in an inner product)** The inner product of two vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\in \mathbb{R}^D$ is
+> **Example 2 (Counting the operations in an inner product)** For two vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\in \mathbb{R}^D$, the inner product is
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^\top \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}= x_1 z_1 + x_2 z_2 + \cdots + x_D z_D.$$
 >
