@@ -1,6 +1,6 @@
 :::{#thm-cook-levin}
 #### Cook--Levin theorem
 
-[SAT](#def-sat) is NP-complete (@def-np-complete).
+[SAT](#def-sat) is [NP-complete](reductions.qmd#def-np-complete).
 
 :::

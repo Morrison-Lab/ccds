@@ -4,7 +4,7 @@
 A [decision problem](#def-decision-problem) $L$ is in **NP**
 if there are a polynomial $q$ and an algorithm $V$, the *verifier*,
 which takes two binary strings $x$ and $u$ as input
-and runs in time polynomial in $|x|$,
+and [runs in time polynomial](p-and-np.qmd#def-runs-in-time) in $|x|$,
 such that for every $x \in \{0, 1\}^*$,
 
 $$

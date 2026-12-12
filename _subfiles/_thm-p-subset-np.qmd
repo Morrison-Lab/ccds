@@ -1,13 +1,13 @@
 :::{#thm-p-subset-np}
 #### P is contained in NP
 
-Every decision problem in P (@def-class-p) is in NP (@def-class-np).
+Every [decision problem](p-and-np.qmd#def-decision-problem) in P (@def-class-p) is in NP (@def-class-np).
 
 :::
 
 ::: {.proof}
 
-Let an algorithm $A$ decide $L$ in polynomial time.
+Let an algorithm $A$ decide $L$ in [polynomial time](p-and-np.qmd#def-runs-in-time).
 Take $q(n) = 0$, so the only certificate is the empty string,
 and let the verifier $V(x, u)$ ignore $u$ and return $A(x)$.
 $V$ runs in polynomial time,

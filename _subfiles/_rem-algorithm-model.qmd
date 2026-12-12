@@ -9,7 +9,7 @@ as a Turing machine,
 or as any program for an ordinary computer,
 with one step per basic operation on a bounded number of bits.
 The two models can simulate each other
-with at most a polynomial increase in running time
+with at most a polynomial increase in [running time](p-and-np.qmd#def-running-time)
 [@arora2009computational, chapter 1],
 so they agree on which problems are in P.
 
