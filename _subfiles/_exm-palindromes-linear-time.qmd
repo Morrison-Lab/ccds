@@ -30,9 +30,10 @@ so only the palindromes reach the line $3n + 4$.
 #|   The dashed line is $3n + 4$, reached only by palindromes.
 #| fig-alt: >-
 #|   Scatter plot of steps against input length n from 1 to 10.
-#|   At each length the largest point sits lowest, at 2n plus 4 steps,
-#|   smaller points rise above it, and the highest point at each length
-#|   lies on a dashed line of 3n plus 4 steps.
+#|   From n equal to 2 on, the lowest point at each length is at 2n plus 4 steps
+#|   and is at least as large as the points above it,
+#|   and the highest point lies on a dashed line of 3n plus 4 steps.
+#|   At n equal to 1 the only point lies on the line.
 
 palindrome_steps <- function(bits) {
   n <- length(bits)
