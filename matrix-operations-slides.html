@@ -331,7 +331,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-12 02:56:38 (PST)</p>
+  <p class="date">Last modified: 2026-12-12 03:00:32 (PST)</p>
 </section><section class="slide level2"><p>Fitting and using a linear model comes down to products of matrices and vectors and to solving systems of linear equations. This page counts the arithmetic operations each one takes, in the <a href="./asymptotic-notation.html">asymptotic notation</a> of the previous page, so that a claim such as “fitting costs <span class="math inline">\({O\mathopen{}\left(nD^2\right)\mathclose{}}\)</span>” has a derivation to point to.</p>
 </section><section id="sec-matrix-products" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Products</h2>
@@ -408,6 +408,20 @@ Figure&nbsp;1: Measured time of one product of two random <span class="math inli
 </ol>
 <p>Since <span class="math inline">\(nD \le nD^2\)</span>, the second step costs no more than the first, up to a constant factor, and the whole solve costs <span class="math inline">\({\Theta\mathopen{}\left(nD^2 + D^3\right)\mathclose{}}\)</span>. Linearly independent columns need <span class="math inline">\(n \ge D\)</span>, so <span class="math inline">\(D^3 = D \cdot D^2 \le n D^2\)</span>, and the cost is <span class="math inline">\({\Theta\mathopen{}\left(nD^2\right)\mathclose{}}\)</span>: linear in the number of observations, and quadratic in the number of coefficients.</p>
 <!-- no-figure: a sum of three operation counts, shown in the list; there is no data to plot -->
+</div>
+</section><section id="sec-matrix-operations-exercises" class="slide level2" data-number="3"><h2>
+<span class="header-section-number">3</span> Exercises</h2>
+<!-- No slidebreak here: the heading shares its slide with the exr-matrix-product-order div. -->
+<div id="exr-matrix-product-order" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (The order of two products)</strong></span> Let <span class="math inline">\(\mathbf{A} \in \mathbb{R}^{n \times n}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^n\)</span>. Show that computing <span class="math inline">\(\mathbf{A} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> as <span class="math inline">\(\mathbf{A} \mathopen{}\left(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\)</span> takes <span class="math inline">\({\Theta\mathopen{}\left(n^2\right)\mathclose{}}\)</span> arithmetic operations, while computing it as <span class="math inline">\(\mathopen{}\left(\mathbf{A} \mathbf{A}\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> takes <span class="math inline">\({\Theta\mathopen{}\left(n^3\right)\mathclose{}}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-matrix-product-order" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>By <a href="#/exm-matrix-vector-cost" class="quarto-xref">Example&nbsp;1</a> with <span class="math inline">\(D = n\)</span>, each product of <span class="math inline">\(\mathbf{A}\)</span> with a vector takes <span class="math inline">\(n (2n - 1)\)</span> operations. Computing <span class="math inline">\(\mathbf{A} \mathopen{}\left(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\)</span> takes two such products, so <span class="math inline">\(2n (2n - 1) = 4n^2 - 2n\)</span> operations. For every <span class="math inline">\(n \ge 1\)</span>,</p>
+<p><span class="math display">\[2n^2 \le 4n^2 - 2n \le 4n^2,\]</span></p>
+<p>so this order costs <span class="math inline">\({\Theta\mathopen{}\left(n^2\right)\mathclose{}}\)</span>.</p>
+<p>By <a href="#/exm-matrix-product-cost" class="quarto-xref">Example&nbsp;2</a> with <span class="math inline">\(m = D = n\)</span>, the product <span class="math inline">\(\mathbf{A} \mathbf{A}\)</span> takes <span class="math inline">\(n^2 (2n - 1)\)</span> operations, and multiplying the result by <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> takes <span class="math inline">\(n (2n - 1)\)</span> more, so <span class="math inline">\(\mathopen{}\left(n^2 + n\right)\mathclose{} (2n - 1)\)</span> in all. For every <span class="math inline">\(n \ge 1\)</span>, <span class="math inline">\(n^2 + n \le 2n^2\)</span> and <span class="math inline">\(2n - 1 \le 2n\)</span> give the upper bound, and <span class="math inline">\(n^2 + n \ge n^2\)</span> and <span class="math inline">\(2n - 1 \ge n\)</span> give the lower bound:</p>
+<p><span class="math display">\[n^3 \le \mathopen{}\left(n^2 + n\right)\mathclose{} (2n - 1) \le 4n^3,\]</span></p>
+<p>and this order costs <span class="math inline">\({\Theta\mathopen{}\left(n^3\right)\mathclose{}}\)</span>. Multiplying the vector first takes fewer operations, by a factor of order <span class="math inline">\(n\)</span>.</p>
 </div>
 </section><section id="references" class="slide level2 unnumbered smaller scrollable"><h2>References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">

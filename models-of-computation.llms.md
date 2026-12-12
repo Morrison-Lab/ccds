@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-12 02:56:38 (PST)
+Last modified: 2026-12-12 03:00:32 (PST)
 
 To say that a problem needs a certain number of steps, we must first fix what a step is. This page defines the [Turing machine](#def-turing-machine), the model of computation that complexity theory uses, and shows why the choice of model hardly matters: the variants of the model, and ordinary computers, simulate each other with at most a polynomial increase in [running time](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time). It ends with the universal machine, one Turing machine that can run every other. The ${O\mathopen{}\left(\cdot\right)\mathclose{}}$ notation used here is [big-O notation](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o).
 
@@ -198,6 +198,26 @@ To say that a problem needs a certain number of steps, we must first fix what a 
 > **NOTE:**
 >
 > *Remark 5* (Interpreters are universal machines). A Python interpreter is a universal machine in the sense of [Theorem 2](#thm-universal-tm): one fixed program that runs any other program it is given as input. Arora and Barak ([2009, sec. 1.4](#ref-arora2009computational)) state [Theorem 2](#thm-universal-tm) with the bound $C \, T \log_2 T$. The ${\mathopen{}\left|w\right|\mathclose{}}$ term added here counts the steps $U$ spends reading past $w$, which can be long because of padding, and $T + 1$ keeps the bound positive when $T = 1$. They prove a version with $C \, T^2$ in place of $C \, T \log_2 T$ by an argument like that of [Remark 3](#rem-tm-robustness-proof), and they prove the stronger bound in section 1.7. The [Kolmogorov complexity](kolmogorov-complexity.llms.md#def-kolmogorov-complexity) of a string is defined with a universal machine that, unlike the one of [Theorem 2](#thm-universal-tm), reads a single program, and [halts](#def-turing-machine) only on programs none of which is a prefix of another.
+
+## 4 Exercises
+
+> **NOTE:**
+>
+> **Exercise 1 (Running the palindrome machine)** Evaluate by hand how many steps the machine of [the palindrome example](#exm-palindrome-machine) takes on the input $0100$.
+
+> **NOTE:**
+>
+> *Solution 1*. For the input $0100$, $n = 4$. The copy phase takes $n + 1 = 5$ steps and the rewind phase $n + 2 = 6$ ([palindromes in linear time](#exm-palindromes-linear-time)). The compare phase reads the input from the left and the copy from the right. Its first step reads $0$ from both and moves on, and its second step reads $1$ from the input and $0$ from the copy, so the machine writes $0$ and [halts](#def-turing-machine). The machine takes $5 + 6 + 2 = 13$ steps, and $0100$ is not a palindrome.
+
+> **NOTE:**
+>
+> **Exercise 2 (Encoding a pair)** Write out the [pair encoding](#def-pair-encoding) $\mathopen{}\left\langle 01, 11\right\rangle\mathclose{}$.
+
+> **NOTE:**
+>
+> *Solution 2*. Writing each digit of $01$ twice gives $0011$, then comes $01$, then $11$:
+>
+> $$\mathopen{}\left\langle 01, 11\right\rangle\mathclose{} = 00110111.$$
 
 ## Further reading
 

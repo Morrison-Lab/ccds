@@ -264,7 +264,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-12 02:56:38 (PST)</p>
+  <p class="date">Last modified: 2026-12-12 03:00:32 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -400,6 +400,19 @@ B(n) \stackrel{\text{def}}{=}C \mathopen{}\left(n + c \, n \log_2 (c \, n + 1)\r
 
 <div id="rem-time-hierarchy-general" class="proof remark">
 <p><span class="proof-title"><em>Remark 3</em> (Proof and consequences of the time hierarchy theorem). </span>A refinement of the proof of <a href="#/thm-time-hierarchy" class="quarto-xref">Theorem&nbsp;3</a> proves <a href="#/thm-time-hierarchy-general" class="quarto-xref">Theorem&nbsp;4</a>. It uses the same diagonal machine, but with a clock that costs a constant number of steps per simulated step on average, in place of the <span class="math inline">\({O\mathopen{}\left(\log_2 n\right)\mathclose{}}\)</span> steps per subtraction in the proof of <a href="#/thm-time-hierarchy" class="quarto-xref">Theorem&nbsp;3</a>. The extra <span class="math inline">\(\log_2 n\)</span> factor did no harm in that proof only because <span class="math inline">\(n^{1.4}\)</span> and <span class="math inline">\(n^{1.5}\)</span> differ by a power of <span class="math inline">\(n\)</span>. The <span class="math inline">\(\log_2 f(n)\)</span> factor in the hypothesis is the overhead of the universal machine in <a href="./models-of-computation.html#thm-universal-tm">the universal machine theorem</a>. Since <span class="math inline">\(n^c \log_2 n^c = o(n^{c + 1})\)</span>, <span class="math inline">\({\mathrm{DTIME}\mathopen{}\left(n^c\right)\mathclose{}}\)</span> is a proper subset of <span class="math inline">\({\mathrm{DTIME}\mathopen{}\left(n^{c + 1}\right)\mathclose{}}\)</span> for every integer <span class="math inline">\(c \ge 1\)</span>, so <a href="./p-and-np.html#def-class-p">the class P</a> is not equal to <span class="math inline">\({\mathrm{DTIME}\mathopen{}\left(n^c\right)\mathclose{}}\)</span> for any single constant <span class="math inline">\(c\)</span>.</p>
+</div>
+</section>
+<section id="sec-computability-exercises" class="slide level2" data-number="5">
+<h2><span class="header-section-number">5</span> Exercises</h2>
+<!-- No slidebreak here: the heading shares its slide with the exr-bounded-halting div. -->
+<div id="exr-bounded-halting" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Halting within a time limit)</strong></span> Let BH be the <a href="./p-and-np.html#def-decision-problem">decision problem</a> whose yes inputs are the strings <span class="math inline">\(w\)</span> such that the machine <span class="math inline">\(M_w\)</span> that <span class="math inline">\(w\)</span> <a href="./models-of-computation.html#def-tm-description">describes</a> <a href="./models-of-computation.html#def-turing-machine">halts</a> on the input <span class="math inline">\(0\)</span> within <span class="math inline">\(100\)</span> steps. Show that BH is <a href="#/def-decidable">decidable</a>.</p>
+</div>
+</section>
+<section class="slide level2">
+
+<div id="sol-bounded-halting" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>Add a work tape that counts steps to the <a href="./models-of-computation.html#thm-universal-tm">universal machine</a>, and run it on <span class="math inline">\(\mathopen{}\left\langle w, 0\right\rangle\mathclose{}\)</span>. Each time the machine finishes simulating one step of <span class="math inline">\(M_w\)</span>, it adds <span class="math inline">\(1\)</span> to the count. If <span class="math inline">\(M_w\)</span> <a href="./models-of-computation.html#def-turing-machine">halts</a> before the count passes <span class="math inline">\(100\)</span>, the machine outputs <span class="math inline">\(1\)</span>. If the count reaches <span class="math inline">\(101\)</span> first, the machine stops and outputs <span class="math inline">\(0\)</span>. It simulates at most <span class="math inline">\(101\)</span> steps of <span class="math inline">\(M_w\)</span>, so it halts on every input, and it outputs <span class="math inline">\(1\)</span> exactly when <span class="math inline">\(w \in \text{BH}\)</span>. So it <a href="./models-of-computation.html#def-tm-computes">decides</a> BH. The <a href="#/def-halting-problem">halting problem</a> has no such limit, so a machine that waits for <span class="math inline">\(M_w\)</span> to halt may wait forever.</p>
 </div>
 </section>
 <section id="further-reading" class="slide level2 unnumbered">

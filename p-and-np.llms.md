@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-12 02:56:38 (PST)
+Last modified: 2026-12-12 03:00:32 (PST)
 
 Some problems have fast algorithms; for others, the best known algorithms take time that grows exponentially with the size of the input. This page defines the [class P](p-and-np.llms.md#def-class-p) of problems with fast algorithms, and the [class NP](p-and-np.llms.md#def-class-np) of problems whose yes answers can be checked fast, measuring speed with [asymptotic notation](asymptotic-notation.llms.md).
 
@@ -203,6 +203,16 @@ Some problems have fast algorithms; for others, the best known algorithms take t
 > **NOTE:**
 >
 > *Remark 3* (The P versus NP question). Whether $\mathrm{P}= \mathrm{NP}$ is open: no one has shown that some problem in NP lies outside P, or found [polynomial-time](p-and-np.llms.md#def-runs-in-time) algorithms for every problem in NP ([Arora and Barak 2009, sec. 2.7](#ref-arora2009computational)). Most researchers expect the classes to differ, which would mean that, for some problems, checking a proposed answer is much easier than finding one.
+
+## 4 Exercises
+
+> **NOTE:**
+>
+> **Exercise 1 (Composite numbers are in NP)** Let COMPOSITE be the [decision problem](#def-decision-problem) whose yes inputs are the binary representations of the integers $m$ that have a divisor $d$ with $1 < d < m$. Show that COMPOSITE is in [NP](#def-class-np).
+
+> **NOTE:**
+>
+> *Solution 1*. Take $q(n) = n$, and read a certificate $u$ of length ${\mathopen{}\left|x\right|\mathclose{}}$ as the binary representation of a number $d$, with leading zeros allowed. The verifier $V(x, u)$ outputs $1$ when $x$ represents a number $m$, $1 < d < m$, and $d$ divides $m$, and outputs $0$ otherwise. Long division of $m$ by $d$ takes ${O\mathopen{}\left({\mathopen{}\left|x\right|\mathclose{}}^2\right)\mathclose{}}$ bit operations, and the comparisons take ${O\mathopen{}\left({\mathopen{}\left|x\right|\mathclose{}}\right)\mathclose{}}$, so $V$ [runs in polynomial time](#def-runs-in-time). If $x$ is a yes input, its divisor $d$ is less than $m$, so it has at most ${\mathopen{}\left|x\right|\mathclose{}}$ binary digits and some certificate $u$ represents it. If $x$ is a no input, no $d$ passes the check, so $V(x, u) = 0$ for every $u$.
 
 ## Further reading
 

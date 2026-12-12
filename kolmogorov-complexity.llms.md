@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-12 02:56:38 (PST)
+Last modified: 2026-12-12 03:00:32 (PST)
 
 Shannon [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) measures the information in a random source: how many binary digits, on average, its outcomes need. [Kolmogorov complexity](kolmogorov-complexity.llms.md#def-kolmogorov-complexity) measures the information in one string: the length of the shortest program that prints it. This page defines Kolmogorov complexity, shows that most strings cannot be compressed and that no program computes it, and shows that its expected value per symbol approaches the entropy. It builds on the [entropy](https://morrison-lab.github.io/itds/entropy.html) and [source coding](https://morrison-lab.github.io/itds/source-coding.html) pages in *Information Theory for Data Science*.
 
@@ -226,6 +226,16 @@ Shannon [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) m
 > **NOTE:**
 >
 > *Remark 3* (Entropy describes a distribution; Kolmogorov complexity describes a string). [Entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is the expected [surprisal](https://morrison-lab.github.io/itds/entropy.html#def-surprisal) of a random variable, so it is a property of a distribution and says nothing about any one outcome. [Kolmogorov complexity](kolmogorov-complexity.llms.md#def-kolmogorov-complexity) is a property of one string and needs no distribution. [Theorem 5](#thm-kolmogorov-entropy) says that the two agree on average, per symbol, for long independent sequences. For a single string they can disagree: the string $0101\ldots01$ in [Example 1](#exm-kolmogorov-simple-strings) has as many ones as zeros, like a typical outcome of fair coin flips, whose entropy is 1 bit per flip, but its Kolmogorov complexity per digit, ${K\mathopen{}\left(x \mid n\right)\mathclose{}}/n \le c/n$, tends to 0.
+
+## 5 Exercises
+
+> **NOTE:**
+>
+> **Exercise 1 (A string written twice)** For a binary string $x$, let $xx$ be $x$ followed by a second copy of $x$. Show that there is a constant $c$ such that ${K\mathopen{}\left(xx\right)\mathclose{}} \le {K\mathopen{}\left(x\right)\mathclose{}} + c$ for every binary string $x$.
+
+> **NOTE:**
+>
+> *Solution 1*. Let $p$ be a shortest program that outputs $x$, so ${\mathopen{}\left|p\right|\mathclose{}} = {K\mathopen{}\left(x\right)\mathclose{}}$. Since $U$ can run any program, there is a fixed program part $s$ that reads the program that follows it, runs it on a copy of $U$, and then prints its output twice. Because no halting program is a proper prefix of another, $s$ can tell where $p$ ends. The program $s$ followed by $p$ outputs $xx$, so ${K\mathopen{}\left(xx\right)\mathclose{}} \le {\mathopen{}\left|s\right|\mathclose{}} + {K\mathopen{}\left(x\right)\mathclose{}}$, and $c = {\mathopen{}\left|s\right|\mathclose{}}$ does not depend on $x$.
 
 ## Further reading
 

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-12 02:56:38 (PST)
+Last modified: 2026-12-12 03:00:32 (PST)
 
 The cost of an algorithm depends on the size $n$ of its input. Asymptotic notation compares how two costs grow as $n$ grows, ignoring constant factors and small inputs.
 
@@ -155,6 +155,20 @@ Figure 1: Five common growth rates for input sizes $n$ from 1 to 20. The vertic
 > [![Log-log plot of seconds per inner product against vector length D from 256 to about 4 million. The points rise roughly along a straight line of slope 1, and a dashed straight line of slope 1 lies on or above all of them.](asymptotic-notation_files/figure-html/fig-inner-product-timing-1.png)](asymptotic-notation_files/figure-html/fig-inner-product-timing-1.png "Figure 3: Measured time of one inner product of two random vectors of length D, on logarithmic axes, with the line c D (dashed) for the smallest c that keeps it on or above every point.")
 >
 > Figure 3: Measured time of one inner product of two random vectors of length $D$, on logarithmic axes, with the line $c D$ (dashed) for the smallest $c$ that keeps it on or above every point.
+
+## 3 Exercises
+
+> **NOTE:**
+>
+> **Exercise 1 (Counting the operations in Horner’s rule)** *Horner’s rule* evaluates the polynomial $a_0 + a_1 t + a_2 t^2 + \cdots + a_D t^D$ at a number $t$, for $D \ge 1$, by nesting the products:
+>
+> $$a_0 + t \mathopen{}\left(a_1 + t \mathopen{}\left(a_2 + \cdots + t \mathopen{}\left(a_{D-1} + t a_D\right)\mathclose{} \cdots\right)\mathclose{}\right)\mathclose{}. \tag{1}$$
+>
+> Show that [Equation 1](#eq-horner) takes ${\Theta\mathopen{}\left(D\right)\mathclose{}}$ arithmetic operations.
+
+> **NOTE:**
+>
+> *Solution 1*. Working from the innermost parentheses out, each of the $D$ levels multiplies the value so far by $t$ and then adds one coefficient, so [Equation 1](#eq-horner) takes $D$ multiplications and $D$ additions: $2D$ arithmetic operations in all. For every $D \ge 1$, the count $2D$ is at most $2 \cdot D$. So it is ${O\mathopen{}\left(D\right)\mathclose{}}$, with $c = 2$ and $N = 1$ in the definition of [big-O](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o). The count is also at least $1 \cdot D$, so it is ${\Omega\mathopen{}\left(D\right)\mathclose{}}$ ([big-Omega](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-omega)). Being both, it is ${\Theta\mathopen{}\left(D\right)\mathclose{}}$ ([big-Theta](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-theta)).
 
 ## Further reading
 

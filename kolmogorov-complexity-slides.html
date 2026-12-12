@@ -331,7 +331,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-12 02:56:38 (PST)</p>
+  <p class="date">Last modified: 2026-12-12 03:00:32 (PST)</p>
 </section><section class="slide level2"><p>Shannon <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> measures the information in a random source: how many binary digits, on average, its outcomes need. <a href="./kolmogorov-complexity.html#def-kolmogorov-complexity">Kolmogorov complexity</a> measures the information in one string: the length of the shortest program that prints it. This page defines Kolmogorov complexity, shows that most strings cannot be compressed and that no program computes it, and shows that its expected value per symbol approaches the entropy. It builds on the <a href="https://morrison-lab.github.io/itds/entropy.html">entropy</a> and <a href="https://morrison-lab.github.io/itds/source-coding.html">source coding</a> pages in <em>Information Theory for Data Science</em>.</p>
 </section><section id="sec-kolmogorov-definition" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Shortest descriptions</h2>
@@ -515,6 +515,15 @@ Figure&nbsp;2: Compressed length per flip of <span class="math inline">\(n = 100
 </div>
 </section><section class="slide level2"><div id="rem-kolmogorov-vs-entropy" class="proof remark">
 <p><span class="proof-title"><em>Remark 3</em> (Entropy describes a distribution; Kolmogorov complexity describes a string). </span><a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">Entropy</a> is the expected <a href="https://morrison-lab.github.io/itds/entropy.html#def-surprisal">surprisal</a> of a random variable, so it is a property of a distribution and says nothing about any one outcome. <a href="./kolmogorov-complexity.html#def-kolmogorov-complexity">Kolmogorov complexity</a> is a property of one string and needs no distribution. <a href="#/thm-kolmogorov-entropy" class="quarto-xref">Theorem&nbsp;5</a> says that the two agree on average, per symbol, for long independent sequences. For a single string they can disagree: the string <span class="math inline">\(0101\ldots01\)</span> in <a href="#/exm-kolmogorov-simple-strings" class="quarto-xref">Example&nbsp;1</a> has as many ones as zeros, like a typical outcome of fair coin flips, whose entropy is 1 bit per flip, but its Kolmogorov complexity per digit, <span class="math inline">\({K\mathopen{}\left(x \mid n\right)\mathclose{}}/n \le c/n\)</span>, tends to 0.</p>
+</div>
+</section><section id="sec-kolmogorov-complexity-exercises" class="slide level2" data-number="5"><h2>
+<span class="header-section-number">5</span> Exercises</h2>
+<!-- No slidebreak here: the heading shares its slide with the exr-kolmogorov-doubled div. -->
+<div id="exr-kolmogorov-doubled" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (A string written twice)</strong></span> For a binary string <span class="math inline">\(x\)</span>, let <span class="math inline">\(xx\)</span> be <span class="math inline">\(x\)</span> followed by a second copy of <span class="math inline">\(x\)</span>. Show that there is a constant <span class="math inline">\(c\)</span> such that <span class="math inline">\({K\mathopen{}\left(xx\right)\mathclose{}} \le {K\mathopen{}\left(x\right)\mathclose{}} + c\)</span> for every binary string <span class="math inline">\(x\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-kolmogorov-doubled" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>Let <span class="math inline">\(p\)</span> be a shortest program that outputs <span class="math inline">\(x\)</span>, so <span class="math inline">\({\mathopen{}\left|p\right|\mathclose{}} = {K\mathopen{}\left(x\right)\mathclose{}}\)</span>. Since <span class="math inline">\(U\)</span> can run any program, there is a fixed program part <span class="math inline">\(s\)</span> that reads the program that follows it, runs it on a copy of <span class="math inline">\(U\)</span>, and then prints its output twice. Because no halting program is a proper prefix of another, <span class="math inline">\(s\)</span> can tell where <span class="math inline">\(p\)</span> ends. The program <span class="math inline">\(s\)</span> followed by <span class="math inline">\(p\)</span> outputs <span class="math inline">\(xx\)</span>, so <span class="math inline">\({K\mathopen{}\left(xx\right)\mathclose{}} \le {\mathopen{}\left|s\right|\mathclose{}} + {K\mathopen{}\left(x\right)\mathclose{}}\)</span>, and <span class="math inline">\(c = {\mathopen{}\left|s\right|\mathclose{}}\)</span> does not depend on <span class="math inline">\(x\)</span>.</p>
 </div>
 </section><section id="further-reading" class="slide level2 unnumbered"><h2>Further reading</h2>
 <!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
