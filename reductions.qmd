@@ -94,6 +94,10 @@ Reductions compare the difficulty of the problems in
 
 {{< include ccds/_subfiles/_rem-best-subset-hard.qmd >}}
 
+## Further reading {.unnumbered}
+
+{{< include ccds/_subfiles/_read-reductions.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}

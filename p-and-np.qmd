@@ -72,6 +72,10 @@ measuring speed with [asymptotic notation](asymptotic-notation.qmd).
 
 {{< include ccds/_subfiles/_rem-p-vs-np.qmd >}}
 
+## Further reading {.unnumbered}
+
+{{< include ccds/_subfiles/_read-p-and-np.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}

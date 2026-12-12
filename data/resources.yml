@@ -1,0 +1,96 @@
+# The books and course pages these notes draw on, in one place (ccds#37).
+# tools/reading_list.py writes the home page's "Starting materials" list and
+# each topic page's Read box from this file; edit it here, then rerun
+# `python3 tools/reading_list.py`.
+#
+# Fields:
+#   key:      citation key in references.bib (books and papers), with an
+#             optional title for the home page list, or
+#   title, url, by:  for a resource with no bib entry (course pages)
+#   free:     the page where the authors publish a free copy, with its link text
+#   home:     what the home page's list says about it (omit to leave it off)
+#   pages:    topic page (file stem) -> optional locator, and a noun phrase
+#             for what it covers there.
+# Link only official copies.
+
+resources:
+  - key: arora2009computational
+    title: "*Computational Complexity: A Modern Approach*"
+    free:
+      url: https://theory.cs.princeton.edu/complexity/
+      text: the authors' book page
+    home: the main starting point for complexity theory.
+    pages:
+      models-of-computation:
+        locator: sections 1.2 to 1.4
+        covers: >-
+          [Turing machines](models-of-computation.qmd#def-turing-machine),
+          their [running time](p-and-np.qmd#def-running-time),
+          and the universal machine.
+      computability:
+        locator: sections 1.5 and 3.1
+        covers: uncomputability and the time hierarchy theorem.
+      p-and-np:
+        locator: sections 1.6 and 2.1
+        covers: the classes P and NP.
+      reductions:
+        locator: sections 2.2 to 2.4
+        covers: reductions and NP-completeness.
+
+  - key: cormen2009introduction
+    pages:
+      asymptotic-notation:
+        locator: chapter 3
+        covers: asymptotic notation and the growth of common functions.
+
+  - key: cover2006elements
+    pages:
+      kolmogorov-complexity:
+        locator: chapter 14
+        covers: >-
+          [Kolmogorov complexity](kolmogorov-complexity.qmd#def-kolmogorov-complexity)
+          and its relation to
+          [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
+
+  - key: li2019introduction
+    pages:
+      kolmogorov-complexity:
+        locator: chapters 2 and 6
+        covers: plain and prefix Kolmogorov complexity.
+
+  - key: turing1937computable
+    pages:
+      computability:
+        covers: >-
+          [Turing machines](models-of-computation.qmd#def-turing-machine)
+          and the first proof that a problem is
+          [undecidable](computability.qmd#def-decidable).
+
+  - title: "CS154: Introduction to the Theory of Computation"
+    url: https://theory.stanford.edu/~liyang/teaching/computability.html
+    by: Omer Reingold and Li-Yang Tan
+    home: |-
+      which covers automata, computability and complexity,
+      using Michael Sipser's *Introduction to the Theory of Computation*,
+      with lecture slides and videos.
+
+  - title: "CS154: Introduction to Automata and Complexity Theory"
+    url: https://theory.stanford.edu/~rajeev/cs154.html
+    by: Spring 2009, with Rajeev Motwani among the course staff
+    home: with handouts, homework and a reading list.
+
+  - title: "*Introduction to Automata Theory, Languages, and Computation*"
+    url: http://infolab.stanford.edu/~ullman/ialc.html
+    by: Jeff Ullman's home page for the book
+    home: |-
+      the textbook the 2009 CS154 page links.
+      The page has solutions to starred exercises, errata, slides, and past CS154 course materials.
+
+  - title: "CS254: Computational Complexity"
+    url: https://theory.stanford.edu/~liyang/teaching/complexity.html
+    by: Li-Yang Tan
+    home: |-
+      which covers space complexity, the polynomial hierarchy,
+      randomized and non-uniform computation, and interactive proofs.
+      It uses Arora and Barak and Avi Wigderson's *Mathematics and Computation*,
+      and links a reading for each lecture.
