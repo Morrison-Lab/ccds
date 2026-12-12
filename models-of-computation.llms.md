@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-12 00:42:58 (PST)
+Last modified: 2026-12-12 00:46:23 (PST)
 
 To say that a problem needs a certain number of steps, we must first fix what a step is. This page defines the [Turing machine](#def-turing-machine), the model of computation that complexity theory uses, and shows why the choice of model hardly matters: the variants of the model, and ordinary computers, simulate each other with at most a polynomial increase in [running time](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time). It ends with the universal machine, one Turing machine that can run every other. The ${O\mathopen{}\left(\cdot\right)\mathclose{}}$ notation used here is [big-O notation](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o).
 
@@ -109,6 +109,12 @@ To say that a problem needs a certain number of steps, we must first fix what a 
 > **NOTE:**
 >
 > *Remark 5* (Interpreters are universal machines). A Python interpreter is a universal machine in the sense of [Theorem 2](#thm-universal-tm): one fixed program that runs any other program it is given as input. Arora and Barak ([2009, sec. 1.4](#ref-arora2009computational)) state [Theorem 2](#thm-universal-tm) with the bound $C \, T \log_2 T$. The ${\mathopen{}\left|w\right|\mathclose{}}$ term added here counts the steps $U$ spends reading past $w$, which can be long because of padding, and $T + 1$ keeps the bound positive when $T = 1$. They prove a version with $C \, T^2$ in place of $C \, T \log_2 T$ by an argument like that of [Remark 3](#rem-tm-robustness-proof), and they prove the stronger bound in section 1.7. The [Kolmogorov complexity](kolmogorov-complexity.llms.md#def-kolmogorov-complexity) of a string is defined with a universal machine that, unlike the one of [Theorem 2](#thm-universal-tm), reads a single program, and [halts](#def-turing-machine) only on programs none of which is a prefix of another.
+
+## Further reading
+
+> **NOTE:**
+>
+> - Arora and Barak ([2009, sec. 1.2](#ref-arora2009computational) to 1.4): [Turing machines](models-of-computation.llms.md#def-turing-machine), their [running time](p-and-np.llms.md#def-running-time), and the universal machine. A free draft is on [the authors’ book page](https://theory.cs.princeton.edu/complexity/).
 
 ## References
 

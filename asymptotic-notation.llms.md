@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-12 00:42:58 (PST)
+Last modified: 2026-12-12 00:46:23 (PST)
 
 The cost of an algorithm depends on the size $n$ of its input. Asymptotic notation compares how two costs grow as $n$ grows, ignoring constant factors and small inputs.
 
@@ -115,6 +115,14 @@ Figure 1: Five common growth rates for input sizes $n$ from 1 to 20. The vertic
 >
 > Computing it takes $D$ multiplications, one for each product $x_d z_d$, and $D - 1$ additions to sum the $D$ products: $2D - 1$ arithmetic operations in all. Since $2D - 1 \le 2D$ for every $D \ge 1$, the cost is ${O\mathopen{}\left(D\right)\mathclose{}}$, with $D$ in the role of $n$, $c = 2$ and $N = 1$ in the definition of [big-O](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o). Since $2D - 1 \ge D$ for every $D \ge 1$, it is also ${\Omega\mathopen{}\left(D\right)\mathclose{}}$ ([big-Omega](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-omega)), so it is ${\Theta\mathopen{}\left(D\right)\mathclose{}}$ ([big-Theta](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-theta)). When a machine learning text says an inner product “costs ${O\mathopen{}\left(D\right)\mathclose{}}$”, it means this count of operations, up to a constant factor.
 
+## Further reading
+
+> **NOTE:**
+>
+> - Cormen et al. ([2009, chap. 3](#ref-cormen2009introduction)): asymptotic notation and the growth of common functions.
+
 ## References
+
+Cormen, Thomas H., Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein. 2009. *Introduction to Algorithms*. 3rd ed. MIT Press.
 
 Back to top

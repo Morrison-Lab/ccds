@@ -60,6 +60,18 @@
     ]
   },
   {
+    "objectID": "reductions.html#further-reading",
+    "href": "reductions.html#further-reading",
+    "title": "Reductions and NP-completeness",
+    "section": "Further reading",
+    "text": "Further reading\n\n\n\n\n\n\n\n\nReadingRead\n\n\n\n\n\n\nArora and Barak (2009, sec. 2.2 to 2.4): reductions and NP-completeness. A free draft is on the authors’ book page.",
+    "crumbs": [
+      "Measuring cost",
+      "Hardness",
+      "Reductions and NP-completeness"
+    ]
+  },
+  {
     "objectID": "reductions.html#references",
     "href": "reductions.html#references",
     "title": "Reductions and NP-completeness",
@@ -120,6 +132,18 @@
     ]
   },
   {
+    "objectID": "models-of-computation.html#further-reading",
+    "href": "models-of-computation.html#further-reading",
+    "title": "Models of computation",
+    "section": "Further reading",
+    "text": "Further reading\n\n\n\n\n\n\n\n\nReadingRead\n\n\n\n\n\n\nArora and Barak (2009, sec. 1.2 to 1.4): Turing machines, their running time, and the universal machine. A free draft is on the authors’ book page.",
+    "crumbs": [
+      "Measuring cost",
+      "Computability",
+      "Models of computation"
+    ]
+  },
+  {
     "objectID": "models-of-computation.html#references",
     "href": "models-of-computation.html#references",
     "title": "Models of computation",
@@ -150,7 +174,7 @@
     "href": "index.html#starting-materials",
     "title": "Computational Complexity for Data Science",
     "section": "Starting materials",
-    "text": "Starting materials\nThese notes are written fresh, but they draw on the following books and Stanford course pages.\n\nSanjeev Arora and Boaz Barak, Computational Complexity: A Modern Approach, the main starting point for complexity theory.\nCS154: Introduction to the Theory of Computation (Omer Reingold and Li-Yang Tan), which covers automata, computability and complexity, using Michael Sipser’s Introduction to the Theory of Computation, with lecture slides and videos.\nCS154: Introduction to Automata and Complexity Theory (Spring 2009, with Rajeev Motwani among the course staff), with handouts, homework and a reading list.\nIntroduction to Automata Theory, Languages, and Computation, Jeff Ullman’s home page for the book, which is the textbook the 2009 CS154 page links. It has solutions to starred exercises, errata, slides, and past CS154 course materials.\nCS254: Computational Complexity (Li-Yang Tan), which covers space complexity, the polynomial hierarchy, randomized and non-uniform computation, and interactive proofs. It uses Arora and Barak and Avi Wigderson’s Mathematics and Computation, and links a reading for each lecture."
+    "text": "Starting materials\nThese notes are written fresh, but they draw on the following books and Stanford course pages.\n\n\nComputational Complexity: A Modern Approach (Arora and Barak 2009), the main starting point for complexity theory. A free draft is on the authors’ book page.\nCS154: Introduction to the Theory of Computation (Omer Reingold and Li-Yang Tan), which covers automata, computability and complexity, using Michael Sipser’s Introduction to the Theory of Computation, with lecture slides and videos.\nCS154: Introduction to Automata and Complexity Theory (Spring 2009, with Rajeev Motwani among the course staff), with handouts, homework and a reading list.\nIntroduction to Automata Theory, Languages, and Computation (Jeff Ullman’s home page for the book), the textbook the 2009 CS154 page links. The page has solutions to starred exercises, errata, slides, and past CS154 course materials.\nCS254: Computational Complexity (Li-Yang Tan), which covers space complexity, the polynomial hierarchy, randomized and non-uniform computation, and interactive proofs. It uses Arora and Barak and Avi Wigderson’s Mathematics and Computation, and links a reading for each lecture."
   },
   {
     "objectID": "index.html#using-these-notes-in-another-site",
@@ -158,6 +182,13 @@
     "title": "Computational Complexity for Data Science",
     "section": "Using these notes in another site",
     "text": "Using these notes in another site\nCourse sites link to these pages by URL. They do not include this repository as a git submodule. A host site that keeps a copy of this repository at its root, named ccds, can still include fragments with paths that start with ccds/.  This site includes its own fragments the same way, through a ccds symlink that points at the repository root.\nQuarto resolves @id cross-references only within one rendered page, so a host site that links to a result here uses an explicit link to the page and anchor."
+  },
+  {
+    "objectID": "index.html#references",
+    "href": "index.html#references",
+    "title": "Computational Complexity for Data Science",
+    "section": "References",
+    "text": "References\n\n\nArora, Sanjeev, and Boaz Barak. 2009. Computational Complexity: A Modern Approach. Cambridge University Press. https://doi.org/10.1017/CBO9780511804090."
   },
   {
     "objectID": "asymptotic-notation.html",
@@ -190,11 +221,21 @@
     ]
   },
   {
+    "objectID": "asymptotic-notation.html#further-reading",
+    "href": "asymptotic-notation.html#further-reading",
+    "title": "Asymptotic notation",
+    "section": "Further reading",
+    "text": "Further reading\n\n\n\n\n\n\n\n\nReadingRead\n\n\n\n\n\n\n\nCormen et al. (2009, chap. 3): asymptotic notation and the growth of common functions.",
+    "crumbs": [
+      "Measuring cost"
+    ]
+  },
+  {
     "objectID": "asymptotic-notation.html#references",
     "href": "asymptotic-notation.html#references",
     "title": "Asymptotic notation",
     "section": "References",
-    "text": "References",
+    "text": "References\n\n\nCormen, Thomas H., Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein. 2009. Introduction to Algorithms. 3rd ed. MIT Press.",
     "crumbs": [
       "Measuring cost"
     ]
@@ -260,6 +301,18 @@
     ]
   },
   {
+    "objectID": "computability.html#further-reading",
+    "href": "computability.html#further-reading",
+    "title": "Computability",
+    "section": "Further reading",
+    "text": "Further reading\n\n\n\n\n\n\n\n\nReadingRead\n\n\n\n\n\n\nArora and Barak (2009, secs. 1.5 and 3.1): uncomputability and the time hierarchy theorem. A free draft is on the authors’ book page.\nTuring (1937): Turing machines and the first proof that a problem is undecidable.",
+    "crumbs": [
+      "Measuring cost",
+      "Computability",
+      "Computability"
+    ]
+  },
+  {
     "objectID": "computability.html#references",
     "href": "computability.html#references",
     "title": "Computability",
@@ -286,7 +339,7 @@
     "objectID": "kolmogorov-complexity.html#sec-kolmogorov-definition",
     "href": "kolmogorov-complexity.html#sec-kolmogorov-definition",
     "title": "Kolmogorov complexity",
-    "section": "1 Shortest descriptions",
+    "section": "\n1 Shortest descriptions",
     "text": "1 Shortest descriptions\n\n\n\n\n\n\n\n\nDefinition 1 (Kolmogorov complexity) Fix a universal computer \\(U\\): a Turing machine, or an interpreter for a programming language, that reads a program \\(p\\), a finite string of binary digits, and either runs forever or halts and outputs a binary string \\(U(p)\\). Assume no program on which \\(U\\) halts is a proper prefix of another, as happens when \\(U\\) reads its program one digit at a time and must itself decide where the program ends.\nThe Kolmogorov complexity of a binary string \\(x\\) is the length of a shortest program that outputs \\(x\\):\n\\[{K\\mathopen{}\\left(x\\right)\\mathclose{}} \\stackrel{\\text{def}}{=}\\min {\\mathopen{}\\left\\{{\\mathopen{}\\left|p\\right|\\mathclose{}} : U(p) = x\\right\\}\\mathclose{}},\\]\nwhere \\({\\mathopen{}\\left|p\\right|\\mathclose{}}\\) is the number of digits in \\(p\\). This definition follows Cover and Thomas (2006, sec. 14.2).\n\n\n\n\n\n\n\n\n\n\n\nDefinition 2 (Conditional Kolmogorov complexity) Let the universal computer \\(U\\) of Definition 1 also receive an integer \\(n\\) as an input, so that it outputs \\(U(p, n)\\) if it halts on program \\(p\\). Assume that, for each fixed \\(n\\), no program on which \\(U\\) halts is a proper prefix of another. The conditional Kolmogorov complexity of a binary string \\(x\\) given \\(n\\) is\n\\[{K\\mathopen{}\\left(x \\mid n\\right)\\mathclose{}} \\stackrel{\\text{def}}{=}\\min {\\mathopen{}\\left\\{{\\mathopen{}\\left|p\\right|\\mathclose{}} : U(p, n) = x\\right\\}\\mathclose{}}.\\]\nCover and Thomas (2006, sec. 14.2) define it the same way.\n\n\n\n\n\n\n\n\n\n\n\nTheorem 1 (The choice of computer changes \\(K\\) by at most a constant) Let \\(K_U\\) and \\(K_A\\) be the Kolmogorov complexities and conditional Kolmogorov complexities defined with universal computers \\(U\\) and \\(A\\). There is a constant \\(c_A\\), which depends on \\(U\\) and \\(A\\) but not on \\(x\\) or \\(n\\), such that\n\\[K_U\\mathopen{}\\left(x\\right)\\mathclose{} \\le K_A\\mathopen{}\\left(x\\right)\\mathclose{} + c_A\n\\quad \\text{and} \\quad\nK_U\\mathopen{}\\left(x \\mid n\\right)\\mathclose{} \\le K_A\\mathopen{}\\left(x \\mid n\\right)\\mathclose{} + c_A\\]\nfor every binary string \\(x\\) and every integer \\(n\\).\n\n\n\n\n\n\n\n\n\n\nProofProof\n\n\n\n\n\n\nProof. Because \\(U\\) is universal, some program \\(s_A\\) makes \\(U\\) simulate \\(A\\): given \\(s_A\\) followed by a program \\(p\\) for \\(A\\), \\(U\\) outputs whatever \\(A\\) outputs on \\(p\\). So if \\(p\\) is a shortest program for \\(x\\) on \\(A\\), then \\(s_A\\) followed by \\(p\\) is a program for \\(x\\) on \\(U\\), and \\(K_U\\mathopen{}\\left(x\\right)\\mathclose{} \\le {\\mathopen{}\\left|s_A\\right|\\mathclose{}} + {\\mathopen{}\\left|p\\right|\\mathclose{}} = K_A\\mathopen{}\\left(x\\right)\\mathclose{} + {\\mathopen{}\\left|s_A\\right|\\mathclose{}}\\). The same program \\(s_A\\) also passes \\(n\\) on to \\(A\\), which gives the conditional bound in the same way. Take \\(c_A = {\\mathopen{}\\left|s_A\\right|\\mathclose{}}\\). Cover and Thomas (2006, sec. 14.2) give this argument in full.\n\n\n\n\n\n\n\n\n\n\n\nRemark 1 (Why the choice of computer hardly matters). Applying Theorem 1 with the roles of \\(U\\) and \\(A\\) swapped gives a constant \\(c'_A\\) with \\(K_A\\mathopen{}\\left(x\\right)\\mathclose{} \\le K_U\\mathopen{}\\left(x\\right)\\mathclose{} + c'_A\\). Together, \\(\\mathopen{}\\left|K_U\\mathopen{}\\left(x\\right)\\mathclose{} - K_A\\mathopen{}\\left(x\\right)\\mathclose{}\\right|\\mathclose{} \\le \\max(c_A, c'_A)\\) for every \\(x\\), and in the same way \\(\\mathopen{}\\left|K_U\\mathopen{}\\left(x \\mid n\\right)\\mathclose{} - K_A\\mathopen{}\\left(x \\mid n\\right)\\mathclose{}\\right|\\mathclose{} \\le \\max(c_A, c'_A)\\) for every \\(x\\) and \\(n\\). The constant can be large, so the complexity of one short string means little, but statements about how \\({K\\mathopen{}\\left(x\\right)\\mathclose{}}\\) grows with the length of \\(x\\) do not depend on the computer. From here on, \\(U\\) is fixed and dropped from the notation.\n\n\n\n\n\n\n\n\n\n\n\nTheorem 2 (A string is never much more complex than its length) There is a constant \\(c\\) such that every binary string \\(x\\) of length \\(n\\) has\n\\[{K\\mathopen{}\\left(x \\mid n\\right)\\mathclose{}} \\le n + c\\]\nand, when \\(n \\ge 1\\),\n\\[{K\\mathopen{}\\left(x\\right)\\mathclose{}} \\le n + 2 \\log_2 n + c.\\]\n\n\n\n\n\n\n\n\n\n\nProofProof\n\n\n\n\n\n\nProof. For the first bound, the program “print the next \\(n\\) digits” followed by the \\(n\\) digits of \\(x\\) outputs \\(x\\). Because \\(U\\) is given \\(n\\), the program needs no marker to show where it ends, and its fixed part has some length \\(c_1\\). So \\({K\\mathopen{}\\left(x \\mid n\\right)\\mathclose{}} \\le n + c_1\\).\nFor the second bound, the program must also describe \\(n\\) in a way that shows where the description ends.  Write \\(n\\) in binary, which takes \\(\\mathopen{}\\left\\lfloor\\log_2 n\\right\\rfloor\\mathclose{} + 1\\) digits, repeat each digit twice, and end with the pair \\(01\\). This takes \\(2 \\mathopen{}\\left\\lfloor\\log_2 n\\right\\rfloor\\mathclose{} + 4 \\le 2 \\log_2 n + 4\\) digits. A program that reads this description of \\(n\\) and then prints the next \\(n\\) digits  has length at most \\(n + 2 \\log_2 n + 4 + c_2\\) for a constant \\(c_2\\). Take \\(c = \\max(c_1, c_2 + 4)\\). Cover and Thomas (2006, sec. 14.2) prove both bounds.\n\n\n\n\n\n\n\n\n\n\n\nExample 1 (Simple strings)  \n\nFor \\(n \\ge 1\\), the string \\(x\\) of \\(n\\) zeros has \\({K\\mathopen{}\\left(x \\mid n\\right)\\mathclose{}} \\le c\\) for a constant \\(c\\), since the program “print \\(n\\) zeros” does not grow with \\(n\\). Without \\(n\\) given, the program must also describe \\(n\\), and the proof of Theorem 2 gives \\({K\\mathopen{}\\left(x\\right)\\mathclose{}} \\le 2 \\log_2 n + c'\\).\nThe string \\(x = 0101\\ldots01\\) of length \\(n\\), for even \\(n \\ge 2\\), also has \\({K\\mathopen{}\\left(x \\mid n\\right)\\mathclose{}} \\le c\\), since the program “print \\(01\\) until \\(n\\) digits are printed” does not grow with \\(n\\). Half its digits are ones, as expected of \\(n\\) fair coin flips.\nThe string \\(x\\) of the first \\(n\\) binary digits of \\(\\pi\\) also has \\({K\\mathopen{}\\left(x \\mid n\\right)\\mathclose{}} \\le c\\): a fixed program computes as many digits of \\(\\pi\\) as asked. The digits show no obvious pattern, yet they are as compressible as a string of zeros.",
     "crumbs": [
       "Measuring cost",
@@ -297,7 +350,7 @@
     "objectID": "kolmogorov-complexity.html#sec-incompressible-strings",
     "href": "kolmogorov-complexity.html#sec-incompressible-strings",
     "title": "Kolmogorov complexity",
-    "section": "2 Incompressible strings",
+    "section": "\n2 Incompressible strings",
     "text": "2 Incompressible strings\n\n\n\n\n\n\n\n\nTheorem 3 (Most strings are incompressible) Let \\(n \\ge 1\\) and \\(0 \\le k \\le n\\) be integers. Fewer than \\(2^{n-k}\\) of the \\(2^n\\) binary strings of length \\(n\\) satisfy \\({K\\mathopen{}\\left(x \\mid n\\right)\\mathclose{}} &lt; n - k\\). In particular, at least one string of length \\(n\\) has \\({K\\mathopen{}\\left(x \\mid n\\right)\\mathclose{}} \\ge n\\).\n\n\n\n\n\n\n\n\n\n\nProofProof\n\n\n\n\n\n\nProof. There are \\(2^j\\) binary strings of length \\(j\\), so the number of programs of length less than \\(n - k\\) is\n\\[\\sum_{j=0}^{n-k-1} 2^j = 2^{n-k} - 1,\\]\nwhere the sum is empty, and equal to \\(0\\), when \\(k = n\\).\nGiven \\(n\\), each program outputs at most one string, so at most \\(2^{n-k} - 1\\) strings \\(x\\) have a program shorter than \\(n - k\\). With \\(k = 0\\), at most \\(2^n - 1\\) of the \\(2^n\\) strings of length \\(n\\) have \\({K\\mathopen{}\\left(x \\mid n\\right)\\mathclose{}} &lt; n\\), which leaves at least one with \\({K\\mathopen{}\\left(x \\mid n\\right)\\mathclose{}} \\ge n\\).\n\n\n\n\n\n\n\n\n\n\n\nRemark 2 (Incompressible strings look random). By Theorem 3, if \\(x\\) is drawn uniformly from the strings of length \\(n\\), for example by \\(n\\) fair coin flips, then \\({\\Pr\\mathopen{}\\left({K\\mathopen{}\\left(x \\mid n\\right)\\mathclose{}} &lt; n - k\\right)\\mathclose{}} &lt; 2^{n-k} / 2^n = 2^{-k}\\). So a string of \\(n\\) fair coin flips can be compressed by more than \\(k\\) digits with probability less than \\(2^{-k}\\). A string with \\({K\\mathopen{}\\left(x \\mid n\\right)\\mathclose{}} \\ge n\\) has no description shorter than itself.  Li and Vitányi (2019, chap. 2) call a string random when it is incompressible in this sense, for a variant of \\(K\\) whose programs need not be prefix-free. A proof can pick an incompressible string and show that some property must hold for it, or else the string would have a short description.  Li and Vitányi (2019, chap. 6) call this the incompressibility method.",
     "crumbs": [
       "Measuring cost",
@@ -308,7 +361,7 @@
     "objectID": "kolmogorov-complexity.html#sec-kolmogorov-uncomputable",
     "href": "kolmogorov-complexity.html#sec-kolmogorov-uncomputable",
     "title": "Kolmogorov complexity",
-    "section": "3 Kolmogorov complexity is uncomputable",
+    "section": "\n3 Kolmogorov complexity is uncomputable",
     "text": "3 Kolmogorov complexity is uncomputable\n\n\n\n\n\n\n\n\nTheorem 4 (Kolmogorov complexity cannot be computed) No program takes a binary string \\(x\\) as input and outputs \\({K\\mathopen{}\\left(x\\right)\\mathclose{}}\\).\n\n\n\n\n\n\n\n\n\n\nProofProof\n\n\n\n\n\n\nProof. Suppose a program \\(Q\\) halts on every binary string \\(x\\) and outputs \\({K\\mathopen{}\\left(x\\right)\\mathclose{}}\\). For each integer \\(m \\ge 1\\), consider the program \\(P_m\\) that does the following: list binary strings in order of length, and in lexicographic order within each length, use \\(Q\\) to compute \\({K\\mathopen{}\\left(x\\right)\\mathclose{}}\\) for each one, and output the first \\(x\\) with \\({K\\mathopen{}\\left(x\\right)\\mathclose{}} \\ge m\\). Such an \\(x\\) exists, because fewer than \\(2^m\\) programs are shorter than \\(m\\), so \\(P_m\\) halts, and its output \\(x\\) has \\({K\\mathopen{}\\left(x\\right)\\mathclose{}} \\ge m\\).\nThe program \\(P_m\\) consists of a fixed part, of some length \\(c\\), and a description of \\(m\\) that shows where it ends,  which the proof of Theorem 2 writes in at most \\(2 \\log_2 m + 4\\) digits. So the output \\(x\\) of \\(P_m\\) also has \\({K\\mathopen{}\\left(x\\right)\\mathclose{}} \\le 2 \\log_2 m + 4 + c\\), and together\n\\[m \\le {K\\mathopen{}\\left(x\\right)\\mathclose{}} \\le 2 \\log_2 m + 4 + c.\\]\nThe left side grows faster than the right, so this fails once \\(m\\) is large enough, and no such \\(Q\\) exists. The argument formalizes the Berry paradox, “the smallest positive integer not definable in under sixty letters”, and Cover and Thomas (2006, chap. 14) discuss why \\(K\\) cannot be computed.",
     "crumbs": [
       "Measuring cost",
@@ -319,8 +372,19 @@
     "objectID": "kolmogorov-complexity.html#sec-kolmogorov-entropy",
     "href": "kolmogorov-complexity.html#sec-kolmogorov-entropy",
     "title": "Kolmogorov complexity",
-    "section": "4 Kolmogorov complexity and entropy",
-    "text": "4 Kolmogorov complexity and entropy\n\n\n\n\n\n\n\n\nTheorem 5 (Expected Kolmogorov complexity per symbol approaches the entropy) Let \\(X_1, X_2, \\ldots\\) be independent copies of a random variable \\(X\\) that takes values in a finite set \\(\\mathcal{X}\\), each value written as a different binary string of one fixed length, and let \\({\\mathbb{H}\\mathopen{}\\left(X\\right)\\mathclose{}}\\) be the entropy of \\(X\\) with base-2 logarithms. Write \\(X^n = (X_1, \\ldots, X_n)\\). There is a constant \\(c\\), which depends on \\(\\mathcal{X}\\) and \\(U\\) but not on \\(n\\), such that, for every \\(n \\ge 1\\),\n\\[\n{\\mathbb{H}\\mathopen{}\\left(X\\right)\\mathclose{}}\n\\le \\frac{1}{n} {\\mathbb{E}\\mathopen{}\\left[{K\\mathopen{}\\left(X^n \\mid n\\right)\\mathclose{}}\\right]\\mathclose{}}\n\\le {\\mathbb{H}\\mathopen{}\\left(X\\right)\\mathclose{}} + \\frac{(\\mathopen{}\\left|\\mathcal{X}\\right|\\mathclose{} - 1) \\log_2 n}{n} + \\frac{c}{n}.\n\\]\nSo \\(\\frac{1}{n} {\\mathbb{E}\\mathopen{}\\left[{K\\mathopen{}\\left(X^n \\mid n\\right)\\mathclose{}}\\right]\\mathclose{}} \\to {\\mathbb{H}\\mathopen{}\\left(X\\right)\\mathclose{}}\\) as \\(n \\to \\infty\\). This result is Theorem 14.3.1 of Cover and Thomas (2006).\n\n\n\n\n\n\n\n\n\n\nProofProof\n\n\n\n\n\n\nProof. For the lower bound, send each outcome \\(x^n\\) of \\(X^n\\) to a shortest program that outputs it given \\(n\\). Different outcomes get different programs, because a program determines its output, and no halting program is a prefix of another, so this assignment is a prefix code for \\(X^n\\), which makes it uniquely decodable. Its expected length is \\({\\mathbb{E}\\mathopen{}\\left[{K\\mathopen{}\\left(X^n \\mid n\\right)\\mathclose{}}\\right]\\mathclose{}}\\). If \\(X\\) takes only one value with positive probability, then \\({\\mathbb{H}\\mathopen{}\\left(X\\right)\\mathclose{}} = 0\\) and the lower bound holds trivially. Otherwise, \\(X^n\\) also takes at least two values with positive probability, and part 1 of the source coding theorem gives \\({\\mathbb{E}\\mathopen{}\\left[{K\\mathopen{}\\left(X^n \\mid n\\right)\\mathclose{}}\\right]\\mathclose{}} \\ge {\\mathbb{H}\\mathopen{}\\left(X^n\\right)\\mathclose{}}\\). Applying the chain rule for entropy \\(n - 1\\) times, and using that conditioning on independent variables does not change entropy, gives \\({\\mathbb{H}\\mathopen{}\\left(X^n\\right)\\mathclose{}} = n {\\mathbb{H}\\mathopen{}\\left(X\\right)\\mathclose{}}\\). Dividing by \\(n\\) gives the lower bound.\nFor the upper bound, Cover and Thomas (2006, sec. 14.3) describe \\(x^n\\) in two parts: first how many times each value in \\(\\mathcal{X}\\) occurs, which takes about \\((\\mathopen{}\\left|\\mathcal{X}\\right|\\mathclose{} - 1) \\log_2 n\\) digits, then which of the strings with those counts \\(x^n\\) is, which takes about \\(n {\\mathbb{H}\\mathopen{}\\left(X\\right)\\mathclose{}}\\) digits on average.\n\n\n\n\n\n\n\n\n\n\n\nRemark 3 (Entropy describes a distribution; Kolmogorov complexity describes a string). Entropy is the expected surprisal of a random variable, so it is a property of a distribution and says nothing about any one outcome. Kolmogorov complexity is a property of one string and needs no distribution. Theorem 5 says that the two agree on average, per symbol, for long independent sequences. For a single string they can disagree: the string \\(0101\\ldots01\\) in Example 1 has as many ones as zeros, like a typical outcome of fair coin flips, whose entropy is 1 bit per flip, but its Kolmogorov complexity per digit, \\({K\\mathopen{}\\left(x \\mid n\\right)\\mathclose{}}/n \\le c/n\\), tends to 0.",
+    "section": "\n4 Kolmogorov complexity and entropy",
+    "text": "4 Kolmogorov complexity and entropy\n\n\n\n\n\n\n\n\nTheorem 5 (Expected Kolmogorov complexity per symbol approaches the entropy) Let \\(X_1, X_2, \\ldots\\) be independent copies of a random variable \\(X\\) that takes values in a finite set \\(\\mathcal{X}\\), each value written as a different binary string of one fixed length, and let \\({\\mathbb{H}\\mathopen{}\\left(X\\right)\\mathclose{}}\\) be the entropy of \\(X\\) with base-2 logarithms. Write \\(X^n = (X_1, \\ldots, X_n)\\). There is a constant \\(c\\), which depends on \\(\\mathcal{X}\\) and \\(U\\) but not on \\(n\\), such that, for every \\(n \\ge 1\\),\n\\[\n{\\mathbb{H}\\mathopen{}\\left(X\\right)\\mathclose{}}\n\\le \\frac{1}{n} {\\mathbb{E}\\mathopen{}\\left[{K\\mathopen{}\\left(X^n \\mid n\\right)\\mathclose{}}\\right]\\mathclose{}}\n\\le {\\mathbb{H}\\mathopen{}\\left(X\\right)\\mathclose{}} + \\frac{(\\mathopen{}\\left|\\mathcal{X}\\right|\\mathclose{} - 1) \\log_2 n}{n} + \\frac{c}{n}.\n\\]\nSo \\(\\frac{1}{n} {\\mathbb{E}\\mathopen{}\\left[{K\\mathopen{}\\left(X^n \\mid n\\right)\\mathclose{}}\\right]\\mathclose{}} \\to {\\mathbb{H}\\mathopen{}\\left(X\\right)\\mathclose{}}\\) as \\(n \\to \\infty\\). This result is Theorem 14.3.1 of Cover and Thomas (2006).\n\n\n\n\n\n\n\n\n\n\nProofProof\n\n\n\n\n\n\nProof. For the lower bound, send each outcome \\(x^n\\) of \\(X^n\\) to a shortest program that outputs it given \\(n\\). Different outcomes get different programs, because a program determines its output, and no halting program is a prefix of another, so this assignment is a prefix code for \\(X^n\\), which makes it uniquely decodable. Its expected length is \\({\\mathbb{E}\\mathopen{}\\left[{K\\mathopen{}\\left(X^n \\mid n\\right)\\mathclose{}}\\right]\\mathclose{}}\\). If \\(X\\) takes only one value with positive probability, then \\({\\mathbb{H}\\mathopen{}\\left(X\\right)\\mathclose{}} = 0\\) and the lower bound holds trivially. Otherwise, \\(X^n\\) also takes at least two values with positive probability, and part 1 of the source coding theorem gives \\({\\mathbb{E}\\mathopen{}\\left[{K\\mathopen{}\\left(X^n \\mid n\\right)\\mathclose{}}\\right]\\mathclose{}} \\ge {\\mathbb{H}\\mathopen{}\\left(X^n\\right)\\mathclose{}}\\). Applying the chain rule for entropy \\(n - 1\\) times, and using that conditioning on independent variables does not change entropy, gives \\({\\mathbb{H}\\mathopen{}\\left(X^n\\right)\\mathclose{}} = n {\\mathbb{H}\\mathopen{}\\left(X\\right)\\mathclose{}}\\). Dividing by \\(n\\) gives the lower bound.\nFor the upper bound, Cover and Thomas (2006, sec. 14.3) describe \\(x^n\\) in two parts: first how many times each value in \\(\\mathcal{X}\\) occurs, which takes about \\((\\mathopen{}\\left|\\mathcal{X}\\right|\\mathclose{} - 1) \\log_2 n\\) digits, then which of the strings with those counts \\(x^n\\) is, which takes about \\(n {\\mathbb{H}\\mathopen{}\\left(X\\right)\\mathclose{}}\\) digits on average.\n\n\n\n\n\n\n\n\n\n\n\nExample 2 (Compressing coin flips) A general-purpose compressor gives an upper bound on Kolmogorov complexity: a program made of a fixed decompressor and the compressed form of \\(x\\) prints \\(x\\), so \\({K\\mathopen{}\\left(x\\right)\\mathclose{}}\\) is at most the compressed length plus a constant. The code below writes \\(n = 100{,}000\\) independent flips of a coin that lands 1 with probability \\(p\\), one character per flip, compresses them with base R’s memCompress(), using the xz and bzip2 methods, and divides each compressed length in bits by \\(n\\). Figure 1 plots the result beside the entropy of one flip, \\(-p \\log_2 p - (1 - p) \\log_2 (1 - p)\\).\n\nset.seed(201)\nn &lt;- 1e5\ncoin_entropy &lt;- function(p) {\n  ifelse(p %in% c(0, 1), 0, -p * log2(p) - (1 - p) * log2(1 - p))\n}\nbits_per_flip &lt;- function(p, type) {\n  flips &lt;- paste(as.integer(stats::runif(n) &lt; p), collapse = \"\")\n  8 * length(memCompress(charToRaw(flips), type = type)) / n\n}\n\ncompression &lt;- tidyr::expand_grid(\n  p = seq(0, 0.5, by = 0.025),\n  method = c(\"xz\", \"bzip2\")\n) |&gt;\n  dplyr::mutate(\n    bits = mapply(bits_per_flip, p, method)\n  ) |&gt;\n  dplyr::bind_rows(\n    tibble::tibble(\n      p = seq(0, 0.5, by = 0.005),\n      method = \"entropy\",\n      bits = coin_entropy(p)\n    )\n  )\n\nggplot2::ggplot(\n  compression,\n  ggplot2::aes(x = p, y = bits, color = method)\n) +\n  ggplot2::geom_line(linewidth = 1) +\n  ggplot2::labs(\n    x = \"probability p that a flip is 1\",\n    y = \"bits per flip\",\n    color = NULL\n  ) +\n  ggplot2::theme_minimal()\n\n\n\nFigure 1: Compressed length per flip of \\(n = 100{,}000\\) coin flips, against the probability \\(p\\) that a flip is 1, for two compressors, with the entropy of one flip. Both compressors track the entropy and stay above it.\n\n\n\n\n\n\n\nNo compressor can do much better on average. Its compressed length plus a constant is the length of a program that prints the flips, so, by the lower bound in Theorem 5, its expected compressed length per flip falls below the entropy by at most a constant divided by \\(n\\). These two lose more than that, since each reads one flip as an 8-bit character and neither is designed for coin flips.\n\n\n\n\n\n\n\n\n\n\n\nRemark 3 (Entropy describes a distribution; Kolmogorov complexity describes a string). Entropy is the expected surprisal of a random variable, so it is a property of a distribution and says nothing about any one outcome. Kolmogorov complexity is a property of one string and needs no distribution. Theorem 5 says that the two agree on average, per symbol, for long independent sequences. For a single string they can disagree: the string \\(0101\\ldots01\\) in Example 1 has as many ones as zeros, like a typical outcome of fair coin flips, whose entropy is 1 bit per flip, but its Kolmogorov complexity per digit, \\({K\\mathopen{}\\left(x \\mid n\\right)\\mathclose{}}/n \\le c/n\\), tends to 0.",
+    "crumbs": [
+      "Measuring cost",
+      "Compression"
+    ]
+  },
+  {
+    "objectID": "kolmogorov-complexity.html#further-reading",
+    "href": "kolmogorov-complexity.html#further-reading",
+    "title": "Kolmogorov complexity",
+    "section": "Further reading",
+    "text": "Further reading\n\n\n\n\n\n\n\n\nReadingRead\n\n\n\n\n\n\n\nCover and Thomas (2006, chap. 14): Kolmogorov complexity and its relation to entropy.\n\nLi and Vitányi (2019, 2 and 6): plain and prefix Kolmogorov complexity.",
     "crumbs": [
       "Measuring cost",
       "Compression"
@@ -379,6 +443,18 @@
     "title": "P and NP",
     "section": "3 The class NP",
     "text": "3 The class NP\n\n\n\n\n\n\n\n\nDefinition 5 (The class NP) A decision problem \\(L\\) is in NP if there are a polynomial \\(q\\) and an algorithm \\(V\\), the verifier, which takes two binary strings \\(x\\) and \\(u\\) as input and runs in time polynomial in \\(|x|\\), such that for every \\(x \\in \\{0, 1\\}^*\\),\n\\[\nx \\in L\n\\quad \\text{if and only if} \\quad\nV(x, u) = 1 \\text{ for some } u \\in \\{0, 1\\}^{q(|x|)}.\n\\]\nA string \\(u\\) with \\(V(x, u) = 1\\) is a certificate for \\(x\\) (Arora and Barak 2009, sec. 2.1).\n\n\n\n\n\n\n\n\n\n\n\nRemark 2 (NP means checkable, not solvable). For a problem in NP (Definition 5), a yes answer always has a short proof that can be checked quickly, though nothing says the proof is easy to find.\n\n\n\n\n\n\n\n\n\n\n\nDefinition 6 (The independent set problem INDSET) An independent set in a graph is a set of vertices no two of which are joined by an edge. The decision problem INDSET asks: given a graph \\(G\\) with \\(m\\) vertices, stored as its adjacency matrix, and an integer \\(k \\ge 0\\), does \\(G\\) have an independent set of \\(k\\) vertices?\n\n\n\n\n\n\n\n\n\n\n\nExample 2 (Independent set is in NP) Let \\(x\\) be an input to INDSET, with a graph of \\(m\\) vertices. Its adjacency matrix has \\(m^2 \\ge m\\) entries, so \\(m \\le |x|\\). Take \\(q(n) = n\\) in Definition 5, so a certificate \\(u\\) has \\(|x|\\) binary digits. Its first \\(m\\) digits mark the vertices of a proposed independent set, and the verifier ignores the rest. The verifier checks that \\(k\\) of those \\(m\\) digits are \\(1\\) and that no two marked vertices are adjacent. That takes \\({O\\mathopen{}\\left(m^2\\right)\\mathclose{}}\\) lookups in the adjacency matrix, which is polynomial in \\(|x|\\). \\(G\\) has an independent set of \\(k\\) vertices exactly when some such \\(u\\) passes, so INDSET is in NP (Definition 5). No polynomial-time algorithm that decides INDSET is known. Arora and Barak (2009, sec. 2.1) use the same example.\n\n\n\n\n\n\n\n\n\n\n\nTheorem 1 (P is contained in NP) Every decision problem in P (Definition 3) is in NP (Definition 5).\n\n\n\n\n\n\n\n\n\n\nProofProof\n\n\n\n\n\n\nProof. Let an algorithm \\(A\\) decide \\(L\\) in polynomial time. Take \\(q(n) = 0\\), so the only certificate is the empty string, and let the verifier \\(V(x, u)\\) ignore \\(u\\) and return \\(A(x)\\). \\(V\\) runs in polynomial time, and \\(V(x, u) = 1\\) exactly when \\(x \\in L\\).\n\n\n\n\n\n\n\n\n\n\n\nRemark 3 (The P versus NP question). Whether \\(\\mathrm{P}= \\mathrm{NP}\\) is open: no one has shown that some problem in NP lies outside P, or found polynomial-time algorithms for every problem in NP (Arora and Barak 2009, sec. 2.7). Most researchers expect the classes to differ, which would mean that, for some problems, checking a proposed answer is much easier than finding one.",
+    "crumbs": [
+      "Measuring cost",
+      "Hardness",
+      "P and NP"
+    ]
+  },
+  {
+    "objectID": "p-and-np.html#further-reading",
+    "href": "p-and-np.html#further-reading",
+    "title": "P and NP",
+    "section": "Further reading",
+    "text": "Further reading\n\n\n\n\n\n\n\n\nReadingRead\n\n\n\n\n\n\nArora and Barak (2009, secs. 1.6 and 2.1): the classes P and NP. A free draft is on the authors’ book page.",
     "crumbs": [
       "Measuring cost",
       "Hardness",

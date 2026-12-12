@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-12 00:42:58 (PST)
+Last modified: 2026-12-12 00:46:23 (PST)
 
 Some problems have fast algorithms; for others, the best known algorithms take time that grows exponentially with the size of the input. This page defines the [class P](p-and-np.llms.md#def-class-p) of problems with fast algorithms, and the [class NP](p-and-np.llms.md#def-class-np) of problems whose yes answers can be checked fast, measuring speed with [asymptotic notation](asymptotic-notation.llms.md).
 
@@ -71,6 +71,12 @@ Some problems have fast algorithms; for others, the best known algorithms take t
 > **NOTE:**
 >
 > *Remark 3* (The P versus NP question). Whether $\mathrm{P}= \mathrm{NP}$ is open: no one has shown that some problem in NP lies outside P, or found [polynomial-time](p-and-np.llms.md#def-runs-in-time) algorithms for every problem in NP ([Arora and Barak 2009, sec. 2.7](#ref-arora2009computational)). Most researchers expect the classes to differ, which would mean that, for some problems, checking a proposed answer is much easier than finding one.
+
+## Further reading
+
+> **NOTE:**
+>
+> - Arora and Barak ([2009, secs. 1.6 and 2.1](#ref-arora2009computational)): the classes P and NP. A free draft is on [the authors’ book page](https://theory.cs.princeton.edu/complexity/).
 
 ## References
 

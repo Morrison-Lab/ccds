@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-12 00:42:58 (PST)
+Last modified: 2026-12-12 00:46:23 (PST)
 
 ## Welcome
 
@@ -31,10 +31,10 @@ Information theory has its own library, [*Information Theory for Data Science*](
 
 These notes are written fresh, but they draw on the following books and Stanford course pages.
 
-- Sanjeev Arora and Boaz Barak, *Computational Complexity: A Modern Approach*, the main starting point for complexity theory.
+- *Computational Complexity: A Modern Approach* ([Arora and Barak 2009](#ref-arora2009computational)), the main starting point for complexity theory. A free draft is on [the authors’ book page](https://theory.cs.princeton.edu/complexity/).
 - [CS154: Introduction to the Theory of Computation](https://theory.stanford.edu/~liyang/teaching/computability.html) (Omer Reingold and Li-Yang Tan), which covers automata, computability and complexity, using Michael Sipser’s *Introduction to the Theory of Computation*, with lecture slides and videos.
 - [CS154: Introduction to Automata and Complexity Theory](https://theory.stanford.edu/~rajeev/cs154.html) (Spring 2009, with Rajeev Motwani among the course staff), with handouts, homework and a reading list.
-- [*Introduction to Automata Theory, Languages, and Computation*](http://infolab.stanford.edu/~ullman/ialc.html), Jeff Ullman’s home page for the book, which is the textbook the 2009 CS154 page links. It has solutions to starred exercises, errata, slides, and past CS154 course materials.
+- [*Introduction to Automata Theory, Languages, and Computation*](http://infolab.stanford.edu/~ullman/ialc.html) (Jeff Ullman’s home page for the book), the textbook the 2009 CS154 page links. The page has solutions to starred exercises, errata, slides, and past CS154 course materials.
 - [CS254: Computational Complexity](https://theory.stanford.edu/~liyang/teaching/complexity.html) (Li-Yang Tan), which covers space complexity, the polynomial hierarchy, randomized and non-uniform computation, and interactive proofs. It uses Arora and Barak and Avi Wigderson’s *Mathematics and Computation*, and links a reading for each lecture.
 
 ## Using these notes in another site
@@ -42,5 +42,9 @@ These notes are written fresh, but they draw on the following books and Stanford
 Course sites link to these pages by URL. They do not include this repository as a git submodule. A host site that keeps a copy of this repository at its root, named `ccds`, can still include fragments with paths that start with `ccds/`. This site includes its own fragments the same way, through a `ccds` symlink that points at the repository root.
 
 Quarto resolves `@id` cross-references only within one rendered page, so a host site that links to a result here uses an explicit link to the page and anchor.
+
+## References
+
+Arora, Sanjeev, and Boaz Barak. 2009. *Computational Complexity: A Modern Approach*. Cambridge University Press. <https://doi.org/10.1017/CBO9780511804090>.
 
 Back to top

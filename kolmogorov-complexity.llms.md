@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-12 00:42:58 (PST)
+Last modified: 2026-12-12 00:46:23 (PST)
 
 Shannon [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) measures the information in a random source: how many binary digits, on average, its outcomes need. [Kolmogorov complexity](kolmogorov-complexity.llms.md#def-kolmogorov-complexity) measures the information in one string: the length of the shortest program that prints it. This page defines Kolmogorov complexity, shows that most strings cannot be compressed and that no program computes it, and shows that its expected value per symbol approaches the entropy. It builds on the [entropy](https://morrison-lab.github.io/itds/entropy.html) and [source coding](https://morrison-lab.github.io/itds/source-coding.html) pages in *Information Theory for Data Science*.
 
@@ -128,7 +128,63 @@ Shannon [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) m
 
 > **NOTE:**
 >
+> **Example 2 (Compressing coin flips)** A general-purpose compressor gives an upper bound on [Kolmogorov complexity](#def-kolmogorov-complexity): a program made of a fixed decompressor and the compressed form of $x$ prints $x$, so ${K\mathopen{}\left(x\right)\mathclose{}}$ is at most the compressed length plus a constant. The code below writes $n = 100{,}000$ independent flips of a coin that lands 1 with probability $p$, one character per flip, compresses them with base R’s [`memCompress()`](https://rdrr.io/r/base/memCompress.html), using the xz and bzip2 methods, and divides each compressed length in bits by $n$. [Figure 1](#fig-compressing-coin-flips) plots the result beside the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of one flip, $-p \log_2 p - (1 - p) \log_2 (1 - p)$.
+>
+> ``` downlit
+> set.seed(201)
+> n <- 1e5
+> coin_entropy <- function(p) {
+>   ifelse(p %in% c(0, 1), 0, -p * log2(p) - (1 - p) * log2(1 - p))
+> }
+> bits_per_flip <- function(p, type) {
+>   flips <- paste(as.integer(stats::runif(n) < p), collapse = "")
+>   8 * length(memCompress(charToRaw(flips), type = type)) / n
+> }
+>
+> compression <- tidyr::expand_grid(
+>   p = seq(0, 0.5, by = 0.025),
+>   method = c("xz", "bzip2")
+> ) |>
+>   dplyr::mutate(
+>     bits = mapply(bits_per_flip, p, method)
+>   ) |>
+>   dplyr::bind_rows(
+>     tibble::tibble(
+>       p = seq(0, 0.5, by = 0.005),
+>       method = "entropy",
+>       bits = coin_entropy(p)
+>     )
+>   )
+>
+> ggplot2::ggplot(
+>   compression,
+>   ggplot2::aes(x = p, y = bits, color = method)
+> ) +
+>   ggplot2::geom_line(linewidth = 1) +
+>   ggplot2::labs(
+>     x = "probability p that a flip is 1",
+>     y = "bits per flip",
+>     color = NULL
+>   ) +
+>   ggplot2::theme_minimal()
+> ```
+>
+> [![Line plot with p from 0 to 0.5 on the horizontal axis and bits per flip from 0 to about 1.3 on the vertical axis. The entropy curve rises from 0 at p equal to 0 to 1 at p equal to 0.5. The xz and bzip2 curves rise with it and lie above it, ending near 1.15 and 1.3 bits per flip.](kolmogorov-complexity_files/figure-html/fig-compressing-coin-flips-1.png)](kolmogorov-complexity_files/figure-html/fig-compressing-coin-flips-1.png "Figure 1: Compressed length per flip of n = 100{,}000 coin flips, against the probability p that a flip is 1, for two compressors, with the entropy of one flip. Both compressors track the entropy and stay above it.")
+>
+> Figure 1: Compressed length per flip of $n = 100{,}000$ coin flips, against the probability $p$ that a flip is 1, for two compressors, with the entropy of one flip. Both compressors track the entropy and stay above it.
+>
+> No compressor can do much better on average. Its compressed length plus a constant is the length of a program that prints the flips, so, by the lower bound in [Theorem 5](#thm-kolmogorov-entropy), its expected compressed length per flip falls below the entropy by at most a constant divided by $n$. These two lose more than that, since each reads one flip as an 8-bit character and neither is designed for coin flips.
+
+> **NOTE:**
+>
 > *Remark 3* (Entropy describes a distribution; Kolmogorov complexity describes a string). [Entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is the expected [surprisal](https://morrison-lab.github.io/itds/entropy.html#def-surprisal) of a random variable, so it is a property of a distribution and says nothing about any one outcome. [Kolmogorov complexity](kolmogorov-complexity.llms.md#def-kolmogorov-complexity) is a property of one string and needs no distribution. [Theorem 5](#thm-kolmogorov-entropy) says that the two agree on average, per symbol, for long independent sequences. For a single string they can disagree: the string $0101\ldots01$ in [Example 1](#exm-kolmogorov-simple-strings) has as many ones as zeros, like a typical outcome of fair coin flips, whose entropy is 1 bit per flip, but its Kolmogorov complexity per digit, ${K\mathopen{}\left(x \mid n\right)\mathclose{}}/n \le c/n$, tends to 0.
+
+## Further reading
+
+> **NOTE:**
+>
+> - Cover and Thomas ([2006, chap. 14](#ref-cover2006elements)): [Kolmogorov complexity](kolmogorov-complexity.llms.md#def-kolmogorov-complexity) and its relation to [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
+> - Li and Vitányi ([2019, 2 and 6](#ref-li2019introduction)): plain and prefix Kolmogorov complexity.
 
 ## References
 
