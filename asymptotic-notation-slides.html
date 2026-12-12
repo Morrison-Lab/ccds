@@ -331,7 +331,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-12 01:06:54 (PST)</p>
+  <p class="date">Last modified: 2026-12-12 02:24:57 (PST)</p>
 </section><section class="slide level2"><p>The cost of an algorithm depends on the size <span class="math inline">\(n\)</span> of its input. Asymptotic notation compares how two costs grow as <span class="math inline">\(n\)</span> grows, ignoring constant factors and small inputs.</p>
 </section><section id="sec-asymptotic-bounds" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Upper, lower and tight bounds</h2>
@@ -431,6 +431,49 @@ Figure&nbsp;2: The quadratic <span class="math inline">\(f(n) = 3n^2 + 5n\)</spa
 <p><span class="theorem-title"><strong>Example 2 (Counting the operations in an inner product)</strong></span> For two vectors <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\in \mathbb{R}^D\)</span>, the inner product is</p>
 <p><span class="math display">\[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^\top \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}= x_1 z_1 + x_2 z_2 + \cdots + x_D z_D.\]</span></p>
 <p>Computing it takes <span class="math inline">\(D\)</span> multiplications, one for each product <span class="math inline">\(x_d z_d\)</span>, and <span class="math inline">\(D - 1\)</span> additions to sum the <span class="math inline">\(D\)</span> products: <span class="math inline">\(2D - 1\)</span> arithmetic operations in all. Since <span class="math inline">\(2D - 1 \le 2D\)</span> for every <span class="math inline">\(D \ge 1\)</span>, the cost is <span class="math inline">\({O\mathopen{}\left(D\right)\mathclose{}}\)</span>, with <span class="math inline">\(D\)</span> in the role of <span class="math inline">\(n\)</span>, <span class="math inline">\(c = 2\)</span> and <span class="math inline">\(N = 1\)</span> in the definition of <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o">big-O</a>. Since <span class="math inline">\(2D - 1 \ge D\)</span> for every <span class="math inline">\(D \ge 1\)</span>, it is also <span class="math inline">\({\Omega\mathopen{}\left(D\right)\mathclose{}}\)</span> (<a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-omega">big-Omega</a>), so it is <span class="math inline">\({\Theta\mathopen{}\left(D\right)\mathclose{}}\)</span> (<a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-theta">big-Theta</a>). When a machine learning text says an inner product “costs <span class="math inline">\({O\mathopen{}\left(D\right)\mathclose{}}\)</span>”, it means this count of operations, up to a constant factor.</p>
+<p><a href="#/fig-inner-product-timing" class="quarto-xref">Figure&nbsp;3</a> measures the same cost in time. It times base R’s <code>sum(x * z)</code>, which computes <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^\top \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span>, for random vectors of each length <span class="math inline">\(D\)</span> from <span class="math inline">\(2^8\)</span> to <span class="math inline">\(2^{22}\)</span>, taking the median of 21 runs at each length. The dashed line is <span class="math inline">\(c D\)</span> for the smallest <span class="math inline">\(c\)</span> that puts it on or above every measured time, so it plays the role of the bound <span class="math inline">\({O\mathopen{}\left(D\right)\mathclose{}}\)</span>. The measured times depend on the machine that rendered this page, but for large <span class="math inline">\(D\)</span> they grow in proportion to <span class="math inline">\(D\)</span>, as the count of operations does.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">201</span>)</span>
+<span id="cb3-2"><a aria-label="2"></a>time_inner_product <span class="ot">&lt;-</span> <span class="cf">function</span>(d, <span class="at">reps =</span> <span class="dv">21</span>) {</span>
+<span id="cb3-3"><a aria-label="3"></a>  x <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">rnorm</span>(d)</span>
+<span id="cb3-4"><a aria-label="4"></a>  z <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">rnorm</span>(d)</span>
+<span id="cb3-5"><a aria-label="5"></a>  <span class="co"># Repeat short products so each timed run lasts long enough to measure.</span></span>
+<span id="cb3-6"><a aria-label="6"></a>  repeats <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="dv">1</span>, <span class="fu">round</span>(<span class="fl">2e6</span> <span class="sc">/</span> d))</span>
+<span id="cb3-7"><a aria-label="7"></a>  seconds <span class="ot">&lt;-</span> <span class="fu">replicate</span>(reps, {</span>
+<span id="cb3-8"><a aria-label="8"></a>    start <span class="ot">&lt;-</span> <span class="fu">proc.time</span>()[[<span class="st">"elapsed"</span>]]</span>
+<span id="cb3-9"><a aria-label="9"></a>    <span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(repeats)) <span class="fu">sum</span>(x <span class="sc">*</span> z)</span>
+<span id="cb3-10"><a aria-label="10"></a>    <span class="fu">proc.time</span>()[[<span class="st">"elapsed"</span>]] <span class="sc">-</span> start</span>
+<span id="cb3-11"><a aria-label="11"></a>  })</span>
+<span id="cb3-12"><a aria-label="12"></a>  stats<span class="sc">::</span><span class="fu">median</span>(seconds) <span class="sc">/</span> repeats</span>
+<span id="cb3-13"><a aria-label="13"></a>}</span>
+<span id="cb3-14"><a aria-label="14"></a></span>
+<span id="cb3-15"><a aria-label="15"></a>timing <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">dimension =</span> <span class="dv">2</span><span class="sc">^</span>(<span class="dv">8</span><span class="sc">:</span><span class="dv">22</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb3-16"><a aria-label="16"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb3-17"><a aria-label="17"></a>    <span class="at">seconds =</span> <span class="fu">vapply</span>(dimension, time_inner_product, <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
+<span id="cb3-18"><a aria-label="18"></a>  )</span>
+<span id="cb3-19"><a aria-label="19"></a>slope <span class="ot">&lt;-</span> <span class="fu">max</span>(timing<span class="sc">$</span>seconds <span class="sc">/</span> timing<span class="sc">$</span>dimension)</span>
+<span id="cb3-20"><a aria-label="20"></a></span>
+<span id="cb3-21"><a aria-label="21"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(timing, ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> dimension, <span class="at">y =</span> seconds)) <span class="sc">+</span></span>
+<span id="cb3-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(</span>
+<span id="cb3-23"><a aria-label="23"></a>    <span class="at">fun =</span> <span class="cf">function</span>(d) slope <span class="sc">*</span> d,</span>
+<span id="cb3-24"><a aria-label="24"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb3-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb3-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_log10</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_comma</span>()) <span class="sc">+</span></span>
+<span id="cb3-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_log10</span>() <span class="sc">+</span></span>
+<span id="cb3-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"vector length D"</span>, <span class="at">y =</span> <span class="st">"seconds per inner product"</span>) <span class="sc">+</span></span>
+<span id="cb3-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-inner-product-timing" class="quarto-float quarto-figure quarto-figure-center" alt="Log-log plot of seconds per inner product against vector length D from 256 to about 4 million. The points rise roughly along a straight line of slope 1, and a dashed straight line of slope 1 lies on or above all of them.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-inner-product-timing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Measured time of one inner product of two random vectors of length <span class="math inline">\(D\)</span>, on logarithmic axes, with the line <span class="math inline">\(c D\)</span> (dashed) for the smallest <span class="math inline">\(c\)</span> that keeps it on or above every point.
+</figcaption><div aria-describedby="fig-inner-product-timing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="asymptotic-notation_files/figure-html/fig-inner-product-timing-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Measured time of one inner product of two random vectors of length D, on logarithmic axes, with the line c D (dashed) for the smallest c that keeps it on or above every point."><img data-src="asymptotic-notation_files/figure-html/fig-inner-product-timing-1.png" alt="Log-log plot of seconds per inner product against vector length D from 256 to about 4 million. The points rise roughly along a straight line of slope 1, and a dashed straight line of slope 1 lies on or above all of them." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
 </div>
 </section><section id="further-reading" class="slide level2 unnumbered"><h2>Further reading</h2>
 <!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->

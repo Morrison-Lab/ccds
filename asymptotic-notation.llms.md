@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-12 01:06:54 (PST)
+Last modified: 2026-12-12 02:24:57 (PST)
 
 The cost of an algorithm depends on the size $n$ of its input. Asymptotic notation compares how two costs grow as $n$ grows, ignoring constant factors and small inputs.
 
@@ -114,6 +114,47 @@ Figure 1: Five common growth rates for input sizes $n$ from 1 to 20. The vertic
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^\top \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}= x_1 z_1 + x_2 z_2 + \cdots + x_D z_D.$$
 >
 > Computing it takes $D$ multiplications, one for each product $x_d z_d$, and $D - 1$ additions to sum the $D$ products: $2D - 1$ arithmetic operations in all. Since $2D - 1 \le 2D$ for every $D \ge 1$, the cost is ${O\mathopen{}\left(D\right)\mathclose{}}$, with $D$ in the role of $n$, $c = 2$ and $N = 1$ in the definition of [big-O](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o). Since $2D - 1 \ge D$ for every $D \ge 1$, it is also ${\Omega\mathopen{}\left(D\right)\mathclose{}}$ ([big-Omega](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-omega)), so it is ${\Theta\mathopen{}\left(D\right)\mathclose{}}$ ([big-Theta](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-theta)). When a machine learning text says an inner product “costs ${O\mathopen{}\left(D\right)\mathclose{}}$”, it means this count of operations, up to a constant factor.
+>
+> [Figure 3](#fig-inner-product-timing) measures the same cost in time. It times base R’s `sum(x * z)`, which computes $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^\top \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$, for random vectors of each length $D$ from $2^8$ to $2^{22}$, taking the median of 21 runs at each length. The dashed line is $c D$ for the smallest $c$ that puts it on or above every measured time, so it plays the role of the bound ${O\mathopen{}\left(D\right)\mathclose{}}$. The measured times depend on the machine that rendered this page, but for large $D$ they grow in proportion to $D$, as the count of operations does.
+>
+> Show code
+>
+> ``` downlit
+> set.seed(201)
+> time_inner_product <- function(d, reps = 21) {
+>   x <- stats::rnorm(d)
+>   z <- stats::rnorm(d)
+>   # Repeat short products so each timed run lasts long enough to measure.
+>   repeats <- max(1, round(2e6 / d))
+>   seconds <- replicate(reps, {
+>     start <- proc.time()[["elapsed"]]
+>     for (i in seq_len(repeats)) sum(x * z)
+>     proc.time()[["elapsed"]] - start
+>   })
+>   stats::median(seconds) / repeats
+> }
+>
+> timing <- tibble::tibble(dimension = 2^(8:22)) |>
+>   dplyr::mutate(
+>     seconds = vapply(dimension, time_inner_product, numeric(1))
+>   )
+> slope <- max(timing$seconds / timing$dimension)
+>
+> ggplot2::ggplot(timing, ggplot2::aes(x = dimension, y = seconds)) +
+>   ggplot2::geom_function(
+>     fun = function(d) slope * d,
+>     linetype = "dashed"
+>   ) +
+>   ggplot2::geom_point() +
+>   ggplot2::scale_x_log10(labels = scales::label_comma()) +
+>   ggplot2::scale_y_log10() +
+>   ggplot2::labs(x = "vector length D", y = "seconds per inner product") +
+>   ggplot2::theme_minimal()
+> ```
+>
+> [![Log-log plot of seconds per inner product against vector length D from 256 to about 4 million. The points rise roughly along a straight line of slope 1, and a dashed straight line of slope 1 lies on or above all of them.](asymptotic-notation_files/figure-html/fig-inner-product-timing-1.png)](asymptotic-notation_files/figure-html/fig-inner-product-timing-1.png "Figure 3: Measured time of one inner product of two random vectors of length D, on logarithmic axes, with the line c D (dashed) for the smallest c that keeps it on or above every point.")
+>
+> Figure 3: Measured time of one inner product of two random vectors of length $D$, on logarithmic axes, with the line $c D$ (dashed) for the smallest $c$ that keeps it on or above every point.
 
 ## Further reading
 
