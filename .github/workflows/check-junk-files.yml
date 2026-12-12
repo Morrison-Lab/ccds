@@ -1,0 +1,20 @@
+# Thin caller of Morrison-Lab/gha's check for tracked operating-system and
+# editor files (.DS_Store and the like). It reads the index, not the diff,
+# so a junk file committed long ago still fails it.
+name: Check junk files
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  check-junk-files:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-junk-files.yml@v3
