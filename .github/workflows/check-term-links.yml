@@ -1,0 +1,26 @@
+# Flags the first use of a defined term that is not linked to its definition,
+# in each div and in each section outside divs, on lines a PR adds.
+# Terms come from this site's own #def- divs and links only (terms-from:
+# none): with mcs, itds and mds as well, words such as "result" and
+# "Theorem" become terms, which needs its own decision.
+# No push trigger: a push run has no base to diff against.
+# A manual run scans the whole tree (62 findings at 2026-12-12, left for a
+# follow-up PR).
+name: Check term links at first use
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-term-links.yml@v3
+    with:
+      whole-tree: ${{ github.event_name == 'workflow_dispatch' }}
+      terms-from: none
+      paths-ignore: '_extensions/**,latex-macros/**,mds/**,ccds/**'

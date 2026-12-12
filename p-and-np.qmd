@@ -14,8 +14,8 @@ format:
 
 Some problems have fast algorithms; for others, the best known algorithms
 take time that grows exponentially with the size of the input.
-This page defines the class P of problems with fast algorithms,
-and the class NP of problems whose yes answers can be checked fast,
+This page defines the [class P](p-and-np.qmd#def-class-p) of problems with fast algorithms,
+and the [class NP](p-and-np.qmd#def-class-np) of problems whose yes answers can be checked fast,
 measuring speed with [asymptotic notation](asymptotic-notation.qmd).
 
 ## Decision problems and running time {#sec-decision-problems}
@@ -71,6 +71,10 @@ measuring speed with [asymptotic notation](asymptotic-notation.qmd).
 {{< slidebreak >}}
 
 {{< include ccds/_subfiles/_rem-p-vs-np.qmd >}}
+
+## Further reading {.unnumbered}
+
+{{< include ccds/_subfiles/_read-p-and-np.qmd >}}
 
 ## References {.unnumbered}
 

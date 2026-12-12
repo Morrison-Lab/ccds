@@ -12,9 +12,9 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
-Shannon entropy measures the information in a random source:
+Shannon [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) measures the information in a random source:
 how many binary digits, on average, its outcomes need.
-Kolmogorov complexity measures the information in one string:
+[Kolmogorov complexity](kolmogorov-complexity.qmd#def-kolmogorov-complexity) measures the information in one string:
 the length of the shortest program that prints it.
 This page defines Kolmogorov complexity,
 shows that most strings cannot be compressed and that no program computes it,
@@ -72,7 +72,15 @@ in *Information Theory for Data Science*.
 
 {{< slidebreak >}}
 
+{{< include ccds/_subfiles/_exm-compressing-coin-flips.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ccds/_subfiles/_rem-kolmogorov-vs-entropy.qmd >}}
+
+## Further reading {.unnumbered}
+
+{{< include ccds/_subfiles/_read-kolmogorov-complexity.qmd >}}
 
 ## References {.unnumbered}
 

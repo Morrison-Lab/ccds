@@ -68,7 +68,7 @@ ggplot2::ggplot() +
   ggplot2::theme_void()
 ```
 
-No polynomial-time algorithm that decides INDSET is known.
+No [polynomial-time](p-and-np.qmd#def-runs-in-time) algorithm that [decides](models-of-computation.qmd#def-tm-computes) INDSET is known.
 @arora2009computational [section 2.1] use the same example.
 
 :::

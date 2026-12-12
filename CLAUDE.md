@@ -41,6 +41,12 @@ Authoritative style guides:
   `lint-changed-files.yaml` instead `rm -f ccds` right after checkout, before
   invoking lintr, so its directory walk never sees the symlink at all.
 - `_extensions/` --- vendored Quarto extensions
+- `filters/watch-callouts.lua` --- folds and anchors each Read (`.reading`) callout.
+  It is a copy of lds's filter, as mcs keeps, so change it there and copy it back
+- `data/resources.yml`, `tools/reading_list.py` --- the books and course pages the notes draw on (ccds#37);
+  the script writes the home page's "Starting materials" list (`_subfiles/_starting-materials.qmd`)
+  and each topic page's Read box (`_subfiles/_read-<page>.qmd`) from the YAML,
+  so edit the YAML and rerun it (`check-generated-files.yml` fails on stale output)
 - `latex-macros/` --- git submodule for shortcode/macro definitions (see `.gitmodules`)
 - `R/`, `man/`, `DESCRIPTION`, `NAMESPACE` --- the project is also a small R package
 - `references.bib` --- BibTeX bibliography

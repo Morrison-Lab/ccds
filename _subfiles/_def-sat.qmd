@@ -1,7 +1,8 @@
 :::{#def-sat}
 #### The satisfiability problem SAT
 
-The decision problem **SAT** asks: given a Boolean formula
+**SAT** is the [decision problem](p-and-np.qmd#def-decision-problem) that asks:
+given a Boolean formula
 built from variables with AND, OR and NOT,
 is there an assignment of true and false to its variables
 that makes the formula true?

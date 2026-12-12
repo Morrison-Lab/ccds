@@ -23,7 +23,7 @@ They are new.
 The pages written so far are:
 
 - [Asymptotic notation](asymptotic-notation.qmd):
-  links to the definitions of big-O, big-Omega and big-Theta,
+  links to the definitions of [big-O](asymptotic-notation.qmd#def-big-o), [big-Omega](asymptotic-notation.qmd#def-big-omega) and [big-Theta](asymptotic-notation.qmd#def-big-theta),
   and what it means for a computation to cost $O(D)$
 - [Models of computation](models-of-computation.qmd):
   [Turing machines](models-of-computation.qmd#def-turing-machine),
@@ -34,14 +34,14 @@ The pages written so far are:
   such as the [halting problem](computability.qmd#def-halting-problem),
   and the theorem that more time decides more problems
 - [P and NP](p-and-np.qmd):
-  decision problems, polynomial running time, and the classes P and NP
+  [decision problems](p-and-np.qmd#def-decision-problem), polynomial [running time](p-and-np.qmd#def-running-time), and the classes P and NP
 - [Reductions and NP-completeness](reductions.qmd):
-  polynomial-time reductions, NP-complete problems,
+  [polynomial-time reductions](reductions.qmd#def-reduction), [NP-complete](reductions.qmd#def-np-complete) problems,
   and why sparse regression is computationally hard
 - [Kolmogorov complexity](kolmogorov-complexity.qmd):
   the length of the shortest program that prints a string,
   why most strings are incompressible and no program computes it,
-  and how its average per symbol approaches Shannon entropy
+  and how its average per symbol approaches Shannon [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy)
 
 The planned topics still to come are:
 
@@ -58,33 +58,22 @@ their main statement, and the other links to them.
 
 These notes are written fresh, but they draw on the following books and Stanford course pages.
 
-- Sanjeev Arora and Boaz Barak, *Computational Complexity: A Modern Approach*,
-  the main starting point for complexity theory.
-- [CS154: Introduction to the Theory of Computation](https://theory.stanford.edu/~liyang/teaching/computability.html)
-  (Omer Reingold and Li-Yang Tan), which covers automata, computability and complexity,
-  using Michael Sipser's *Introduction to the Theory of Computation*,
-  with lecture slides and videos.
-- [CS154: Introduction to Automata and Complexity Theory](https://theory.stanford.edu/~rajeev/cs154.html)
-  (Spring 2009, with Rajeev Motwani among the course staff),
-  with handouts, homework and a reading list.
-- [*Introduction to Automata Theory, Languages, and Computation*](http://infolab.stanford.edu/~ullman/ialc.html),
-  Jeff Ullman's home page for the book, which is the textbook the 2009 CS154 page links.
-  It has solutions to starred exercises, errata, slides, and past CS154 course materials.
-- [CS254: Computational Complexity](https://theory.stanford.edu/~liyang/teaching/complexity.html)
-  (Li-Yang Tan), which covers space complexity, the polynomial hierarchy, randomized and non-uniform computation,
-  and interactive proofs.
-  It uses Arora and Barak and Avi Wigderson's *Mathematics and Computation*,
-  and links a reading for each lecture.
+{{< include ccds/_subfiles/_starting-materials.qmd >}}
 
 ## Using these notes in another site {.unnumbered}
 
-Course sites link to these pages by URL;
-they do not include this repository as a git submodule.
+Course sites link to these pages by URL.
+They do not include this repository as a git submodule.
 A host site that keeps a copy of this repository at its root, named `ccds`,
-can still include fragments with paths that start with `ccds/`.
+can still include fragments with paths that start with `ccds/`. <!-- check-term-links: allow: file paths, not graph paths -->
 This site includes its own fragments the same way,
 through a `ccds` symlink that points at the repository root.
 
 Quarto resolves `@id` cross-references only within one rendered page,
 so a host site that links to a result here
 uses an explicit link to the page and anchor.
+
+## References {.unnumbered}
+
+::: {#refs}
+:::
