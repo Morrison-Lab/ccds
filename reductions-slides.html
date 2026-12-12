@@ -264,7 +264,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-11 15:02:30 (PST)</p>
+  <p class="date">Last modified: 2026-12-11 18:16:27 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -303,7 +303,7 @@ a (n + 1)^{c} + b \mathopen{}\left(|f(x)| + 1\right)\mathclose{}^{d}
 &amp;= a (n + 1)^{c} + b (k a + 1)^{d} (n + 1)^{cd}
 \end{aligned}
 \]</span></p>
-<p>steps, which is <span class="math inline">\(O(n^{\max(c, cd)})\)</span>, a polynomial bound.</p>
+<p>steps, which is <span class="math inline">\({O\mathopen{}\left(n^{\max(c, cd)}\right)\mathclose{}}\)</span>, a polynomial bound.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -386,7 +386,7 @@ a (n + 1)^{c} + b \mathopen{}\left(|f(x)| + 1\right)\mathclose{}^{d}
 \quad \text{if and only if} \quad
 (\bar G, k) \in \text{CLIQUE}.
 \]</span></p>
-<p>With <span class="math inline">\(m\)</span> vertices, computing <span class="math inline">\(\bar G\)</span> flips the <span class="math inline">\(m(m - 1)\)</span> off-diagonal entries of the adjacency matrix, which takes <span class="math inline">\(O(m^2)\)</span> steps. So INDSET <span class="math inline">\(\le_p\)</span> CLIQUE (<a href="#/def-reduction" class="quarto-xref">Definition&nbsp;1</a>). CLIQUE is in NP, since a clique is its own certificate, as in <a href="./p-and-np.html#exm-indset-in-np">the INDSET example</a>. INDSET is NP-complete (<a href="#/thm-indset-np-complete" class="quarto-xref">Theorem&nbsp;6</a>), so CLIQUE is NP-complete too, by <a href="#/thm-np-complete-by-reduction" class="quarto-xref">Theorem&nbsp;4</a>.</p>
+<p>With <span class="math inline">\(m\)</span> vertices, computing <span class="math inline">\(\bar G\)</span> flips the <span class="math inline">\(m(m - 1)\)</span> off-diagonal entries of the adjacency matrix, which takes <span class="math inline">\({O\mathopen{}\left(m^2\right)\mathclose{}}\)</span> steps. So INDSET <span class="math inline">\(\le_p\)</span> CLIQUE (<a href="#/def-reduction" class="quarto-xref">Definition&nbsp;1</a>). CLIQUE is in NP, since a clique is its own certificate, as in <a href="./p-and-np.html#exm-indset-in-np">the INDSET example</a>. INDSET is NP-complete (<a href="#/thm-indset-np-complete" class="quarto-xref">Theorem&nbsp;6</a>), so CLIQUE is NP-complete too, by <a href="#/thm-np-complete-by-reduction" class="quarto-xref">Theorem&nbsp;4</a>.</p>
 </div>
 </section>
 <section class="slide level2">

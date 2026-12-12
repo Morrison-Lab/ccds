@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 15:02:30 (PST)
+Last modified: 2026-12-11 18:16:27 (PST)
 
 To say that a problem needs a certain number of steps, we must first fix what a step is. This page defines the [Turing machine](#def-turing-machine), the model of computation that complexity theory uses, and shows why the choice of model hardly matters: the variants of the model, and ordinary computers, simulate each other with at most a polynomial increase in [running time](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time). It ends with the universal machine, one Turing machine that can run every other. The ${O\mathopen{}\left(\cdot\right)\mathclose{}}$ notation used here is [big-O notation](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o).
 
@@ -57,7 +57,7 @@ To say that a problem needs a certain number of steps, we must first fix what a 
 
 > **NOTE:**
 >
-> *Remark 2* (Exact and asymptotic time bounds). Arora and Barak ([2009, sec. 1.3](#ref-arora2009computational)) ask the machine for a [time-constructible function](#def-time-constructible) to finish within $T(n)$ steps, not ${O\mathopen{}\left(T(n)\right)\mathclose{}}$ steps. No machine meets that bound for $T(n) = n$ on the empty input. There $T(0) = 0$, but the machine must take at least one step to write its output. The ${O\mathopen{}\left(\cdot\right)\mathclose{}}$ version allows for those few extra steps, and the [time complexity class](computability.llms.md#def-dtime) uses ${O\mathopen{}\left(\cdot\right)\mathclose{}}$ for the same reason. Read literally, a bound of $c \, T(n)$ steps for every $n$, as Arora and Barak ([2009, sec. 1.6](#ref-arora2009computational)) write it, would leave the class $\text{DTIME}(n)$ empty, because of the empty input alone. The two versions agree whenever $T(n) > 0$ for every $n$.
+> *Remark 2* (Exact and asymptotic time bounds). Arora and Barak ([2009, sec. 1.3](#ref-arora2009computational)) ask the machine for a [time-constructible function](#def-time-constructible) to finish within $T(n)$ steps, not ${O\mathopen{}\left(T(n)\right)\mathclose{}}$ steps. No machine meets that bound for $T(n) = n$ on the empty input. There $T(0) = 0$, but the machine must take at least one step to write its output. The ${O\mathopen{}\left(\cdot\right)\mathclose{}}$ version allows for those few extra steps, and the [time complexity class](computability.llms.md#def-dtime) uses ${O\mathopen{}\left(\cdot\right)\mathclose{}}$ for the same reason. Read literally, a bound of $c \, T(n)$ steps for every $n$, as Arora and Barak ([2009, sec. 1.6](#ref-arora2009computational)) write it, would leave the class ${\mathrm{DTIME}\mathopen{}\left(n\right)\mathclose{}}$ empty, because of the empty input alone. The two versions agree whenever $T(n) > 0$ for every $n$.
 
 > **NOTE:**
 >

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 15:02:30 (PST)
+Last modified: 2026-12-11 18:16:27 (PST)
 
 Some problems have fast algorithms; for others, the best known algorithms take time that grows exponentially with the size of the input. This page defines the class P of problems with fast algorithms, and the class NP of problems whose yes answers can be checked fast, measuring speed with [asymptotic notation](asymptotic-notation.llms.md).
 
@@ -16,7 +16,7 @@ Some problems have fast algorithms; for others, the best known algorithms take t
 
 > **NOTE:**
 >
-> **Definition 2 (Runs in time** $T(n)$, polynomial time) Let $T$ be a function from the nonnegative integers to the nonnegative integers. An algorithm **runs in time** $T(n)$ if its [running time](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time) is at most $T(n)$ for every $n$, that is, if on every input $x$ it halts within $T(|x|)$ steps. It runs in **polynomial time** if it runs in time $T(n)$ with $T(n) = O(n^c)$ for some constant $c$, where $O$ is [big-O notation](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o).
+> **Definition 2 (Runs in time** $T(n)$, polynomial time) Let $T$ be a function from the nonnegative integers to the nonnegative integers. An algorithm **runs in time** $T(n)$ if its [running time](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time) is at most $T(n)$ for every $n$, that is, if on every input $x$ it halts within $T(|x|)$ steps. It runs in **polynomial time** if it runs in time $T(n)$ with $T(n) = {O\mathopen{}\left(n^c\right)\mathclose{}}$ for some constant $c$, where $O$ is [big-O notation](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o).
 
 ## 2 The class P
 
@@ -34,7 +34,7 @@ Some problems have fast algorithms; for others, the best known algorithms take t
 
 > **NOTE:**
 >
-> **Example 1 (Reachability is in P)** Breadth-first search decides [PATH](#def-path). It starts at $s$, and, for each vertex it reaches, scans that vertex’s row of the matrix for neighbors not yet reached. It handles each vertex at most once and scans each row in $O(m)$ steps, so it takes $O(m^2)$ steps in all, and it answers yes exactly when it reaches $t$. The input has length at least $m^2$, so this running time is $O(n)$ in the input length $n$, and PATH is in P ([Definition 3](#def-class-p)).
+> **Example 1 (Reachability is in P)** Breadth-first search decides [PATH](#def-path). It starts at $s$, and, for each vertex it reaches, scans that vertex’s row of the matrix for neighbors not yet reached. It handles each vertex at most once and scans each row in ${O\mathopen{}\left(m\right)\mathclose{}}$ steps, so it takes ${O\mathopen{}\left(m^2\right)\mathclose{}}$ steps in all, and it answers yes exactly when it reaches $t$. The input has length at least $m^2$, so this running time is ${O\mathopen{}\left(n\right)\mathclose{}}$ in the input length $n$, and PATH is in P ([Definition 3](#def-class-p)).
 
 ## 3 The class NP
 
@@ -58,7 +58,7 @@ Some problems have fast algorithms; for others, the best known algorithms take t
 
 > **NOTE:**
 >
-> **Example 2 (Independent set is in NP)** Let $x$ be an input to [INDSET](#def-indset), with a graph of $m$ vertices. Its adjacency matrix has $m^2 \ge m$ entries, so $m \le |x|$. Take $q(n) = n$ in [Definition 5](#def-class-np), so a certificate $u$ has $|x|$ binary digits. Its first $m$ digits mark the vertices of a proposed independent set, and the verifier ignores the rest. The verifier checks that $k$ of those $m$ digits are $1$ and that no two marked vertices are adjacent. That takes $O(m^2)$ lookups in the adjacency matrix, which is polynomial in $|x|$. $G$ has an independent set of $k$ vertices exactly when some such $u$ passes, so INDSET is in NP ([Definition 5](#def-class-np)). No polynomial-time algorithm that decides INDSET is known. Arora and Barak ([2009, sec. 2.1](#ref-arora2009computational)) use the same example.
+> **Example 2 (Independent set is in NP)** Let $x$ be an input to [INDSET](#def-indset), with a graph of $m$ vertices. Its adjacency matrix has $m^2 \ge m$ entries, so $m \le |x|$. Take $q(n) = n$ in [Definition 5](#def-class-np), so a certificate $u$ has $|x|$ binary digits. Its first $m$ digits mark the vertices of a proposed independent set, and the verifier ignores the rest. The verifier checks that $k$ of those $m$ digits are $1$ and that no two marked vertices are adjacent. That takes ${O\mathopen{}\left(m^2\right)\mathclose{}}$ lookups in the adjacency matrix, which is polynomial in $|x|$. $G$ has an independent set of $k$ vertices exactly when some such $u$ passes, so INDSET is in NP ([Definition 5](#def-class-np)). No polynomial-time algorithm that decides INDSET is known. Arora and Barak ([2009, sec. 2.1](#ref-arora2009computational)) use the same example.
 
 > **NOTE:**
 >
@@ -70,7 +70,7 @@ Some problems have fast algorithms; for others, the best known algorithms take t
 
 > **NOTE:**
 >
-> *Remark 3* (The P versus NP question). Whether $\mathrm{P} = \mathrm{NP}$ is open: no one has shown that some problem in NP lies outside P, or found polynomial-time algorithms for every problem in NP ([Arora and Barak 2009, sec. 2.7](#ref-arora2009computational)). Most researchers expect the classes to differ, which would mean that, for some problems, checking a proposed answer is much easier than finding one.
+> *Remark 3* (The P versus NP question). Whether $\mathrm{P}= \mathrm{NP}$ is open: no one has shown that some problem in NP lies outside P, or found polynomial-time algorithms for every problem in NP ([Arora and Barak 2009, sec. 2.7](#ref-arora2009computational)). Most researchers expect the classes to differ, which would mean that, for some problems, checking a proposed answer is much easier than finding one.
 
 ## References
 

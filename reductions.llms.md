@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 15:02:30 (PST)
+Last modified: 2026-12-11 18:16:27 (PST)
 
 A reduction turns every question about one problem into a question about another, so that a fast algorithm for the second gives one for the first. Reductions compare the difficulty of the problems in [NP](p-and-np.llms.md#def-class-np), and single out the hardest of them.
 
@@ -44,7 +44,7 @@ A reduction turns every question about one problem into a question about another
 > &= a (n + 1)^{c} + b (k a + 1)^{d} (n + 1)^{cd}
 > \end{aligned}$$
 >
-> steps, which is $O(n^{\max(c, cd)})$, a polynomial bound.
+> steps, which is ${O\mathopen{}\left(n^{\max(c, cd)}\right)\mathclose{}}$, a polynomial bound.
 
 > **NOTE:**
 >
@@ -110,7 +110,7 @@ A reduction turns every question about one problem into a question about another
 > \quad \text{if and only if} \quad
 > (\bar G, k) \in \text{CLIQUE}.$$
 >
-> With $m$ vertices, computing $\bar G$ flips the $m(m - 1)$ off-diagonal entries of the adjacency matrix, which takes $O(m^2)$ steps. So INDSET $\le_p$ CLIQUE ([Definition 1](#def-reduction)). CLIQUE is in NP, since a clique is its own certificate, as in [the INDSET example](p-and-np.llms.md#exm-indset-in-np). INDSET is NP-complete ([Theorem 6](#thm-indset-np-complete)), so CLIQUE is NP-complete too, by [Theorem 4](#thm-np-complete-by-reduction).
+> With $m$ vertices, computing $\bar G$ flips the $m(m - 1)$ off-diagonal entries of the adjacency matrix, which takes ${O\mathopen{}\left(m^2\right)\mathclose{}}$ steps. So INDSET $\le_p$ CLIQUE ([Definition 1](#def-reduction)). CLIQUE is in NP, since a clique is its own certificate, as in [the INDSET example](p-and-np.llms.md#exm-indset-in-np). INDSET is NP-complete ([Theorem 6](#thm-indset-np-complete)), so CLIQUE is NP-complete too, by [Theorem 4](#thm-np-complete-by-reduction).
 
 > **NOTE:**
 >
