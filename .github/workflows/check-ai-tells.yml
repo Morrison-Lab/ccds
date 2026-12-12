@@ -1,0 +1,29 @@
+# Thin caller of Morrison-Lab/gha's AI-tell scanner.
+# On a pull request it scans the lines the PR adds: HEAD^1 is the first
+# parent of the merge ref GitHub checks out, so the base is current main
+# (base.sha can lag it). A manual run scans the whole tree.
+# Warn-only: some tell words are legitimate terms in places.
+# A whole-tree run on 2026-12-12 found three tells, two of them the word
+# "harness" in the agent-rule pointer that AGENTS.md and CLAUDE.md share.
+name: Check AI Tells
+
+on:
+  pull_request:
+    paths:
+      - '**.md'
+      - '**.qmd'
+      - '**.Rmd'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-ai-tells:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-ai-tells.yml@v3
+    with:
+      base-ref: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
+      paths-ignore: '_extensions/*,latex-macros/*,mds/*,ccds/*'
+      fail: false
