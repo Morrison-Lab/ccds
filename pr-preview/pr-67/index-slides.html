@@ -34,7 +34,26 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-  </style>
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
   <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -245,20 +264,20 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-12 00:39:34 (PST)</p>
+  <p class="date">Last modified: 2026-12-12 00:53:32 (PST)</p>
 </section>
 <section id="welcome" class="slide level2 unnumbered">
 <h2>Welcome</h2>
 <p>Computational complexity asks how much time, memory or randomness a problem needs, whatever algorithm solves it. Data science meets it whenever fitting a model exactly turns out to be computationally hard, which is one reason practical methods use greedy search or a convex surrogate loss.</p>
 <p>These notes collect the computational complexity that data science courses use. They are new. The pages written so far are:</p>
 <ul>
-<li><a href="./asymptotic-notation.html">Asymptotic notation</a>: links to the definitions of big-O, big-Omega and big-Theta, and what it means for a computation to cost <span class="math inline">\(O(D)\)</span></li>
-<li><a href="./matrix-operations.html">The cost of matrix operations</a>: operation counts for matrix products, solving a linear system, and least squares by the normal equations</li>
+<li><a href="./asymptotic-notation.html">Asymptotic notation</a>: links to the definitions of <a href="./asymptotic-notation.html#def-big-o">big-O</a>, <a href="./asymptotic-notation.html#def-big-omega">big-Omega</a> and <a href="./asymptotic-notation.html#def-big-theta">big-Theta</a>, and what it means for a computation to cost <span class="math inline">\(O(D)\)</span></li>
+<li><a href="./matrix-operations.html">The cost of matrix operations</a>: operation counts for matrix products, solving a linear system, and least squares by the <a href="./matrix-operations.html#eq-normal-equations">normal equations</a></li>
 <li><a href="./models-of-computation.html">Models of computation</a>: <a href="./models-of-computation.html#def-turing-machine">Turing machines</a>, why the details of the model hardly matter, and the universal machine that runs every other machine</li>
 <li><a href="./computability.html">Computability</a>: problems that no algorithm <a href="./models-of-computation.html#def-tm-computes">decides</a>, such as the <a href="./computability.html#def-halting-problem">halting problem</a>, and the theorem that more time decides more problems</li>
-<li><a href="./p-and-np.html">P and NP</a>: decision problems, polynomial running time, and the classes P and NP</li>
-<li><a href="./reductions.html">Reductions and NP-completeness</a>: polynomial-time reductions, NP-complete problems, and why sparse regression is computationally hard</li>
-<li><a href="./kolmogorov-complexity.html">Kolmogorov complexity</a>: the length of the shortest program that prints a string, why most strings are incompressible and no program computes it, and how its average per symbol approaches Shannon entropy</li>
+<li><a href="./p-and-np.html">P and NP</a>: <a href="./p-and-np.html#def-decision-problem">decision problems</a>, polynomial <a href="./p-and-np.html#def-running-time">running time</a>, and the classes P and NP</li>
+<li><a href="./reductions.html">Reductions and NP-completeness</a>: <a href="./reductions.html#def-reduction">polynomial-time reductions</a>, <a href="./reductions.html#def-np-complete">NP-complete</a> problems, and why sparse regression is computationally hard</li>
+<li><a href="./kolmogorov-complexity.html">Kolmogorov complexity</a>: the length of the shortest program that prints a string, why most strings are incompressible and no program computes it, and how its average per symbol approaches Shannon <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a></li>
 </ul>
 <p>The planned topics still to come are:</p>
 <ul>
@@ -271,18 +290,27 @@
 <section id="starting-materials" class="slide level2 unnumbered">
 <h2>Starting materials</h2>
 <p>These notes are written fresh, but they draw on the following books and Stanford course pages.</p>
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
 <ul>
-<li>Sanjeev Arora and Boaz Barak, <em>Computational Complexity: A Modern Approach</em>, the main starting point for complexity theory.</li>
+<li><em>Computational Complexity: A Modern Approach</em> <span class="citation" data-cites="arora2009computational">(<a href="#/references" role="doc-biblioref" onclick="">Arora and Barak 2009</a>)</span>, the main starting point for complexity theory. A free draft is on <a href="https://theory.cs.princeton.edu/complexity/">the authors’ book page</a>.</li>
 <li><a href="https://theory.stanford.edu/~liyang/teaching/computability.html">CS154: Introduction to the Theory of Computation</a> (Omer Reingold and Li-Yang Tan), which covers automata, computability and complexity, using Michael Sipser’s <em>Introduction to the Theory of Computation</em>, with lecture slides and videos.</li>
 <li><a href="https://theory.stanford.edu/~rajeev/cs154.html">CS154: Introduction to Automata and Complexity Theory</a> (Spring 2009, with Rajeev Motwani among the course staff), with handouts, homework and a reading list.</li>
-<li><a href="http://infolab.stanford.edu/~ullman/ialc.html"><em>Introduction to Automata Theory, Languages, and Computation</em></a>, Jeff Ullman’s home page for the book, which is the textbook the 2009 CS154 page links. It has solutions to starred exercises, errata, slides, and past CS154 course materials.</li>
+<li><a href="http://infolab.stanford.edu/~ullman/ialc.html"><em>Introduction to Automata Theory, Languages, and Computation</em></a> (Jeff Ullman’s home page for the book), the textbook the 2009 CS154 page links. The page has solutions to starred exercises, errata, slides, and past CS154 course materials.</li>
 <li><a href="https://theory.stanford.edu/~liyang/teaching/complexity.html">CS254: Computational Complexity</a> (Li-Yang Tan), which covers space complexity, the polynomial hierarchy, randomized and non-uniform computation, and interactive proofs. It uses Arora and Barak and Avi Wigderson’s <em>Mathematics and Computation</em>, and links a reading for each lecture.</li>
 </ul>
 </section>
 <section id="using-these-notes-in-another-site" class="slide level2 unnumbered">
 <h2>Using these notes in another site</h2>
-<p>Course sites link to these pages by URL; they do not include this repository as a git submodule. A host site that keeps a copy of this repository at its root, named <code>ccds</code>, can still include fragments with paths that start with <code>ccds/</code>. This site includes its own fragments the same way, through a <code>ccds</code> symlink that points at the repository root.</p>
+<p>Course sites link to these pages by URL. They do not include this repository as a git submodule. A host site that keeps a copy of this repository at its root, named <code>ccds</code>, can still include fragments with paths that start with <code>ccds/</code>. <!-- check-term-links: allow: file paths, not graph paths --> This site includes its own fragments the same way, through a <code>ccds</code> symlink that points at the repository root.</p>
 <p>Quarto resolves <code>@id</code> cross-references only within one rendered page, so a host site that links to a result here uses an explicit link to the page and anchor.</p>
+</section>
+<section id="references" class="slide level2 unnumbered smaller scrollable">
+<h2>References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-arora2009computational" class="csl-entry" role="listitem">
+Arora, Sanjeev, and Boaz Barak. 2009. <em>Computational Complexity: A Modern Approach</em>. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511804090">https://doi.org/10.1017/CBO9780511804090</a>.
+</div>
+</div>
 
 
 <script>

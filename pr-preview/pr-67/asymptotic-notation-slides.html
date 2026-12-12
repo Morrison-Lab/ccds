@@ -331,7 +331,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-12 00:39:34 (PST)</p>
+  <p class="date">Last modified: 2026-12-12 00:53:32 (PST)</p>
 </section><section class="slide level2"><p>The cost of an algorithm depends on the size <span class="math inline">\(n\)</span> of its input. Asymptotic notation compares how two costs grow as <span class="math inline">\(n\)</span> grows, ignoring constant factors and small inputs.</p>
 </section><section id="sec-asymptotic-bounds" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Upper, lower and tight bounds</h2>
@@ -432,9 +432,19 @@ Figure&nbsp;2: The quadratic <span class="math inline">\(f(n) = 3n^2 + 5n\)</spa
 <p><span class="math display">\[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^\top \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}= x_1 z_1 + x_2 z_2 + \cdots + x_D z_D.\]</span></p>
 <p>Computing it takes <span class="math inline">\(D\)</span> multiplications, one for each product <span class="math inline">\(x_d z_d\)</span>, and <span class="math inline">\(D - 1\)</span> additions to sum the <span class="math inline">\(D\)</span> products: <span class="math inline">\(2D - 1\)</span> arithmetic operations in all. Since <span class="math inline">\(2D - 1 \le 2D\)</span> for every <span class="math inline">\(D \ge 1\)</span>, the cost is <span class="math inline">\({O\mathopen{}\left(D\right)\mathclose{}}\)</span>, with <span class="math inline">\(D\)</span> in the role of <span class="math inline">\(n\)</span>, <span class="math inline">\(c = 2\)</span> and <span class="math inline">\(N = 1\)</span> in the definition of <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o">big-O</a>. Since <span class="math inline">\(2D - 1 \ge D\)</span> for every <span class="math inline">\(D \ge 1\)</span>, it is also <span class="math inline">\({\Omega\mathopen{}\left(D\right)\mathclose{}}\)</span> (<a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-omega">big-Omega</a>), so it is <span class="math inline">\({\Theta\mathopen{}\left(D\right)\mathclose{}}\)</span> (<a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-theta">big-Theta</a>). When a machine learning text says an inner product “costs <span class="math inline">\({O\mathopen{}\left(D\right)\mathclose{}}\)</span>”, it means this count of operations, up to a constant factor.</p>
 </div>
+</section><section id="further-reading" class="slide level2 unnumbered"><h2>Further reading</h2>
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+<div class="reading">
+<ul>
+<li>
+<span class="citation" data-cites="cormen2009introduction">Cormen et al. (<a href="#/references" role="doc-biblioref" onclick="">2009, chap. 3</a>)</span>: asymptotic notation and the growth of common functions.</li>
+</ul>
+</div>
 </section><section id="references" class="slide level2 unnumbered smaller scrollable"><h2>References</h2>
-<div id="refs" role="list">
-
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-cormen2009introduction" class="csl-entry" role="listitem">
+Cormen, Thomas H., Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein. 2009. <em>Introduction to Algorithms</em>. 3rd ed. MIT Press.
+</div>
 </div>
 
 

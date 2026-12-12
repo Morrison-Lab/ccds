@@ -4,15 +4,15 @@ Code
 
 Published
 
-Last modified: 2026-12-12 00:39:34 (PST)
+Last modified: 2026-12-12 00:53:32 (PST)
 
-Shannon entropy measures the information in a random source: how many binary digits, on average, its outcomes need. Kolmogorov complexity measures the information in one string: the length of the shortest program that prints it. This page defines Kolmogorov complexity, shows that most strings cannot be compressed and that no program computes it, and shows that its expected value per symbol approaches the entropy. It builds on the [entropy](https://morrison-lab.github.io/itds/entropy.html) and [source coding](https://morrison-lab.github.io/itds/source-coding.html) pages in *Information Theory for Data Science*.
+Shannon [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) measures the information in a random source: how many binary digits, on average, its outcomes need. [Kolmogorov complexity](kolmogorov-complexity.llms.md#def-kolmogorov-complexity) measures the information in one string: the length of the shortest program that prints it. This page defines Kolmogorov complexity, shows that most strings cannot be compressed and that no program computes it, and shows that its expected value per symbol approaches the entropy. It builds on the [entropy](https://morrison-lab.github.io/itds/entropy.html) and [source coding](https://morrison-lab.github.io/itds/source-coding.html) pages in *Information Theory for Data Science*.
 
 ## 1 Shortest descriptions
 
 > **NOTE:**
 >
-> **Definition 1 (Kolmogorov complexity)** Fix a universal computer $U$: a [Turing machine](models-of-computation.llms.md#def-turing-machine), or an interpreter for a programming language, that reads a program $p$, a finite string of binary digits, and either runs forever or halts and outputs a binary string $U(p)$. Assume no program on which $U$ halts is a proper prefix of another, as happens when $U$ reads its program one digit at a time and must itself decide where the program ends.
+> **Definition 1 (Kolmogorov complexity)** Fix a universal computer $U$: a [Turing machine](models-of-computation.llms.md#def-turing-machine), or an interpreter for a programming language, that reads a program $p$, a finite string of binary digits, and either runs forever or [halts](models-of-computation.llms.md#def-turing-machine) and outputs a binary string $U(p)$. Assume no program on which $U$ halts is a proper prefix of another, as happens when $U$ reads its program one digit at a time and must itself decide where the program ends.
 >
 > The **Kolmogorov complexity** of a binary string $x$ is the length of a shortest program that outputs $x$:
 >
@@ -22,7 +22,7 @@ Shannon entropy measures the information in a random source: how many binary dig
 
 > **NOTE:**
 >
-> **Definition 2 (Conditional Kolmogorov complexity)** Let the universal computer $U$ of [Definition 1](#def-kolmogorov-complexity) also receive an integer $n$ as an input, so that it outputs $U(p, n)$ if it halts on program $p$. Assume that, for each fixed $n$, no program on which $U$ halts is a proper prefix of another. The **conditional Kolmogorov complexity** of a binary string $x$ given $n$ is
+> **Definition 2 (Conditional Kolmogorov complexity)** Let the universal computer $U$ of [Definition 1](#def-kolmogorov-complexity) also receive an integer $n$ as an input, so that it outputs $U(p, n)$ if it [halts](models-of-computation.llms.md#def-turing-machine) on program $p$. Assume that, for each fixed $n$, no program on which $U$ halts is a proper prefix of another. The **conditional Kolmogorov complexity** of a binary string $x$ given $n$ is
 >
 > $${K\mathopen{}\left(x \mid n\right)\mathclose{}} \stackrel{\text{def}}{=}\min {\mathopen{}\left\{{\mathopen{}\left|p\right|\mathclose{}} : U(p, n) = x\right\}\mathclose{}}.$$
 >
@@ -100,7 +100,7 @@ Shannon entropy measures the information in a random source: how many binary dig
 
 > **NOTE:**
 >
-> *Proof*. Suppose a program $Q$ halts on every binary string $x$ and outputs ${K\mathopen{}\left(x\right)\mathclose{}}$. For each integer $m \ge 1$, consider the program $P_m$ that does the following: list binary strings in order of length, and in lexicographic order within each length, use $Q$ to compute ${K\mathopen{}\left(x\right)\mathclose{}}$ for each one, and output the first $x$ with ${K\mathopen{}\left(x\right)\mathclose{}} \ge m$. Such an $x$ exists, because fewer than $2^m$ programs are shorter than $m$, so $P_m$ halts, and its output $x$ has ${K\mathopen{}\left(x\right)\mathclose{}} \ge m$.
+> *Proof*. Suppose a program $Q$ [halts](models-of-computation.llms.md#def-turing-machine) on every binary string $x$ and outputs ${K\mathopen{}\left(x\right)\mathclose{}}$. For each integer $m \ge 1$, consider the program $P_m$ that does the following: list binary strings in order of length, and in lexicographic order within each length, use $Q$ to compute ${K\mathopen{}\left(x\right)\mathclose{}}$ for each one, and output the first $x$ with ${K\mathopen{}\left(x\right)\mathclose{}} \ge m$. Such an $x$ exists, because fewer than $2^m$ programs are shorter than $m$, so $P_m$ halts, and its output $x$ has ${K\mathopen{}\left(x\right)\mathclose{}} \ge m$.
 >
 > The program $P_m$ consists of a fixed part, of some length $c$, and a description of $m$ that shows where it ends, which the proof of [Theorem 2](#thm-kolmogorov-upper-bound) writes in at most $2 \log_2 m + 4$ digits. So the output $x$ of $P_m$ also has ${K\mathopen{}\left(x\right)\mathclose{}} \le 2 \log_2 m + 4 + c$, and together
 >
@@ -112,7 +112,7 @@ Shannon entropy measures the information in a random source: how many binary dig
 
 > **NOTE:**
 >
-> **Theorem 5 (Expected Kolmogorov complexity per symbol approaches the entropy)** Let $X_1, X_2, \ldots$ be independent copies of a random variable $X$ that takes values in a finite set $\mathcal{X}$, each value written as a different binary string of one fixed length, and let ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ be the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) of $X$ with base-2 logarithms. Write $X^n = (X_1, \ldots, X_n)$. There is a constant $c$, which depends on $\mathcal{X}$ and $U$ but not on $n$, such that, for every $n \ge 1$,
+> **Theorem 5 (Expected Kolmogorov complexity per symbol approaches the entropy)** Let $X_1, X_2, \ldots$ be independent copies of a random variable $X$ that takes values in a finite set $\mathcal{X}$, each value written as a different binary string of one fixed length, and let ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ be the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $X$ with base-2 logarithms. Write $X^n = (X_1, \ldots, X_n)$. There is a constant $c$, which depends on $\mathcal{X}$ and $U$ but not on $n$, such that, for every $n \ge 1$,
 >
 > $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}
 > \le \frac{1}{n} {\mathbb{E}\mathopen{}\left[{K\mathopen{}\left(X^n \mid n\right)\mathclose{}}\right]\mathclose{}}
@@ -128,7 +128,63 @@ Shannon entropy measures the information in a random source: how many binary dig
 
 > **NOTE:**
 >
-> *Remark 3* (Entropy describes a distribution; Kolmogorov complexity describes a string). Entropy is the expected [surprisal](https://morrison-lab.github.io/itds/entropy.html#def-surprisal) of a random variable, so it is a property of a distribution and says nothing about any one outcome. Kolmogorov complexity is a property of one string and needs no distribution. [Theorem 5](#thm-kolmogorov-entropy) says that the two agree on average, per symbol, for long independent sequences. For a single string they can disagree: the string $0101\ldots01$ in [Example 1](#exm-kolmogorov-simple-strings) has as many ones as zeros, like a typical outcome of fair coin flips, whose entropy is 1 bit per flip, but its Kolmogorov complexity per digit, ${K\mathopen{}\left(x \mid n\right)\mathclose{}}/n \le c/n$, tends to 0.
+> **Example 2 (Compressing coin flips)** A general-purpose compressor gives an upper bound on [Kolmogorov complexity](#def-kolmogorov-complexity): a program made of a fixed decompressor and the compressed form of $x$ prints $x$, so ${K\mathopen{}\left(x\right)\mathclose{}}$ is at most the compressed length plus a constant. The code below writes $n = 100{,}000$ independent flips of a coin that lands 1 with probability $p$, one character per flip, compresses them with base R’s [`memCompress()`](https://rdrr.io/r/base/memCompress.html), using the xz and bzip2 methods, and divides each compressed length in bits by $n$. [Figure 1](#fig-compressing-coin-flips) plots the result beside the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of one flip, $-p \log_2 p - (1 - p) \log_2 (1 - p)$.
+>
+> ``` downlit
+> set.seed(201)
+> n <- 1e5
+> coin_entropy <- function(p) {
+>   ifelse(p %in% c(0, 1), 0, -p * log2(p) - (1 - p) * log2(1 - p))
+> }
+> bits_per_flip <- function(p, type) {
+>   flips <- paste(as.integer(stats::runif(n) < p), collapse = "")
+>   8 * length(memCompress(charToRaw(flips), type = type)) / n
+> }
+>
+> compression <- tidyr::expand_grid(
+>   p = seq(0, 0.5, by = 0.025),
+>   method = c("xz", "bzip2")
+> ) |>
+>   dplyr::mutate(
+>     bits = mapply(bits_per_flip, p, method)
+>   ) |>
+>   dplyr::bind_rows(
+>     tibble::tibble(
+>       p = seq(0, 0.5, by = 0.005),
+>       method = "entropy",
+>       bits = coin_entropy(p)
+>     )
+>   )
+>
+> ggplot2::ggplot(
+>   compression,
+>   ggplot2::aes(x = p, y = bits, color = method)
+> ) +
+>   ggplot2::geom_line(linewidth = 1) +
+>   ggplot2::labs(
+>     x = "probability p that a flip is 1",
+>     y = "bits per flip",
+>     color = NULL
+>   ) +
+>   ggplot2::theme_minimal()
+> ```
+>
+> [![Line plot with p from 0 to 0.5 on the horizontal axis and bits per flip from 0 to about 1.3 on the vertical axis. The entropy curve rises from 0 at p equal to 0 to 1 at p equal to 0.5. The xz and bzip2 curves rise with it and lie above it, ending near 1.15 and 1.3 bits per flip.](kolmogorov-complexity_files/figure-html/fig-compressing-coin-flips-1.png)](kolmogorov-complexity_files/figure-html/fig-compressing-coin-flips-1.png "Figure 1: Compressed length per flip of n = 100{,}000 coin flips, against the probability p that a flip is 1, for two compressors, with the entropy of one flip. Both compressors track the entropy and stay above it.")
+>
+> Figure 1: Compressed length per flip of $n = 100{,}000$ coin flips, against the probability $p$ that a flip is 1, for two compressors, with the entropy of one flip. Both compressors track the entropy and stay above it.
+>
+> No compressor can do much better on average. Its compressed length plus a constant is the length of a program that prints the flips, so, by the lower bound in [Theorem 5](#thm-kolmogorov-entropy), its expected compressed length per flip falls below the entropy by at most a constant divided by $n$. These two lose more than that, since each reads one flip as an 8-bit character and neither is designed for coin flips.
+
+> **NOTE:**
+>
+> *Remark 3* (Entropy describes a distribution; Kolmogorov complexity describes a string). [Entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is the expected [surprisal](https://morrison-lab.github.io/itds/entropy.html#def-surprisal) of a random variable, so it is a property of a distribution and says nothing about any one outcome. [Kolmogorov complexity](kolmogorov-complexity.llms.md#def-kolmogorov-complexity) is a property of one string and needs no distribution. [Theorem 5](#thm-kolmogorov-entropy) says that the two agree on average, per symbol, for long independent sequences. For a single string they can disagree: the string $0101\ldots01$ in [Example 1](#exm-kolmogorov-simple-strings) has as many ones as zeros, like a typical outcome of fair coin flips, whose entropy is 1 bit per flip, but its Kolmogorov complexity per digit, ${K\mathopen{}\left(x \mid n\right)\mathclose{}}/n \le c/n$, tends to 0.
+
+## Further reading
+
+> **NOTE:**
+>
+> - Cover and Thomas ([2006, chap. 14](#ref-cover2006elements)): [Kolmogorov complexity](kolmogorov-complexity.llms.md#def-kolmogorov-complexity) and its relation to [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
+> - Li and Vitányi ([2019, 2 and 6](#ref-li2019introduction)): plain and prefix Kolmogorov complexity.
 
 ## References
 

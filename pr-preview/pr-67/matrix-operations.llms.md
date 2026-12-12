@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-12 00:39:34 (PST)
+Last modified: 2026-12-12 00:53:32 (PST)
 
 Fitting and using a linear model comes down to products of matrices and vectors and to solving systems of linear equations. This page counts the arithmetic operations each one takes, in the [asymptotic notation](asymptotic-notation.llms.md) of the previous page, so that a claim such as “fitting costs ${O\mathopen{}\left(nD^2\right)\mathclose{}}$” has a derivation to point to.
 
@@ -34,11 +34,11 @@ Fitting and using a linear model comes down to products of matrices and vectors 
 
 > **NOTE:**
 >
-> **Theorem 1 (Solving a linear system takes cubic time)** Let $\mathbf{A} \in \mathbb{R}^{n \times n}$ be nonsingular and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \in \mathbb{R}^n$. Gaussian elimination, in the form of an LUP decomposition, finds the solution $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ of $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}$ with ${\Theta\mathopen{}\left(n^3\right)\mathclose{}}$ arithmetic operations. Once the decomposition is computed, solving for each further right-hand side takes ${\Theta\mathopen{}\left(n^2\right)\mathclose{}}$ operations ([Cormen et al. 2009, sec. 28.1](#ref-cormen2009introduction)).
+> **Theorem 1 (Solving a linear system takes cubic time)** Let $\mathbf{A} \in \mathbb{R}^{n \times n}$ be nonsingular, that is, [invertible](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \in \mathbb{R}^n$. Gaussian elimination subtracts multiples of one equation from the others until the system is triangular. In the form of an LUP decomposition, which is an [LU factorization](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-lu) of a row permutation of $\mathbf{A}$, it finds the solution $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ of $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}$ with ${\Theta\mathopen{}\left(n^3\right)\mathclose{}}$ arithmetic operations. Once the decomposition is computed, solving for each further right-hand side takes ${\Theta\mathopen{}\left(n^2\right)\mathclose{}}$ operations ([Cormen et al. 2009, sec. 28.1](#ref-cormen2009introduction)).
 
 > **NOTE:**
 >
-> **Example 3 (The cost of least squares by the normal equations)** Let $\mathbf{X}\in \mathbb{R}^{n \times D}$ have linearly independent columns, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^n$. The coefficient vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ that minimizes $\|\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\|_2$ solves the normal equations
+> **Example 3 (The cost of least squares by the normal equations)** Let $\mathbf{X}\in \mathbb{R}^{n \times D}$ have [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent) columns, so that no column is a linear combination of the others, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^n$. The coefficient vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ that minimizes $\|\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\|_2$ solves the [normal equations](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations)
 >
 > $${\mathbf{X}}^{\top} \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \tag{3}$$
 >
@@ -46,7 +46,7 @@ Fitting and using a linear model comes down to products of matrices and vectors 
 >
 > 1.  Form the $D \times D$ matrix ${\mathbf{X}}^{\top} \mathbf{X}$. By [Example 2](#exm-matrix-product-cost), with $D$ rows, $n$ terms in each inner product and $D$ columns, this takes $D \cdot D \cdot (2n - 1)$ operations, which is ${\Theta\mathopen{}\left(nD^2\right)\mathclose{}}$.
 > 2.  Form the vector ${\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$. By [Example 1](#exm-matrix-vector-cost), with $D$ rows and $n$ columns, this takes $D (2n - 1)$ operations, which is ${\Theta\mathopen{}\left(nD\right)\mathclose{}}$.
-> 3.  Solve the $D \times D$ system [Equation 3](#eq-normal-equations), which takes ${\Theta\mathopen{}\left(D^3\right)\mathclose{}}$ operations by [Theorem 1](#thm-linear-system-cost).
+> 3.  Solve the $D \times D$ system [Equation 3](#eq-normal-equations). Because the columns of $\mathbf{X}$ are linearly independent, ${\mathbf{X}}^{\top} \mathbf{X}$ is [nonsingular](https://morrison-lab.github.io/lads/linear-algebra-projections.html#thm-gram-invertible) ([Cormen et al. 2009, sec. 28.3](#ref-cormen2009introduction)), so this step takes ${\Theta\mathopen{}\left(D^3\right)\mathclose{}}$ operations by [Theorem 1](#thm-linear-system-cost).
 >
 > Since $nD \le nD^2$, the second step costs no more than the first, up to a constant factor, and the whole solve costs ${\Theta\mathopen{}\left(nD^2 + D^3\right)\mathclose{}}$. Linearly independent columns need $n \ge D$, so $D^3 = D \cdot D^2 \le n D^2$, and the cost is ${\Theta\mathopen{}\left(nD^2\right)\mathclose{}}$: linear in the number of observations, and quadratic in the number of coefficients.
 

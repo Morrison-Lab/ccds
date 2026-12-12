@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-12 00:39:34 (PST)
+Last modified: 2026-12-12 00:53:32 (PST)
 
 Some problems have no algorithm at all, however much time is allowed. No [Turing machine](models-of-computation.llms.md#def-turing-machine) [decides](models-of-computation.llms.md#def-tm-computes) whether a program [halts](models-of-computation.llms.md#def-turing-machine). The proof uses an argument called diagonalization, and the same argument shows that more time lets machines decide more problems. These results build on the [models of computation](models-of-computation.llms.md) page, which defines Turing machines, their [descriptions](models-of-computation.llms.md#def-tm-description) as strings, and the universal machine.
 
@@ -115,6 +115,13 @@ Some problems have no algorithm at all, however much time is allowed. No [Turing
 > **NOTE:**
 >
 > *Remark 3* (Proof and consequences of the time hierarchy theorem). A refinement of the proof of [Theorem 3](#thm-time-hierarchy) proves [Theorem 4](#thm-time-hierarchy-general). It uses the same diagonal machine, but with a clock that costs a constant number of steps per simulated step on average, in place of the ${O\mathopen{}\left(\log_2 n\right)\mathclose{}}$ steps per subtraction in the proof of [Theorem 3](#thm-time-hierarchy). The extra $\log_2 n$ factor did no harm in that proof only because $n^{1.4}$ and $n^{1.5}$ differ by a power of $n$. The $\log_2 f(n)$ factor in the hypothesis is the overhead of the universal machine in [the universal machine theorem](models-of-computation.llms.md#thm-universal-tm). Since $n^c \log_2 n^c = o(n^{c + 1})$, ${\mathrm{DTIME}\mathopen{}\left(n^c\right)\mathclose{}}$ is a proper subset of ${\mathrm{DTIME}\mathopen{}\left(n^{c + 1}\right)\mathclose{}}$ for every integer $c \ge 1$, so [the class P](p-and-np.llms.md#def-class-p) is not equal to ${\mathrm{DTIME}\mathopen{}\left(n^c\right)\mathclose{}}$ for any single constant $c$.
+
+## Further reading
+
+> **NOTE:**
+>
+> - Arora and Barak ([2009, secs. 1.5 and 3.1](#ref-arora2009computational)): uncomputability and the time hierarchy theorem. A free draft is on [the authors’ book page](https://theory.cs.princeton.edu/complexity/).
+> - Turing ([1937](#ref-turing1937computable)): [Turing machines](models-of-computation.llms.md#def-turing-machine) and the first proof that a problem is [undecidable](computability.llms.md#def-decidable).
 
 ## References
 

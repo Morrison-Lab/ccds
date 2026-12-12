@@ -381,14 +381,34 @@
    "external": false
   },
   {
-   "id": "pds/expectation#def-entropy",
+   "id": "lads/linear-algebra-least-squares#def-lu",
+   "site": "lads",
+   "page": "linear-algebra-least-squares",
+   "div": "def-lu",
+   "kind": "def",
+   "title": "lu",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-lu"
+  },
+  {
+   "id": "lads/linear-algebra-special-matrices#def-invertible-matrix",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "def-invertible-matrix",
+   "kind": "def",
+   "title": "invertible matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix"
+  },
+  {
+   "id": "pds/entropy#def-entropy",
    "site": "pds",
-   "page": "expectation",
+   "page": "entropy",
    "div": "def-entropy",
    "kind": "def",
    "title": "entropy",
    "external": true,
-   "url": "https://morrison-lab.github.io/pds/expectation.html#def-entropy"
+   "url": "https://morrison-lab.github.io/pds/entropy.html#def-entropy"
   }
  ],
  "edges": [
@@ -477,12 +497,16 @@
    "ccds/kolmogorov-complexity#def-kolmogorov-complexity"
   ],
   [
+   "ccds/kolmogorov-complexity#def-conditional-kolmogorov-complexity",
+   "ccds/models-of-computation#def-turing-machine"
+  ],
+  [
    "ccds/kolmogorov-complexity#def-kolmogorov-complexity",
    "ccds/models-of-computation#def-turing-machine"
   ],
   [
    "ccds/kolmogorov-complexity#thm-kolmogorov-entropy",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ccds/kolmogorov-complexity#thm-kolmogorov-invariance",
@@ -491,6 +515,14 @@
   [
    "ccds/kolmogorov-complexity#thm-kolmogorov-invariance",
    "ccds/kolmogorov-complexity#def-kolmogorov-complexity"
+  ],
+  [
+   "ccds/matrix-operations#thm-linear-system-cost",
+   "lads/linear-algebra-least-squares#def-lu"
+  ],
+  [
+   "ccds/matrix-operations#thm-linear-system-cost",
+   "lads/linear-algebra-special-matrices#def-invertible-matrix"
   ],
   [
    "ccds/models-of-computation#def-time-constructible",
@@ -541,6 +573,14 @@
    "ccds/p-and-np#def-decision-problem"
   ],
   [
+   "ccds/p-and-np#def-class-np",
+   "ccds/p-and-np#def-runs-in-time"
+  ],
+  [
+   "ccds/p-and-np#def-class-p",
+   "ccds/models-of-computation#def-tm-computes"
+  ],
+  [
    "ccds/p-and-np#def-class-p",
    "ccds/p-and-np#def-decision-problem"
   ],
@@ -549,8 +589,20 @@
    "ccds/p-and-np#def-runs-in-time"
   ],
   [
+   "ccds/p-and-np#def-decision-problem",
+   "ccds/models-of-computation#def-turing-machine"
+  ],
+  [
+   "ccds/p-and-np#def-indset",
+   "ccds/p-and-np#def-decision-problem"
+  ],
+  [
    "ccds/p-and-np#def-path",
    "ccds/p-and-np#def-decision-problem"
+  ],
+  [
+   "ccds/p-and-np#def-runs-in-time",
+   "ccds/models-of-computation#def-turing-machine"
   ],
   [
    "ccds/p-and-np#thm-p-subset-np",
@@ -561,8 +613,20 @@
    "ccds/p-and-np#def-class-p"
   ],
   [
+   "ccds/p-and-np#thm-p-subset-np",
+   "ccds/p-and-np#def-decision-problem"
+  ],
+  [
+   "ccds/reductions#def-clique",
+   "ccds/p-and-np#def-decision-problem"
+  ],
+  [
    "ccds/reductions#def-np-complete",
    "ccds/p-and-np#def-class-np"
+  ],
+  [
+   "ccds/reductions#def-np-complete",
+   "ccds/p-and-np#def-decision-problem"
   ],
   [
    "ccds/reductions#def-np-complete",
@@ -578,6 +642,10 @@
   ],
   [
    "ccds/reductions#def-sat",
+   "ccds/p-and-np#def-decision-problem"
+  ],
+  [
+   "ccds/reductions#def-vertex-cover",
    "ccds/p-and-np#def-decision-problem"
   ],
   [
