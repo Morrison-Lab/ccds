@@ -8,13 +8,13 @@ These notes use the asymptotic notation that the
 In each, a bound holds for every integer $n$ from some threshold $N$ on:
 
 - [big-O](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o),
-  written $f(n) = O(g(n))$:
+  written $f(n) = \asymub{g(n)}$:
   $f$ is at most a constant multiple of $g$;
 - [big-Omega](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-omega),
-  written $f(n) = \Omega(g(n))$:
+  written $f(n) = \asymlb{g(n)}$:
   $f$ is at least a positive constant multiple of $g$;
 - [big-Theta](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-theta),
-  written $f(n) = \Theta(g(n))$:
+  written $f(n) = \asymtb{g(n)}$:
   both of these at once;
 - [little-o](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-little-o),
   written $f(n) = o(g(n))$:
@@ -23,7 +23,7 @@ In each, a bound holds for every integer $n$ from some threshold $N$ on:
 
 The equals sign in this notation
 [is one-way](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#rem-big-o-equals-sign).
-So $n = O(n^2)$ is true.
-But $n^2 = O(n)$ is false.
+So $n = \asymub{n^2}$ is true.
+But $n^2 = \asymub{n}$ is false.
 
 :::

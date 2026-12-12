@@ -10,7 +10,7 @@ because $n^{1.4}$ and $n^{1.5}$ differ by a power of $n$.
 The $\log_2 f(n)$ factor in the hypothesis is the overhead of the universal machine
 in [the universal machine theorem](models-of-computation.qmd#thm-universal-tm).
 Since $n^c \log_2 n^c = o(n^{c + 1})$,
-$\text{DTIME}(n^c)$ is a proper subset of $\text{DTIME}(n^{c + 1})$ for every integer $c \ge 1$,
-so [the class P](p-and-np.qmd#def-class-p) is not equal to $\text{DTIME}(n^c)$ for any single constant $c$.
+$\dtimeclassf{n^c}$ is a proper subset of $\dtimeclassf{n^{c + 1}}$ for every integer $c \ge 1$,
+so [the class P](p-and-np.qmd#def-class-p) is not equal to $\dtimeclassf{n^c}$ for any single constant $c$.
 
 :::

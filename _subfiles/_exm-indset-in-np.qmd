@@ -10,7 +10,7 @@ Its first $m$ digits mark the vertices of a proposed independent set,
 and the verifier ignores the rest.
 The verifier checks that $k$ of those $m$ digits are $1$
 and that no two marked vertices are adjacent.
-That takes $O(m^2)$ lookups in the adjacency matrix,
+That takes $\asymub{m^2}$ lookups in the adjacency matrix,
 which is polynomial in $|x|$.
 $G$ has an independent set of $k$ vertices exactly when some such $u$ passes,
 so INDSET is in NP (@def-class-np).

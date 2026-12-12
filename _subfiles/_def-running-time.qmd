@@ -8,7 +8,7 @@ An algorithm **runs in time** $T(n)$
 if its [running time](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time) is at most $T(n)$ for every $n$,
 that is, if on every input $x$ it halts within $T(|x|)$ steps.
 It runs in **polynomial time**
-if it runs in time $T(n)$ with $T(n) = O(n^c)$ for some constant $c$,
+if it runs in time $T(n)$ with $T(n) = \asymub{n^c}$ for some constant $c$,
 where $O$ is [big-O notation](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o).
 
 :::
