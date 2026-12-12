@@ -15,4 +15,57 @@ so it is $\asymtb{D}$ ([big-Theta](https://morrison-lab.github.io/mcs/chapters/r
 When a machine learning text says an inner product "costs $\asymub{D}$",
 it means this count of operations, up to a constant factor.
 
+@fig-inner-product-timing measures the same cost in time.
+It times base R's `sum(x * z)`, which computes $\vx^\top \vz$,
+for random vectors of each length $D$ from $2^8$ to $2^{22}$,
+taking the median of 21 runs at each length.
+The dashed line is $c D$ for the smallest $c$ that puts it on or above every measured time,
+so it plays the role of the bound $\asymub{D}$.
+The measured times depend on the machine that rendered this page,
+but for large $D$ they grow in proportion to $D$, as the count of operations does.
+
+```{r}
+#| label: fig-inner-product-timing
+#| fig-cap: >-
+#|   Measured time of one inner product of two random vectors of length $D$,
+#|   on logarithmic axes, with the line $c D$ (dashed)
+#|   for the smallest $c$ that keeps it on or above every point.
+#| fig-alt: >-
+#|   Log-log plot of seconds per inner product against vector length D
+#|   from 256 to about 4 million.
+#|   The points rise roughly along a straight line of slope 1,
+#|   and a dashed straight line of slope 1 lies on or above all of them.
+
+set.seed(201)
+time_inner_product <- function(d, reps = 21) {
+  x <- stats::rnorm(d)
+  z <- stats::rnorm(d)
+  # Repeat short products so each timed run lasts long enough to measure.
+  repeats <- max(1, round(2e6 / d))
+  seconds <- replicate(reps, {
+    start <- proc.time()[["elapsed"]]
+    for (i in seq_len(repeats)) sum(x * z)
+    proc.time()[["elapsed"]] - start
+  })
+  stats::median(seconds) / repeats
+}
+
+timing <- tibble::tibble(dimension = 2^(8:22)) |>
+  dplyr::mutate(
+    seconds = vapply(dimension, time_inner_product, numeric(1))
+  )
+slope <- max(timing$seconds / timing$dimension)
+
+ggplot2::ggplot(timing, ggplot2::aes(x = dimension, y = seconds)) +
+  ggplot2::geom_function(
+    fun = function(d) slope * d,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point() +
+  ggplot2::scale_x_log10(labels = scales::label_comma()) +
+  ggplot2::scale_y_log10() +
+  ggplot2::labs(x = "vector length D", y = "seconds per inner product") +
+  ggplot2::theme_minimal()
+```
+
 :::
