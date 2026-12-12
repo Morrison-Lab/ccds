@@ -15,7 +15,7 @@ format:
 Computability asks which problems any algorithm can solve at all.
 Computational complexity asks how much time, memory or randomness
 a problem needs, whatever algorithm solves it.
-Data science meets both whenever fitting a model exactly turns out to be
+Data science meets complexity whenever fitting a model exactly turns out to be
 computationally hard,
 which is one reason practical methods use greedy search or a convex surrogate loss.
 
