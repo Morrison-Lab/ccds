@@ -15,6 +15,6 @@ the length of a shortest program that outputs $x$:
 $$\kolmf{x} \eqdef \min \set{\strlen{p} : U(p) = x},$$
 
 where $\strlen{p}$ is the number of digits in $p$.
-This is the definition of @cover2006elements [section 14.2].
+This definition follows @cover2006elements [section 14.2].
 
 :::

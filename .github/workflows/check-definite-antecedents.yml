@@ -1,0 +1,22 @@
+# Flags a div (or a file with no div) whose first sentence starts with an
+# unlinked The, These, Those, This or That, and a bare demonstrative pronoun
+# such as "make this precise", on lines a PR adds.
+# No push trigger: a push run has no base to diff against.
+# A manual run scans the whole tree.
+name: Check definite antecedents
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-definite-antecedents.yml@v3
+    with:
+      whole-tree: ${{ github.event_name == 'workflow_dispatch' }}
+      paths-ignore: '_extensions/**,latex-macros/**,mds/**,ccds/**'

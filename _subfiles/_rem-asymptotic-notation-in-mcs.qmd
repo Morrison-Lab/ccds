@@ -15,7 +15,7 @@ In each, a bound holds for every integer $n$ from some threshold $N$ on:
   $f$ is at least a positive constant multiple of $g$;
 - [big-Theta](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-theta),
   written $f(n) = \asymtb{g(n)}$:
-  both of these at once;
+  both the big-O and the big-Omega bound at once;
 - [little-o](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-little-o),
   written $f(n) = o(g(n))$:
   $f$ is at most any fixed fraction of $g$.

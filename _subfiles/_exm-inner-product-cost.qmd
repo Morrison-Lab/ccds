@@ -1,7 +1,7 @@
 :::{#exm-inner-product-cost}
 #### Counting the operations in an inner product
 
-The inner product of two vectors $\vx, \vz \in \reals^D$ is
+For two vectors $\vx, \vz \in \reals^D$, the inner product is
 
 $$\vx^\top \vz = x_1 z_1 + x_2 z_2 + \cdots + x_D z_D.$$
 
