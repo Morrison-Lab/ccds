@@ -4,7 +4,7 @@ Project guidance for Claude Code (CLI, IDE, and the GitHub Action). The same con
 
 ## Project context
 
-`ccds` holds the computational complexity that the Morrison-Lab data science courses use, as [Quarto](https://quarto.org/) fragments. It renders on its own as a website, and course sites such as `lds` link to its pages by URL, so a page's path and its `#id` anchors are an interface: renaming either breaks those links. The scaffolding came from the `qwt` template, with the fragment-library setup of [`pds`](https://github.com/Morrison-Lab/pds).
+`ccds` holds the computability and complexity that Morrison-Lab computer science and data science courses use, as [Quarto](https://quarto.org/) fragments. It was titled *Computational Complexity for Data Science* until 2026-12-12, when it was retitled to match its content; the `ccds` address stays so incoming links keep working. It renders on its own as a website, and course sites such as `dsa`, `afl` and `csci201` link to its pages by URL, so a page's path and its `#id` anchors are an interface: renaming either breaks those links. The scaffolding came from the `qwt` template, with the fragment-library setup of [`pds`](https://github.com/Morrison-Lab/pds).
 
 Authoritative style guides:
 

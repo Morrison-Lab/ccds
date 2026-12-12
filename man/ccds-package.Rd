@@ -4,9 +4,9 @@
 \name{ccds-package}
 \alias{ccds}
 \alias{ccds-package}
-\title{ccds: Computational Complexity for Data Science}
+\title{ccds: Computability and Complexity}
 \description{
-Computational complexity for data science courses, written as Quarto fragments that course sites link to.
+Computability and complexity for computer science and data science courses, written as Quarto fragments that course sites link to.
 }
 \seealso{
 Useful links:
