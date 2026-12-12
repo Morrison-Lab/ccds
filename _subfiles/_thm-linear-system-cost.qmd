@@ -1,0 +1,12 @@
+:::{#thm-linear-system-cost}
+#### Solving a linear system takes cubic time
+
+Let $\matr{A} \in \reals^{n \times n}$ be nonsingular and $\vecf{c} \in \reals^n$.
+Gaussian elimination, in the form of an LUP decomposition,
+finds the solution $\vx$ of $\matr{A} \vx = \vecf{c}$
+with $\asymtb{n^3}$ arithmetic operations.
+Once the decomposition is computed,
+solving for each further right-hand side takes $\asymtb{n^2}$ operations
+[@cormen2009introduction, Section 28.1].
+
+:::

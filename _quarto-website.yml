@@ -45,7 +45,9 @@ website:
       # A group of one page is a direct link, labeled with the group's name
       # (psw: link a one-page module directly in the sidebar).
       - text: "Measuring cost"
-        href: asymptotic-notation.qmd
+        menu:
+          - asymptotic-notation.qmd
+          - matrix-operations.qmd
       - text: "Hardness"
         menu:
           - p-and-np.qmd
@@ -67,8 +69,10 @@ website:
     style: docked
     search: false
     contents:
-      - text: "Measuring cost"
-        href: asymptotic-notation.qmd
+      - section: "Measuring cost"
+        contents:
+          - asymptotic-notation.qmd
+          - matrix-operations.qmd
       - section: "Hardness"
         contents:
           - p-and-np.qmd

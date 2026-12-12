@@ -25,6 +25,9 @@ The pages written so far are:
 - [Asymptotic notation](asymptotic-notation.qmd):
   links to the definitions of big-O, big-Omega and big-Theta,
   and what it means for a computation to cost $O(D)$
+- [The cost of matrix operations](matrix-operations.qmd):
+  operation counts for matrix products, solving a linear system,
+  and least squares by the normal equations
 - [Models of computation](models-of-computation.qmd):
   [Turing machines](models-of-computation.qmd#def-turing-machine),
   why the details of the model hardly matter,

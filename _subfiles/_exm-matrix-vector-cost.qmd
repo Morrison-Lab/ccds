@@ -1,0 +1,18 @@
+:::{#exm-matrix-vector-cost}
+#### Counting the operations in a matrix-vector product
+
+Let $\matr{A} \in \reals^{n \times D}$ and $\vx \in \reals^D$.
+Entry $i$ of $\matr{A} \vx$ is the inner product of row $i$ of $\matr{A}$ with $\vx$,
+which takes $2D - 1$ arithmetic operations
+([inner product cost](asymptotic-notation.qmd#exm-inner-product-cost)).
+The product has $n$ entries, so it takes $n (2D - 1)$ operations in all.
+For every $n, D \ge 1$,
+
+$$n D \le n (2D - 1) \le 2 n D,$$ {#eq-matrix-vector-count}
+
+so the cost is $\asymtb{nD}$:
+one operation, up to a constant factor, for each entry of $\matr{A}$.
+So computing the fitted values $\mX \vb$ of a linear model,
+with $n$ observations and $D$ coefficients in $\vb$, costs $\asymtb{nD}$.
+
+:::
