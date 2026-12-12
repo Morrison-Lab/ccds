@@ -72,6 +72,10 @@ in *Information Theory for Data Science*.
 
 {{< slidebreak >}}
 
+{{< include ccds/_subfiles/_exm-compressing-coin-flips.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ccds/_subfiles/_rem-kolmogorov-vs-entropy.qmd >}}
 
 ## References {.unnumbered}
