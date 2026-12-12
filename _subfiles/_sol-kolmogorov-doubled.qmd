@@ -1,0 +1,14 @@
+::: {#sol-kolmogorov-doubled}
+
+Let $p$ be a shortest program that outputs $x$, so $\strlen{p} = \kolmf{x}$.
+Since $U$ can run any program,
+there is a fixed program part $s$ that reads the program that follows it,
+runs it on a copy of $U$,
+and then prints its output twice.
+Because no halting program is a proper prefix of another,
+$s$ can tell where $p$ ends.
+The program $s$ followed by $p$ outputs $xx$,
+so $\kolmf{xx} \le \strlen{s} + \kolmf{x}$,
+and $c = \strlen{s}$ does not depend on $x$.
+
+:::

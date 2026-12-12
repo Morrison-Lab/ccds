@@ -1,0 +1,8 @@
+::: {#exr-kolmogorov-doubled}
+#### A string written twice
+
+For a binary string $x$, let $xx$ be $x$ followed by a second copy of $x$.
+Show that there is a constant $c$ such that
+$\kolmf{xx} \le \kolmf{x} + c$ for every binary string $x$.
+
+:::

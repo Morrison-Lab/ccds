@@ -1,0 +1,9 @@
+::: {#exr-matrix-product-order}
+#### The order of two products
+
+Let $\matr{A} \in \reals^{n \times n}$ and $\vx \in \reals^n$.
+Show that computing $\matr{A} \matr{A} \vx$ as $\matr{A} \paren{\matr{A} \vx}$
+takes $\asymtb{n^2}$ arithmetic operations,
+while computing it as $\paren{\matr{A} \matr{A}} \vx$ takes $\asymtb{n^3}$.
+
+:::

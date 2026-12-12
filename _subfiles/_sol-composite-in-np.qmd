@@ -1,0 +1,14 @@
+::: {#sol-composite-in-np}
+
+Take $q(n) = n$, and read a certificate $u$ of length $\strlen{x}$
+as the binary representation of a number $d$, with leading zeros allowed.
+The verifier $V(x, u)$ outputs $1$ when $x$ represents a number $m$,
+$1 < d < m$, and $d$ divides $m$, and outputs $0$ otherwise.
+Long division of $m$ by $d$ takes $\asymub{\strlen{x}^2}$ bit operations,
+and the comparisons take $\asymub{\strlen{x}}$,
+so $V$ [runs in polynomial time](#def-runs-in-time).
+If $x$ is a yes input, its divisor $d$ is less than $m$,
+so it has at most $\strlen{x}$ binary digits and some certificate $u$ represents it.
+If $x$ is a no input, no $d$ passes the check, so $V(x, u) = 0$ for every $u$.
+
+:::

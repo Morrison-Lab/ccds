@@ -1,0 +1,17 @@
+::: {#sol-bounded-halting}
+
+Add a work tape that counts steps to the
+[universal machine](models-of-computation.qmd#thm-universal-tm),
+and run it on $\angb{w, 0}$.
+Each time the machine finishes simulating one step of $M_w$,
+it adds $1$ to the count.
+If $M_w$ [halts](models-of-computation.qmd#def-turing-machine) before the count passes $100$,
+the machine outputs $1$.
+If the count reaches $101$ first, the machine stops and outputs $0$.
+It simulates at most $101$ steps of $M_w$,
+so it halts on every input, and it outputs $1$ exactly when $w \in \text{BH}$.
+So it [decides](models-of-computation.qmd#def-tm-computes) BH.
+The [halting problem](#def-halting-problem) has no such limit,
+so a machine that waits for $M_w$ to halt may wait forever.
+
+:::

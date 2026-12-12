@@ -78,6 +78,16 @@ in *Information Theory for Data Science*.
 
 {{< include ccds/_subfiles/_rem-kolmogorov-vs-entropy.qmd >}}
 
+## Exercises {#sec-kolmogorov-complexity-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-kolmogorov-doubled div. -->
+
+{{< include ccds/_subfiles/_exr-kolmogorov-doubled.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ccds/_subfiles/_sol-kolmogorov-doubled.qmd >}}
+
 ## Further reading {.unnumbered}
 
 {{< include ccds/_subfiles/_read-kolmogorov-complexity.qmd >}}

@@ -1,0 +1,9 @@
+::: {#exr-composite-in-np}
+#### Composite numbers are in NP
+
+Let COMPOSITE be the [decision problem](#def-decision-problem)
+whose yes inputs are the binary representations of the integers $m$
+that have a divisor $d$ with $1 < d < m$.
+Show that COMPOSITE is in [NP](#def-class-np).
+
+:::

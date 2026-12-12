@@ -1,0 +1,11 @@
+::: {#exr-horner-cost}
+#### Counting the operations in Horner's rule
+
+*Horner's rule* evaluates the polynomial $a_0 + a_1 t + a_2 t^2 + \cdots + a_D t^D$
+at a number $t$, for $D \ge 1$, by nesting the products:
+
+$$a_0 + t \paren{a_1 + t \paren{a_2 + \cdots + t \paren{a_{D-1} + t a_D} \cdots}}.$$ {#eq-horner}
+
+Show that @eq-horner takes $\asymtb{D}$ arithmetic operations.
+
+:::

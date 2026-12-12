@@ -1,0 +1,15 @@
+::: {#sol-horner-cost}
+
+Working from the innermost parentheses out,
+each of the $D$ levels multiplies the value so far by $t$
+and then adds one coefficient,
+so @eq-horner takes $D$ multiplications and $D$ additions:
+$2D$ arithmetic operations in all.
+For every $D \ge 1$, the count $2D$ is at most $2 \cdot D$.
+So it is $\asymub{D}$, with $c = 2$ and $N = 1$
+in the definition of [big-O](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o).
+The count is also at least $1 \cdot D$,
+so it is $\asymlb{D}$ ([big-Omega](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-omega)).
+Being both, it is $\asymtb{D}$ ([big-Theta](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-theta)).
+
+:::

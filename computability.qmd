@@ -91,6 +91,16 @@ and the universal machine.
 
 {{< include ccds/_subfiles/_rem-time-hierarchy-general.qmd >}}
 
+## Exercises {#sec-computability-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-bounded-halting div. -->
+
+{{< include ccds/_subfiles/_exr-bounded-halting.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ccds/_subfiles/_sol-bounded-halting.qmd >}}
+
 ## Further reading {.unnumbered}
 
 {{< include ccds/_subfiles/_read-computability.qmd >}}
