@@ -41,7 +41,7 @@ The pages written so far are:
 - [Kolmogorov complexity](kolmogorov-complexity.qmd):
   the length of the shortest program that prints a string,
   why most strings are incompressible and no program computes it,
-  and how its average per symbol approaches Shannon [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy)
+  and how its average per symbol approaches Shannon [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy)
 
 The planned topics still to come are:
 

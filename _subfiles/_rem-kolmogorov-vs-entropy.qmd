@@ -1,7 +1,7 @@
 ::: {#rem-kolmogorov-vs-entropy}
 #### Entropy describes a distribution; Kolmogorov complexity describes a string
 
-[Entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) is the expected
+[Entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is the expected
 [surprisal](https://morrison-lab.github.io/itds/entropy.html#def-surprisal)
 of a random variable, so it is a property of a distribution
 and says nothing about any one outcome.

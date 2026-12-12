@@ -12,7 +12,7 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
-Shannon [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) measures the information in a random source:
+Shannon [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) measures the information in a random source:
 how many binary digits, on average, its outcomes need.
 [Kolmogorov complexity](kolmogorov-complexity.qmd#def-kolmogorov-complexity) measures the information in one string:
 the length of the shortest program that prints it.
