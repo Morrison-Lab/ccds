@@ -16,4 +16,6 @@ one operation, up to a constant factor, for each entry of $\matr{A}$.
 So computing the fitted values $\mX \vb$ of a linear model,
 with $n$ observations and $D$ coefficients in $\vb$, costs $\asymtb{nD}$.
 
+<!-- no-figure: an operation count; the inner-product example measures the inner products it is built from -->
+
 :::

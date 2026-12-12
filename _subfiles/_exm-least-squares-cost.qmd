@@ -34,4 +34,6 @@ and the cost is $\asymtb{nD^2}$:
 linear in the number of observations,
 and quadratic in the number of coefficients.
 
+<!-- no-figure: a sum of three operation counts, shown in the list; there is no data to plot -->
+
 :::

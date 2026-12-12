@@ -12,4 +12,6 @@ A file that is not valid Python makes the interpreter stop with a syntax error,
 which plays the role of the fixed machine that invalid strings describe,
 for instance one that [halts](#def-turing-machine) at once.
 
+<!-- no-figure: an analogy between a script file and a machine description; nothing to plot -->
+
 :::
