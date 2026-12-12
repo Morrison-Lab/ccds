@@ -10,7 +10,7 @@ that lands 1 with probability $p$, one character per flip,
 compresses them with base R's `memCompress()`, using the xz and bzip2 methods,
 and divides each compressed length in bits by $n$.
 @fig-compressing-coin-flips plots the result beside the
-[entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy)
+[entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy)
 of one flip, $-p \log_2 p - (1 - p) \log_2 (1 - p)$.
 
 ```{r}
