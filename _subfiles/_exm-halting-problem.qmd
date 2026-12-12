@@ -9,4 +9,6 @@ and $\angb{w, 1}$ is not.
 Neither is $\angb{w, x}$ for the empty string $x$,
 because the first symbol the machine reads after $\triangleright$ is then a blank, not $0$.
 
+<!-- no-figure: a one-sentence machine and four inputs sorted by whether it halts -->
+
 :::

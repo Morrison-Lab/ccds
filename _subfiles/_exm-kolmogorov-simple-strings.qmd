@@ -17,4 +17,54 @@
   The digits show no obvious pattern,
   yet they are as compressible as a string of zeros.
 
+@fig-simple-strings-compressed compresses the string of zeros,
+the string $0101\ldots01$,
+and, for contrast, a string of $n$ fair coin flips,
+each written one character per digit,
+with base R's `memCompress()` and the xz method.
+
+```{r}
+#| label: fig-simple-strings-compressed
+#| fig-cap: >-
+#|   Compressed length in bytes of three strings of $n$ binary digits,
+#|   one character per digit, compressed with xz,
+#|   on logarithmic axes.
+#|   The two patterned strings stay below 300 bytes,
+#|   while the coin flips grow in proportion to $n$.
+#| fig-alt: >-
+#|   Log-log plot of compressed bytes against string length n
+#|   from 1,024 to about 1 million.
+#|   The curves for n zeros and for 0101 repeated lie almost on top of each other
+#|   and rise slowly from about 75 to about 280 bytes,
+#|   while the curve for fair coin flips rises along a straight line.
+
+set.seed(201)
+compressed_bytes <- function(digits) {
+  length(memCompress(charToRaw(paste(digits, collapse = "")), type = "xz"))
+}
+string_of <- function(kind, n) {
+  switch(kind,
+    zeros = rep(0L, n),
+    alternating = rep(c(0L, 1L), length.out = n),
+    `coin flips` = as.integer(stats::runif(n) < 0.5)
+  )
+}
+
+compression <- tidyr::expand_grid(
+  n = 2^(10:20),
+  kind = c("zeros", "alternating", "coin flips")
+) |>
+  dplyr::mutate(
+    bytes = mapply(function(k, m) compressed_bytes(string_of(k, m)), kind, n)
+  )
+
+ggplot2::ggplot(compression, ggplot2::aes(x = n, y = bytes, color = kind)) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::geom_point() +
+  ggplot2::scale_x_log10(labels = scales::label_comma()) +
+  ggplot2::scale_y_log10(labels = scales::label_comma()) +
+  ggplot2::labs(x = "string length n", y = "compressed bytes", color = NULL) +
+  ggplot2::theme_minimal()
+```
+
 :::

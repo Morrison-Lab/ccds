@@ -16,4 +16,46 @@ and PAL is in [P](p-and-np.qmd#def-class-p).
 Palindromes take all $3n + 4$ steps,
 and other inputs stop sooner, at their first mismatch.
 
+@fig-palindrome-steps counts the steps on every binary string of each length $n$ from 1 to 10.
+An input whose first mismatch, reading from both ends, is at position $k$
+stops after $(n + 1) + (n + 2) + k$ steps,
+so only the palindromes reach the line $3n + 4$.
+
+```{r}
+#| label: fig-palindrome-steps
+#| fig-cap: >-
+#|   Steps the palindrome machine takes on each binary string of length $n$,
+#|   for $n$ from 1 to 10.
+#|   The area of each point is the number of strings that take that many steps.
+#|   The dashed line is $3n + 4$, reached only by palindromes.
+#| fig-alt: >-
+#|   Scatter plot of steps against input length n from 1 to 10.
+#|   At each length the largest point sits lowest, at 2n plus 4 steps,
+#|   smaller points rise above it, and the highest point at each length
+#|   lies on a dashed line of 3n plus 4 steps.
+
+palindrome_steps <- function(bits) {
+  n <- length(bits)
+  mismatch <- which(bits != rev(bits))
+  compare <- if (length(mismatch) == 0) n + 1 else mismatch[[1]]
+  (n + 1) + (n + 2) + compare
+}
+strings_of_length <- function(n) {
+  strings <- as.matrix(expand.grid(rep(list(0:1), n)))
+  tibble::tibble(length = n, steps = apply(strings, 1, palindrome_steps))
+}
+
+steps <- lapply(1:10, strings_of_length) |>
+  dplyr::bind_rows() |>
+  dplyr::count(length, steps, name = "strings")
+
+ggplot2::ggplot(steps, ggplot2::aes(x = length, y = steps)) +
+  ggplot2::geom_abline(slope = 3, intercept = 4, linetype = "dashed") +
+  ggplot2::geom_point(ggplot2::aes(size = strings)) +
+  ggplot2::scale_x_continuous(breaks = 1:10) +
+  ggplot2::scale_size_area(trans = "log2", breaks = 2^c(1, 4, 7)) +
+  ggplot2::labs(x = "input length n", y = "steps", size = "strings") +
+  ggplot2::theme_minimal()
+```
+
 :::
