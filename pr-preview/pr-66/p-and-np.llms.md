@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-12 00:23:56 (PST)
+Last modified: 2026-12-12 00:32:43 (PST)
 
 Some problems have fast algorithms; for others, the best known algorithms take time that grows exponentially with the size of the input. This page defines the class P of problems with fast algorithms, and the class NP of problems whose yes answers can be checked fast, measuring speed with [asymptotic notation](asymptotic-notation.llms.md).
 
@@ -30,7 +30,7 @@ Some problems have fast algorithms; for others, the best known algorithms take t
 
 > **NOTE:**
 >
-> **Definition 4 (The reachability problem PATH)** The decision problem **PATH** asks: given a graph $G$ with $m$ vertices, stored as its $m \times m$ adjacency matrix, and two vertices $s$ and $t$, is there a path from $s$ to $t$?
+> **Definition 4 (The reachability problem PATH)** **PATH** is the [decision problem](#def-decision-problem) that asks: given a graph $G$ with $m$ vertices, stored as its $m \times m$ adjacency matrix, and two vertices $s$ and $t$, is there a path from $s$ to $t$?
 
 > **NOTE:**
 >

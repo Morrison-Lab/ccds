@@ -540,6 +540,10 @@
    "ccds/p-and-np#def-runs-in-time"
   ],
   [
+   "ccds/p-and-np#def-path",
+   "ccds/p-and-np#def-decision-problem"
+  ],
+  [
    "ccds/p-and-np#thm-p-subset-np",
    "ccds/p-and-np#def-class-np"
   ],
@@ -562,6 +566,10 @@
   [
    "ccds/reductions#def-reduction",
    "ccds/p-and-np#def-runs-in-time"
+  ],
+  [
+   "ccds/reductions#def-sat",
+   "ccds/p-and-np#def-decision-problem"
   ],
   [
    "ccds/reductions#thm-cook-levin",

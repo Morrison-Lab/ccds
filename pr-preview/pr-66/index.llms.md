@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-12 00:23:56 (PST)
+Last modified: 2026-12-12 00:32:43 (PST)
 
 ## Welcome
 
@@ -43,8 +43,8 @@ Course sites link to these pages by URL; they do not include this repository as 
 
 Quarto resolves `@id` cross-references only within one rendered page, so a host site that links to a result here uses an explicit link to the page and anchor.
 
-Back to top
-
 ## References
 
 Arora, Sanjeev, and Boaz Barak. 2009. *Computational Complexity: A Modern Approach*. Cambridge University Press. <https://doi.org/10.1017/CBO9780511804090>.
+
+Back to top
