@@ -16,4 +16,6 @@ but it always [halts](models-of-computation.qmd#def-turing-machine).
 Decidability asks only whether a machine that always halts exists,
 not how long it takes.
 
+<!-- no-figure: an argument that two problems are decidable; there are no quantities to plot -->
+
 :::

@@ -7,4 +7,6 @@ which is at most $7n$ for every $n \ge 1$ and so is $\asymub{n}$,
 so PAL is in $\dtimeclassf{n}$ ([time complexity class](#def-dtime)).
 [The class P](p-and-np.qmd#def-class-p) is the union of $\dtimeclassf{n^c}$ over all constants $c \ge 1$.
 
+<!-- no-figure: one running time placed in one class; the growth-rates figure already plots the rates -->
+
 :::

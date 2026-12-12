@@ -11,4 +11,6 @@ then the single digit of $x$.
 Reading two digits at a time gives $11$, $00$, and then $01$,
 which marks the end of $w$.
 
+<!-- no-figure: the encoded string is the whole example, shown in the display -->
+
 :::

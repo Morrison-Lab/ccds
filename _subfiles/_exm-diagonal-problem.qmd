@@ -11,4 +11,6 @@ If $w$ describes the palindrome machine of
 [the palindrome example](models-of-computation.qmd#exm-palindrome-machine),
 then $w$ is in UC exactly when $w$ is not itself a palindrome.
 
+<!-- no-figure: machines sorted into or out of a set; there are no quantities to plot -->
+
 :::
