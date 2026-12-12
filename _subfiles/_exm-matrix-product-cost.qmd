@@ -1,0 +1,17 @@
+:::{#exm-matrix-product-cost}
+#### Counting the operations in a matrix product
+
+Let $\matr{A} \in \reals^{n \times D}$ and $\matr{B} \in \reals^{D \times m}$.
+Entry $(i, j)$ of $\matr{A} \matr{B}$ is the inner product of row $i$ of $\matr{A}$
+with column $j$ of $\matr{B}$,
+which takes $2D - 1$ arithmetic operations.
+The product has $n m$ entries,
+so it takes $n m (2D - 1)$ operations in all.
+For every $n, m, D \ge 1$,
+
+$$n m D \le n m (2D - 1) \le 2 n m D,$$ {#eq-matrix-product-count}
+
+so the cost is $\asymtb{nmD}$.
+For two square matrices, with $n = m = D$, the cost is $\asymtb{n^3}$.
+
+:::

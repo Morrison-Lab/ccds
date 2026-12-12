@@ -1,0 +1,37 @@
+:::{#exm-least-squares-cost}
+#### The cost of least squares by the normal equations
+
+Let $\mX \in \reals^{n \times D}$ have [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent) columns,
+so that no column is a linear combination of the others,
+and let $\vy \in \reals^n$.
+The coefficient vector $\vb$ that minimizes $\|\mX \vb - \vy\|_2$
+solves the [normal equations](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations)
+
+$$\tp{\mX} \mX \vb = \tp{\mX} \vy$$ {#eq-normal-equations}
+
+[@cormen2009introduction, Section 28.3].
+Solving them this way has three steps:
+
+1. Form the $D \times D$ matrix $\tp{\mX} \mX$.
+   By @exm-matrix-product-cost,
+   with $D$ rows, $n$ terms in each inner product and $D$ columns,
+   this takes $D \cdot D \cdot (2n - 1)$ operations, which is $\asymtb{nD^2}$.
+2. Form the vector $\tp{\mX} \vy$.
+   By @exm-matrix-vector-cost,
+   with $D$ rows and $n$ columns,
+   this takes $D (2n - 1)$ operations, which is $\asymtb{nD}$.
+3. Solve the $D \times D$ system @eq-normal-equations.
+   Because the columns of $\mX$ are linearly independent,
+   $\tp{\mX} \mX$ is [nonsingular](https://morrison-lab.github.io/lads/linear-algebra-projections.html#thm-gram-invertible) [@cormen2009introduction, Section 28.3],
+   so this step takes $\asymtb{D^3}$ operations by @thm-linear-system-cost.
+
+Since $nD \le nD^2$,
+the second step costs no more than the first, up to a constant factor,
+and the whole solve costs $\asymtb{nD^2 + D^3}$.
+Linearly independent columns need $n \ge D$,
+so $D^3 = D \cdot D^2 \le n D^2$,
+and the cost is $\asymtb{nD^2}$:
+linear in the number of observations,
+and quadratic in the number of coefficients.
+
+:::

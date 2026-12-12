@@ -1,0 +1,17 @@
+:::{#rem-strassen}
+#### Faster matrix products
+
+The count in @exm-matrix-product-cost is for the method that computes each entry
+as an inner product.
+Strassen's algorithm multiplies two $n \times n$ matrices
+with $\asymtb{n^{\log_2 7}}$ arithmetic operations,
+where $\log_2 7 \approx 2.81$,
+by splitting each matrix into four blocks
+and forming the product from seven block products instead of eight
+[@cormen2009introduction, Section 4.2].
+The inner-product method is still often the one used in practice,
+since the constant factor hidden in Strassen's bound is larger
+and Strassen's algorithm is less numerically stable
+[@cormen2009introduction, Section 4.2].
+
+:::
