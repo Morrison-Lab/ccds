@@ -16,13 +16,15 @@ When a machine learning text says an inner product "costs $\asymub{D}$",
 it means this count of operations, up to a constant factor.
 
 @fig-inner-product-timing measures the same cost in time.
-It times base R's `sum(x * z)`, which computes $\vx^\top \vz$,
+It times base R's `sum(x * z)`,
+which computes $\vx^\top \vz$,
 for random vectors of each length $D$ from $2^8$ to $2^{22}$,
 taking the median of 21 runs at each length.
 The dashed line is $c D$ for the smallest $c$ that puts it on or above every measured time,
 so it plays the role of the bound $\asymub{D}$.
 The measured times depend on the machine that rendered this page,
-but for large $D$ they grow in proportion to $D$, as the count of operations does.
+but for large $D$ they grow in proportion to $D$,
+as the count of operations does.
 
 ```{r}
 #| label: fig-inner-product-timing
