@@ -1,5 +1,5 @@
 ---
-title: "Computational Complexity for Data Science"
+title: "Computability and Complexity"
 format:
   html: default
   revealjs:
@@ -12,13 +12,16 @@ format:
 
 ## Welcome {.unnumbered}
 
+Computability asks which problems any algorithm can solve at all.
 Computational complexity asks how much time, memory or randomness
 a problem needs, whatever algorithm solves it.
-Data science meets it whenever fitting a model exactly turns out to be
+Data science meets complexity whenever fitting a model exactly turns out to be
 computationally hard,
 which is one reason practical methods use greedy search or a convex surrogate loss.
 
-These notes collect the computational complexity that data science courses use.
+These notes collect the computability and complexity
+that computer science and data science courses use,
+with examples from data science where they fit.
 They are new.
 The pages written so far are:
 

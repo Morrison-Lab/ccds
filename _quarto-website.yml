@@ -19,9 +19,9 @@ project:
     - "!ccds/"
 
 website:
-  title: "Computational Complexity for Data Science"
+  title: "Computability and Complexity"
   site-url: https://morrison-lab.github.io/ccds/
-  description: "Computational complexity for data science courses"
+  description: "Computability and complexity for computer science and data science courses"
   # https://quarto.org/docs/websites/website-llms.html --- use `llms-txt:`, not `llms:` (schema error)
   llms-txt: true
   page-footer:

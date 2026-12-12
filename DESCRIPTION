@@ -1,9 +1,10 @@
 Package: ccds
-Title: Computational Complexity for Data Science
+Title: Computability and Complexity
 Version: 0.1.0
 Authors@R: 
     person("Ezra", "Morrison", email = "d.ezra.morrison@gmail.com", role = c("aut", "cre"))
-Description: Computational complexity for data science courses, written as
+Description: Computability and complexity for computer science and data
+    science courses, written as
     Quarto fragments that course sites link to.
 License: MIT + file LICENSE
 Encoding: UTF-8

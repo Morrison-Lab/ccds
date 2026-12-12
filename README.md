@@ -1,11 +1,12 @@
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# ccds (Computational Complexity for Data Science)
+# ccds (Computability and Complexity)
 
 <!-- badges: start -->
 <!-- badges: end -->
 
-`ccds` collects the computational complexity that data science courses use,
+`ccds` collects the computability and complexity
+that computer science and data science courses use,
 as [Quarto](https://quarto.org/) fragments.
 It renders on its own as a website,
 and course sites link to its pages by URL.
