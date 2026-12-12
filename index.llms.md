@@ -1,16 +1,16 @@
-# Computational Complexity for Data Science
+# Computability and Complexity
 
 Code
 
 Published
 
-Last modified: 2026-12-12 02:29:10 (PST)
+Last modified: 2026-12-12 02:56:38 (PST)
 
 ## Welcome
 
-Computational complexity asks how much time, memory or randomness a problem needs, whatever algorithm solves it. Data science meets it whenever fitting a model exactly turns out to be computationally hard, which is one reason practical methods use greedy search or a convex surrogate loss.
+Computability asks which problems any algorithm can solve at all. Computational complexity asks how much time, memory or randomness a problem needs, whatever algorithm solves it. Data science meets complexity whenever fitting a model exactly turns out to be computationally hard, which is one reason practical methods use greedy search or a convex surrogate loss.
 
-These notes collect the computational complexity that data science courses use. They are new. The pages written so far are:
+These notes collect the computability and complexity that computer science and data science courses use, with examples from data science where they fit. They are new. The pages written so far are:
 
 - [Asymptotic notation](asymptotic-notation.llms.md): links to the definitions of [big-O](asymptotic-notation.llms.md#def-big-o), [big-Omega](asymptotic-notation.llms.md#def-big-omega) and [big-Theta](asymptotic-notation.llms.md#def-big-theta), and what it means for a computation to cost $O(D)$
 - [The cost of matrix operations](matrix-operations.llms.md): operation counts for matrix products, solving a linear system, and least squares by the [normal equations](matrix-operations.llms.md#eq-normal-equations)
