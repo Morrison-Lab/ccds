@@ -13,7 +13,8 @@ which is smaller than $n$ once $n \ge 3$,
 so a machine cannot even read its whole input in that many steps.
 
 @fig-time-constructible plots the four examples and $\ceil{\log_2 (n + 1)}$.
-The last lies below $n$, the time needed to read the input, from $n = 3$ on.
+From $n = 3$ on, the last lies below $n$,
+the number of steps needed to read the input.
 
 ```{r}
 #| label: fig-time-constructible
