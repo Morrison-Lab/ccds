@@ -1,0 +1,25 @@
+```{r}
+#| label: fig-growth-rates
+#| fig-cap: "Five common growth rates for input sizes $n$ from 1 to 20. The vertical axis is on a logarithmic scale, so each step up the axis multiplies the cost by 10. From $n = 5$ on, the curves lie in the order of the legend, lowest first, and the exponential rate $2^n$ pulls away from the others."
+#| fig-alt: "Line plot of log base 2 of n, n, n log base 2 of n, n squared and 2 to the n for n from 1 to 20, on a logarithmic vertical axis. The 2 to the n curve rises far above the others."
+
+growth <- tibble::tibble(size = 1:20) |>
+  dplyr::mutate(
+    `log2(n)` = log2(size),
+    n = size,
+    `n log2(n)` = size * log2(size),
+    `n^2` = size^2,
+    `2^n` = 2^size
+  ) |>
+  tidyr::pivot_longer(-size, names_to = "rate", values_to = "cost") |>
+  dplyr::filter(cost > 0) |>
+  dplyr::mutate(
+    rate = factor(rate, levels = c("log2(n)", "n", "n log2(n)", "n^2", "2^n"))
+  )
+
+ggplot2::ggplot(growth, ggplot2::aes(x = size, y = cost, color = rate)) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::scale_y_log10(labels = scales::label_comma()) +
+  ggplot2::labs(x = "input size n", y = "cost (log scale)", color = "rate") +
+  ggplot2::theme_minimal()
+```
