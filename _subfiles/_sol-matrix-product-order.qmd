@@ -21,6 +21,6 @@ and $n^2 + n \ge n^2$ and $2n - 1 \ge n$ give the lower bound:
 $$n^3 \le \paren{n^2 + n} (2n - 1) \le 4n^3,$$
 
 and this order costs $\asymtb{n^3}$.
-Multiplying the vector first is cheaper by a factor of order $n$.
+Multiplying the vector first takes fewer operations, by a factor of order $n$.
 
 :::
