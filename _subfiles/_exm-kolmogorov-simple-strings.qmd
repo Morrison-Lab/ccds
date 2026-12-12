@@ -34,7 +34,8 @@ with base R's `memCompress()` and the xz method.
 #| fig-alt: >-
 #|   Log-log plot of compressed bytes against string length n
 #|   from 1,024 to about 1 million.
-#|   The curves for n zeros and for 0101 repeated lie almost on top of each other
+#|   The curves for n zeros and for 0101 repeated
+#|   lie almost on top of each other
 #|   and rise slowly from about 75 to about 280 bytes,
 #|   while the curve for fair coin flips rises along a straight line.
 

@@ -23,7 +23,8 @@ the number of steps needed to read the input.
 #|   and $\ceil{\log_2 (n + 1)}$ (dashed), which is not,
 #|   for $n$ from 1 to 12, on a logarithmic vertical axis.
 #| fig-alt: >-
-#|   Line plot of five functions of n from 1 to 12 on a logarithmic vertical axis.
+#|   Line plot of five functions of n from 1 to 12
+#|   on a logarithmic vertical axis.
 #|   2 to the n rises fastest, then n squared, then n times the ceiling of
 #|   log base 2 of n plus 1, then n.
 #|   A dashed step curve for the ceiling of log base 2 of n plus 1
