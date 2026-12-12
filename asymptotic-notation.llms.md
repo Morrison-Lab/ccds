@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-11 23:57:39 (PST)
+Last modified: 2026-12-12 00:01:20 (PST)
 
 The cost of an algorithm depends on the size $n$ of its input. Asymptotic notation compares how two costs grow as $n$ grows, ignoring constant factors and small inputs.
 
@@ -21,6 +31,36 @@ The cost of an algorithm depends on the size $n$ of its input. Asymptotic notati
 >
 > The equals sign in this notation [is one-way](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#rem-big-o-equals-sign). So $n = {O\mathopen{}\left(n^2\right)\mathclose{}}$ is true. But $n^2 = {O\mathopen{}\left(n\right)\mathclose{}}$ is false.
 
+[Figure 1](#fig-growth-rates) compares five rates that the examples on this site meet.
+
+Show code
+
+``` downlit
+growth <- tibble::tibble(size = 1:20) |>
+  dplyr::mutate(
+    `log2(n)` = log2(size),
+    n = size,
+    `n log2(n)` = size * log2(size),
+    `n^2` = size^2,
+    `2^n` = 2^size
+  ) |>
+  tidyr::pivot_longer(-size, names_to = "rate", values_to = "cost") |>
+  dplyr::filter(cost > 0) |>
+  dplyr::mutate(
+    rate = factor(rate, levels = c("log2(n)", "n", "n log2(n)", "n^2", "2^n"))
+  )
+
+ggplot2::ggplot(growth, ggplot2::aes(x = size, y = cost, color = rate)) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::scale_y_log10(labels = scales::label_comma()) +
+  ggplot2::labs(x = "input size n", y = "cost (log scale)", color = "rate") +
+  ggplot2::theme_minimal()
+```
+
+[![Line plot of log base 2 of n, n, n log base 2 of n, n squared and 2 to the n for n from 1 to 20, on a logarithmic vertical axis. The 2 to the n curve rises far above the others.](asymptotic-notation_files/figure-html/fig-growth-rates-1.png)](asymptotic-notation_files/figure-html/fig-growth-rates-1.png "Figure 1: Five common growth rates for input sizes n from 1 to 20. The vertical axis is on a logarithmic scale, so equal distances up the axis multiply the cost by equal factors. From n = 5 on, the curves lie in the order of the legend, lowest first, and the exponential rate 2^n pulls away from the others.")
+
+Figure 1: Five common growth rates for input sizes $n$ from 1 to 20. The vertical axis is on a logarithmic scale, so equal distances up the axis multiply the cost by equal factors. From $n = 5$ on, the curves lie in the order of the legend, lowest first, and the exponential rate $2^n$ pulls away from the others.
+
 ## 2 Examples
 
 > **NOTE:**
@@ -35,6 +75,33 @@ The cost of an algorithm depends on the size $n$ of its input. Asymptotic notati
 > &\le 3n^2 + n^2 \\
 > &= 4n^2.
 > \end{aligned}$$
+>
+> [Figure 2](#fig-quadratic-big-o) shows the bound.
+>
+> Show code
+>
+> ``` downlit
+> quadratic <- tibble::tibble(n = 0:15) |>
+>   dplyr::mutate(
+>     `3n^2` = 3 * n^2,
+>     `f(n) = 3n^2 + 5n` = 3 * n^2 + 5 * n,
+>     `4n^2` = 4 * n^2
+>   ) |>
+>   tidyr::pivot_longer(-n, names_to = "function", values_to = "value")
+>
+> ggplot2::ggplot(
+>   quadratic,
+>   ggplot2::aes(x = n, y = value, color = `function`)
+> ) +
+>   ggplot2::geom_line(linewidth = 1) +
+>   ggplot2::geom_vline(xintercept = 5, linetype = "dashed") +
+>   ggplot2::labs(x = "n", y = "value", color = NULL) +
+>   ggplot2::theme_minimal()
+> ```
+>
+> [![Line plot for n from 0 to 15 of 3 n squared, 3 n squared plus 5 n, and 4 n squared. The middle curve lies below 4 n squared from n equal to 5 on, where a dashed vertical line is drawn.](asymptotic-notation_files/figure-html/fig-quadratic-big-o-1.png)](asymptotic-notation_files/figure-html/fig-quadratic-big-o-1.png "Figure 2: The quadratic f(n) = 3n^2 + 5n between 3n^2 and 4n^2. The dashed line marks N = 5, from which f(n) \le 4n^2 holds.")
+>
+> Figure 2: The quadratic $f(n) = 3n^2 + 5n$ between $3n^2$ and $4n^2$. The dashed line marks $N = 5$, from which $f(n) \le 4n^2$ holds.
 >
 > So $f(n) = {O\mathopen{}\left(n^2\right)\mathclose{}}$, with $c = 4$ and $N = 5$ in the definition of [big-O](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o). Since $f(n) \ge 3n^2$ for every $n$, also $f(n) = {\Omega\mathopen{}\left(n^2\right)\mathclose{}}$ ([big-Omega](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-omega)), and so $f(n) = {\Theta\mathopen{}\left(n^2\right)\mathclose{}}$ ([big-Theta](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-theta)).
 >
