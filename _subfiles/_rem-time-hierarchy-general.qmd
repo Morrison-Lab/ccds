@@ -5,7 +5,7 @@ A refinement of the proof of @thm-time-hierarchy proves @thm-time-hierarchy-gene
 It uses the same diagonal machine,
 but with a clock that costs a constant number of steps per simulated step on average,
 in place of the $\asymub{\log_2 n}$ steps per subtraction in the proof of @thm-time-hierarchy.
-That proof could afford the extra $\log_2 n$ factor only
+The extra $\log_2 n$ factor did no harm in that proof only
 because $n^{1.4}$ and $n^{1.5}$ differ by a power of $n$.
 The $\log_2 f(n)$ factor in the hypothesis is the overhead of the universal machine
 in [the universal machine theorem](models-of-computation.qmd#thm-universal-tm).
