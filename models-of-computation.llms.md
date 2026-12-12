@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-12 02:24:57 (PST)
+Last modified: 2026-12-12 02:29:10 (PST)
 
 To say that a problem needs a certain number of steps, we must first fix what a step is. This page defines the [Turing machine](#def-turing-machine), the model of computation that complexity theory uses, and shows why the choice of model hardly matters: the variants of the model, and ordinary computers, simulate each other with at most a polynomial increase in [running time](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time). It ends with the universal machine, one Turing machine that can run every other. The ${O\mathopen{}\left(\cdot\right)\mathclose{}}$ notation used here is [big-O notation](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o).
 
@@ -40,6 +50,39 @@ To say that a problem needs a certain number of steps, we must first fix what a 
 > **NOTE:**
 >
 > **Example 2 (Palindromes in linear time)** Let PAL be the [decision problem](p-and-np.llms.md#def-decision-problem) whose yes inputs are the palindromes. The machine of [Example 1](#exm-palindrome-machine) [computes](#def-tm-computes) the function that is $1$ on palindromes and $0$ on other strings, so it [decides](#def-tm-computes) PAL. On an input of length $n$, the copy phase takes $n + 1$ steps, the rewind phase exactly $n + 2$, and the compare phase at most $n + 1$. So the machine [runs in time](p-and-np.llms.md#def-runs-in-time) $3n + 4$, which is ${O\mathopen{}\left(n\right)\mathclose{}}$, and PAL is in [P](p-and-np.llms.md#def-class-p). Palindromes take all $3n + 4$ steps, and other inputs stop sooner, at their first mismatch.
+>
+> [Figure 1](#fig-palindrome-steps) counts the steps on every binary string of each length $n$ from 1 to 10. An input whose first mismatch, reading from both ends, is at position $k$ stops after $(n + 1) + (n + 2) + k$ steps, so only the palindromes reach the line $3n + 4$.
+>
+> Show code
+>
+> ``` downlit
+> palindrome_steps <- function(bits) {
+>   n <- length(bits)
+>   mismatch <- which(bits != rev(bits))
+>   compare <- if (length(mismatch) == 0) n + 1 else mismatch[[1]]
+>   (n + 1) + (n + 2) + compare
+> }
+> strings_of_length <- function(n) {
+>   strings <- as.matrix(expand.grid(rep(list(0:1), n)))
+>   tibble::tibble(length = n, steps = apply(strings, 1, palindrome_steps))
+> }
+>
+> steps <- lapply(1:10, strings_of_length) |>
+>   dplyr::bind_rows() |>
+>   dplyr::count(length, steps, name = "strings")
+>
+> ggplot2::ggplot(steps, ggplot2::aes(x = length, y = steps)) +
+>   ggplot2::geom_abline(slope = 3, intercept = 4, linetype = "dashed") +
+>   ggplot2::geom_point(ggplot2::aes(size = strings)) +
+>   ggplot2::scale_x_continuous(breaks = 1:10) +
+>   ggplot2::scale_size_area(trans = "log2", breaks = 2^c(1, 4, 7)) +
+>   ggplot2::labs(x = "input length n", y = "steps", size = "strings") +
+>   ggplot2::theme_minimal()
+> ```
+>
+> [![Scatter plot of steps against input length n from 1 to 10. From n equal to 2 on, the lowest point at each length is at 2n plus 4 steps and is at least as large as the points above it, and the highest point lies on a dashed line of 3n plus 4 steps. At n equal to 1 the only point lies on the line.](models-of-computation_files/figure-html/fig-palindrome-steps-1.png)](models-of-computation_files/figure-html/fig-palindrome-steps-1.png "Figure 1: Steps the palindrome machine takes on each binary string of length n, for n from 1 to 10. The area of each point is the number of strings that take that many steps. The dashed line is 3n + 4, reached only by palindromes.")
+>
+> Figure 1: Steps the palindrome machine takes on each binary string of length $n$, for $n$ from 1 to 10. The area of each point is the number of strings that take that many steps. The dashed line is $3n + 4$, reached only by palindromes.
 
 > **NOTE:**
 >
@@ -54,6 +97,52 @@ To say that a problem needs a certain number of steps, we must first fix what a 
 > **NOTE:**
 >
 > **Example 3 (Common time-constructible functions)** Four common examples, $n$, $n {\mathopen{}\left\lceil\log_2 (n + 1)\right\rceil\mathclose{}}$, $n^2$, and $2^n$, are all [time-constructible](#def-time-constructible) ([Arora and Barak 2009, sec. 1.3](#ref-arora2009computational)). A machine that is allowed ${O\mathopen{}\left(T(n)\right)\mathclose{}}$ steps on inputs of length $n$ can, when $T$ is time-constructible, first write $T(n)$ on a work tape and then use it as a clock that stops a computation after $T(n)$ of its steps. The functions that bound [running times](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time) in these notes are all of this kind. Time-constructibility rules out functions such as ${\mathopen{}\left\lceil\log_2 (n + 1)\right\rceil\mathclose{}}$, which is smaller than $n$ once $n \ge 3$, so a machine cannot even read its whole input in that many steps.
+>
+> [Figure 2](#fig-time-constructible) plots the four examples and ${\mathopen{}\left\lceil\log_2 (n + 1)\right\rceil\mathclose{}}$. From $n = 3$ on, the last lies below $n$, the number of steps needed to read the input.
+>
+> Show code
+>
+> ``` downlit
+> bits <- function(n) ceiling(log2(n + 1))
+> functions <- tibble::tibble(size = 1:12) |>
+>   dplyr::mutate(
+>     `ceiling(log2(n + 1))` = bits(size),
+>     n = size,
+>     `n ceiling(log2(n + 1))` = size * bits(size),
+>     `n^2` = size^2,
+>     `2^n` = 2^size
+>   ) |>
+>   tidyr::pivot_longer(-size, names_to = "function", values_to = "value") |>
+>   dplyr::mutate(
+>     `function` = factor(`function`, levels = c(
+>       "ceiling(log2(n + 1))", "n", "n ceiling(log2(n + 1))", "n^2", "2^n"
+>     )),
+>     constructible = `function` != "ceiling(log2(n + 1))"
+>   )
+>
+> ggplot2::ggplot(
+>   functions,
+>   ggplot2::aes(
+>     x = size, y = value, color = `function`, linetype = constructible
+>   )
+> ) +
+>   ggplot2::geom_line(linewidth = 1) +
+>   ggplot2::scale_y_log10(labels = scales::label_comma()) +
+>   ggplot2::scale_x_continuous(breaks = 1:12) +
+>   ggplot2::scale_linetype_manual(
+>     values = c(`TRUE` = "solid", `FALSE` = "dashed"),
+>     labels = c(`TRUE` = "yes", `FALSE` = "no")
+>   ) +
+>   ggplot2::labs(
+>     x = "input length n", y = "value (log scale)",
+>     color = NULL, linetype = "time-constructible"
+>   ) +
+>   ggplot2::theme_minimal()
+> ```
+>
+> [![Line plot of five functions of n from 1 to 12 on a logarithmic vertical axis. 2 to the n rises fastest, then n squared, then n times the ceiling of log base 2 of n plus 1, then n. A dashed step curve for the ceiling of log base 2 of n plus 1 lies below the line for n from n equal to 3 on, and equals it at n equal to 1 and 2.](models-of-computation_files/figure-html/fig-time-constructible-1.png)](models-of-computation_files/figure-html/fig-time-constructible-1.png "Figure 2: The four time-constructible functions of this example and {\mathopen{}\left\lceil\log_2 (n + 1)\right\rceil\mathclose{}} (dashed), which is not, for n from 1 to 12, on a logarithmic vertical axis.")
+>
+> Figure 2: The four time-constructible functions of this example and ${\mathopen{}\left\lceil\log_2 (n + 1)\right\rceil\mathclose{}}$ (dashed), which is not, for $n$ from 1 to 12, on a logarithmic vertical axis.
 
 > **NOTE:**
 >

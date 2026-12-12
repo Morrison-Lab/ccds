@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-12 02:24:57 (PST)
+Last modified: 2026-12-12 02:29:10 (PST)
 
 Fitting and using a linear model comes down to products of matrices and vectors and to solving systems of linear equations. This page counts the arithmetic operations each one takes, in the [asymptotic notation](asymptotic-notation.llms.md) of the previous page, so that a claim such as “fitting costs ${O\mathopen{}\left(nD^2\right)\mathclose{}}$” has a derivation to point to.
 
@@ -25,6 +35,45 @@ Fitting and using a linear model comes down to products of matrices and vectors 
 > $$n m D \le n m (2D - 1) \le 2 n m D, \tag{2}$$
 >
 > so the cost is ${\Theta\mathopen{}\left(nmD\right)\mathclose{}}$. For two square matrices, with $n = m = D$, the cost is ${\Theta\mathopen{}\left(n^3\right)\mathclose{}}$.
+>
+> [Figure 1](#fig-matrix-product-timing) times R’s `%*%` on random square matrices of size $n$ from 64 to 1024, taking the median of 5 runs at each size, beside the line $c n^3$ for the smallest $c$ that keeps it on or above every time. R hands `%*%` to a linear-algebra library, so the times depend on that library and on the machine that rendered this page.
+>
+> Show code
+>
+> ``` downlit
+> set.seed(201)
+> time_matrix_product <- function(n, reps = 5) {
+>   a <- matrix(stats::rnorm(n^2), n, n)
+>   b <- matrix(stats::rnorm(n^2), n, n)
+>   # Repeat small products so each timed run lasts long enough to measure.
+>   repeats <- max(1, round(1e8 / n^3))
+>   seconds <- replicate(reps, {
+>     start <- proc.time()[["elapsed"]]
+>     for (i in seq_len(repeats)) a %*% b
+>     proc.time()[["elapsed"]] - start
+>   })
+>   stats::median(seconds) / repeats
+> }
+>
+> timing <- tibble::tibble(size = 2^(6:10)) |>
+>   dplyr::mutate(seconds = vapply(size, time_matrix_product, numeric(1)))
+> constant <- max(timing$seconds / timing$size^3)
+>
+> ggplot2::ggplot(timing, ggplot2::aes(x = size, y = seconds)) +
+>   ggplot2::geom_function(
+>     fun = function(n) constant * n^3,
+>     linetype = "dashed"
+>   ) +
+>   ggplot2::geom_point() +
+>   ggplot2::scale_x_log10(breaks = timing$size) +
+>   ggplot2::scale_y_log10() +
+>   ggplot2::labs(x = "matrix size n", y = "seconds per product") +
+>   ggplot2::theme_minimal()
+> ```
+>
+> [![Log-log plot of seconds per matrix product against matrix size n from 64 to 1024, with a dashed straight line of slope 3 that lies on or above every point.](matrix-operations_files/figure-html/fig-matrix-product-timing-1.png)](matrix-operations_files/figure-html/fig-matrix-product-timing-1.png "Figure 1: Measured time of one product of two random n \times n matrices, on logarithmic axes, with the line c n^3 (dashed) for the smallest c that keeps it on or above every point.")
+>
+> Figure 1: Measured time of one product of two random $n \times n$ matrices, on logarithmic axes, with the line $c n^3$ (dashed) for the smallest $c$ that keeps it on or above every point.
 
 > **NOTE:**
 >

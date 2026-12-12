@@ -264,7 +264,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-12 02:24:57 (PST)</p>
+  <p class="date">Last modified: 2026-12-12 02:29:10 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -281,6 +281,7 @@
 
 <div id="exm-decidable" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Decidable problems from P and NP)</strong></span> The palindromes are <a href="#/def-decidable">decidable</a>, because the machine of <a href="./models-of-computation.html#exm-palindrome-machine">the palindrome example</a> <a href="./models-of-computation.html#def-tm-computes">decides</a> them. <a href="./p-and-np.html#def-indset">INDSET</a> is decidable too, even though no <a href="./p-and-np.html#def-runs-in-time">polynomial-time</a> algorithm for it is known. It is in <a href="./p-and-np.html#def-class-np">NP</a>, whose definition gives a verifier and a certificate length <span class="math inline">\(q({\mathopen{}\left|x\right|\mathclose{}})\)</span>. A machine can run the verifier on each of the <span class="math inline">\(2^{q({\mathopen{}\left|x\right|\mathclose{}})}\)</span> possible certificates in turn, and accept if any certificate passes. That search takes exponential time, but it always <a href="./models-of-computation.html#def-turing-machine">halts</a>. Decidability asks only whether a machine that always halts exists, not how long it takes.</p>
+<!-- no-figure: an argument that two problems are decidable; there are no quantities to plot -->
 </div>
 </section>
 <section id="sec-diagonal-problem" class="slide level2" data-number="2">
@@ -296,6 +297,7 @@
 
 <div id="exm-diagonal-problem" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Machines in and out of the diagonal problem)</strong></span> If <span class="math inline">\(w\)</span> <a href="./models-of-computation.html#def-tm-description">describes</a> a machine that <a href="./models-of-computation.html#def-turing-machine">outputs</a> <span class="math inline">\(1\)</span> on every input, then <span class="math inline">\(M_w(w) = 1\)</span>, so <span class="math inline">\(w\)</span> is not in <a href="#/def-diagonal-problem">UC</a>. If <span class="math inline">\(w\)</span> describes a machine that outputs <span class="math inline">\(0\)</span> on every input, or one that runs forever on every input, then <span class="math inline">\(w\)</span> is in UC. If <span class="math inline">\(w\)</span> describes the palindrome machine of <a href="./models-of-computation.html#exm-palindrome-machine">the palindrome example</a>, then <span class="math inline">\(w\)</span> is in UC exactly when <span class="math inline">\(w\)</span> is not itself a palindrome.</p>
+<!-- no-figure: machines sorted into or out of a set; there are no quantities to plot -->
 </div>
 </section>
 <section class="slide level2">
@@ -331,6 +333,7 @@
 
 <div id="exm-halting-problem" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Pairs in and out of the halting problem)</strong></span> Suppose <span class="math inline">\(w\)</span> <a href="./models-of-computation.html#def-tm-description">describes</a> a machine that <a href="./models-of-computation.html#def-turing-machine">halts</a> at once if the first symbol of its input is <span class="math inline">\(0\)</span>, and otherwise moves its input head right forever. Then <span class="math inline">\(\mathopen{}\left\langle w, 0\right\rangle\mathclose{}\)</span> and <span class="math inline">\(\mathopen{}\left\langle w, 011\right\rangle\mathclose{}\)</span> are in <a href="#/def-halting-problem">HALT</a>, and <span class="math inline">\(\mathopen{}\left\langle w, 1\right\rangle\mathclose{}\)</span> is not. Neither is <span class="math inline">\(\mathopen{}\left\langle w, x\right\rangle\mathclose{}\)</span> for the empty string <span class="math inline">\(x\)</span>, because the first symbol the machine reads after <span class="math inline">\(\triangleright\)</span> is then a blank, not <span class="math inline">\(0\)</span>.</p>
+<!-- no-figure: a one-sentence machine and four inputs sorted by whether it halts -->
 </div>
 </section>
 <section class="slide level2 scrollable">
@@ -365,6 +368,7 @@
 
 <div id="exm-dtime" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Palindromes and the class P)</strong></span> The <a href="./models-of-computation.html#exm-palindromes-linear-time">palindrome machine</a> <a href="./p-and-np.html#def-runs-in-time">runs in time</a> <span class="math inline">\(3n + 4\)</span>, which is at most <span class="math inline">\(7n\)</span> for every <span class="math inline">\(n \ge 1\)</span> and so is <span class="math inline">\({O\mathopen{}\left(n\right)\mathclose{}}\)</span>, so PAL is in <span class="math inline">\({\mathrm{DTIME}\mathopen{}\left(n\right)\mathclose{}}\)</span> (<a href="#/def-dtime">time complexity class</a>). <a href="./p-and-np.html#def-class-p">The class P</a> is the union of <span class="math inline">\({\mathrm{DTIME}\mathopen{}\left(n^c\right)\mathclose{}}\)</span> over all constants <span class="math inline">\(c \ge 1\)</span>.</p>
+<!-- no-figure: one running time placed in one class; the growth-rates figure already plots the rates -->
 </div>
 </section>
 <section class="slide level2 scrollable">

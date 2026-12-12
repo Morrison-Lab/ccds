@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-12 02:24:57 (PST)
+Last modified: 2026-12-12 02:29:10 (PST)
 
 Shannon [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) measures the information in a random source: how many binary digits, on average, its outcomes need. [Kolmogorov complexity](kolmogorov-complexity.llms.md#def-kolmogorov-complexity) measures the information in one string: the length of the shortest program that prints it. This page defines Kolmogorov complexity, shows that most strings cannot be compressed and that no program computes it, and shows that its expected value per symbol approaches the entropy. It builds on the [entropy](https://morrison-lab.github.io/itds/entropy.html) and [source coding](https://morrison-lab.github.io/itds/source-coding.html) pages in *Information Theory for Data Science*.
 
@@ -71,6 +81,44 @@ Shannon [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) m
 > - The string $x = 0101\ldots01$ of length $n$, for even $n \ge 2$, also has ${K\mathopen{}\left(x \mid n\right)\mathclose{}} \le c$, since the program “print $01$ until $n$ digits are printed” does not grow with $n$. Half its digits are ones, as expected of $n$ fair coin flips.
 >
 > - The string $x$ of the first $n$ binary digits of $\pi$ also has ${K\mathopen{}\left(x \mid n\right)\mathclose{}} \le c$: a fixed program computes as many digits of $\pi$ as asked. The digits show no obvious pattern, yet they are as compressible as a string of zeros.
+>
+> [Figure 1](#fig-simple-strings-compressed) compresses the string of zeros, the string $0101\ldots01$, and, for contrast, a string of $n$ fair coin flips, each written one character per digit, with base R’s [`memCompress()`](https://rdrr.io/r/base/memCompress.html) and the xz method.
+>
+> Show code
+>
+> ``` downlit
+> set.seed(201)
+> compressed_bytes <- function(digits) {
+>   length(memCompress(charToRaw(paste(digits, collapse = "")), type = "xz"))
+> }
+> string_of <- function(kind, n) {
+>   switch(kind,
+>     zeros = rep(0L, n),
+>     alternating = rep(c(0L, 1L), length.out = n),
+>     `coin flips` = as.integer(stats::runif(n) < 0.5)
+>   )
+> }
+>
+> compression <- tidyr::expand_grid(
+>   n = 2^(10:20),
+>   kind = c("zeros", "alternating", "coin flips")
+> ) |>
+>   dplyr::mutate(
+>     bytes = mapply(function(k, m) compressed_bytes(string_of(k, m)), kind, n)
+>   )
+>
+> ggplot2::ggplot(compression, ggplot2::aes(x = n, y = bytes, color = kind)) +
+>   ggplot2::geom_line(linewidth = 1) +
+>   ggplot2::geom_point() +
+>   ggplot2::scale_x_log10(labels = scales::label_comma()) +
+>   ggplot2::scale_y_log10(labels = scales::label_comma()) +
+>   ggplot2::labs(x = "string length n", y = "compressed bytes", color = NULL) +
+>   ggplot2::theme_minimal()
+> ```
+>
+> [![Log-log plot of compressed bytes against string length n from 1,024 to about 1 million. The curves for n zeros and for 0101 repeated lie almost on top of each other and rise slowly from about 75 to about 280 bytes, while the curve for fair coin flips rises along a straight line.](kolmogorov-complexity_files/figure-html/fig-simple-strings-compressed-1.png)](kolmogorov-complexity_files/figure-html/fig-simple-strings-compressed-1.png "Figure 1: Compressed length in bytes of three strings of n binary digits, one character per digit, compressed with xz, on logarithmic axes. The two patterned strings stay below 300 bytes, while the coin flips grow in proportion to n.")
+>
+> Figure 1: Compressed length in bytes of three strings of $n$ binary digits, one character per digit, compressed with xz, on logarithmic axes. The two patterned strings stay below 300 bytes, while the coin flips grow in proportion to $n$.
 
 ## 2 Incompressible strings
 
@@ -128,7 +176,7 @@ Shannon [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) m
 
 > **NOTE:**
 >
-> **Example 2 (Compressing coin flips)** A general-purpose compressor gives an upper bound on [Kolmogorov complexity](#def-kolmogorov-complexity): a program made of a fixed decompressor and the compressed form of $x$ prints $x$, so ${K\mathopen{}\left(x\right)\mathclose{}}$ is at most the compressed length plus a constant. The code below writes $n = 100{,}000$ independent flips of a coin that lands 1 with probability $p$, one character per flip, compresses them with base R’s [`memCompress()`](https://rdrr.io/r/base/memCompress.html), using the xz and bzip2 methods, and divides each compressed length in bits by $n$. [Figure 1](#fig-compressing-coin-flips) plots the result beside the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of one flip, $-p \log_2 p - (1 - p) \log_2 (1 - p)$.
+> **Example 2 (Compressing coin flips)** A general-purpose compressor gives an upper bound on [Kolmogorov complexity](#def-kolmogorov-complexity): a program made of a fixed decompressor and the compressed form of $x$ prints $x$, so ${K\mathopen{}\left(x\right)\mathclose{}}$ is at most the compressed length plus a constant. The code below writes $n = 100{,}000$ independent flips of a coin that lands 1 with probability $p$, one character per flip, compresses them with base R’s [`memCompress()`](https://rdrr.io/r/base/memCompress.html), using the xz and bzip2 methods, and divides each compressed length in bits by $n$. [Figure 2](#fig-compressing-coin-flips) plots the result beside the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of one flip, $-p \log_2 p - (1 - p) \log_2 (1 - p)$.
 >
 > ``` downlit
 > set.seed(201)
@@ -169,9 +217,9 @@ Shannon [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) m
 >   ggplot2::theme_minimal()
 > ```
 >
-> [![Line plot with p from 0 to 0.5 on the horizontal axis and bits per flip from 0 to about 1.3 on the vertical axis. The entropy curve rises from 0 at p equal to 0 to 1 at p equal to 0.5. The xz and bzip2 curves rise with it and lie above it, ending near 1.15 and 1.3 bits per flip.](kolmogorov-complexity_files/figure-html/fig-compressing-coin-flips-1.png)](kolmogorov-complexity_files/figure-html/fig-compressing-coin-flips-1.png "Figure 1: Compressed length per flip of n = 100{,}000 coin flips, against the probability p that a flip is 1, for two compressors, with the entropy of one flip. Both compressors track the entropy and stay above it.")
+> [![Line plot with p from 0 to 0.5 on the horizontal axis and bits per flip from 0 to about 1.3 on the vertical axis. The entropy curve rises from 0 at p equal to 0 to 1 at p equal to 0.5. The xz and bzip2 curves rise with it and lie above it, ending near 1.15 and 1.3 bits per flip.](kolmogorov-complexity_files/figure-html/fig-compressing-coin-flips-1.png)](kolmogorov-complexity_files/figure-html/fig-compressing-coin-flips-1.png "Figure 2: Compressed length per flip of n = 100{,}000 coin flips, against the probability p that a flip is 1, for two compressors, with the entropy of one flip. Both compressors track the entropy and stay above it.")
 >
-> Figure 1: Compressed length per flip of $n = 100{,}000$ coin flips, against the probability $p$ that a flip is 1, for two compressors, with the entropy of one flip. Both compressors track the entropy and stay above it.
+> Figure 2: Compressed length per flip of $n = 100{,}000$ coin flips, against the probability $p$ that a flip is 1, for two compressors, with the entropy of one flip. Both compressors track the entropy and stay above it.
 >
 > No compressor can do much better on average. Its compressed length plus a constant is the length of a program that prints the flips, so, by the lower bound in [Theorem 5](#thm-kolmogorov-entropy), its expected compressed length per flip falls below the entropy by at most a constant divided by $n$. These two lose more than that, since each reads one flip as an 8-bit character and neither is designed for coin flips.
 

@@ -7,16 +7,18 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
-
-  <title>Computational Complexity for Data Science – The cost of matrix operations</title>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
-  <style>
+<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Computational Complexity for Data Science – The cost of matrix operations</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
+<style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
@@ -34,6 +36,72 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
     /* CSS for citations */
     div.csl-bib-body { }
     div.csl-entry {
@@ -54,12 +122,12 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
-  <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
-  <style type="text/css">
+<link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
+<link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
       overflow: auto;
@@ -147,7 +215,7 @@
       margin-right: 0; 
     }
   </style>
-  <!--
+<!--
     Colour-theme dropdown for the qwt revealjs format: Light, Off-white,
     Parchment, Dark. Pulled into every slide deck via the `include-in-header`
     entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
@@ -158,8 +226,7 @@
     "mln-theme", the key the website's theme dropdown (theme-picker.html) uses,
     so it carries across the site and the decks. First-time visitors get
     Dark if their system prefers it, and Off-white otherwise.
-  -->
-  <style>
+  --><style>
     #qwt-theme-select {
       position: fixed;
       bottom: 8px;
@@ -188,7 +255,7 @@
     }
     @media print { #qwt-theme-select { display: none; } }
   </style>
-  <script>
+<script>
   (function () {
     "use strict";
     var KEY = "mln-theme";
@@ -252,57 +319,85 @@
       init();
     }
   })();
-  </script>
+  </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">The cost of matrix operations</h1>
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">The cost of matrix operations</h1>
 
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-12 02:24:57 (PST)</p>
-</section>
-<section class="slide level2">
-
-<p>Fitting and using a linear model comes down to products of matrices and vectors and to solving systems of linear equations. This page counts the arithmetic operations each one takes, in the <a href="./asymptotic-notation.html">asymptotic notation</a> of the previous page, so that a claim such as “fitting costs <span class="math inline">\({O\mathopen{}\left(nD^2\right)\mathclose{}}\)</span>” has a derivation to point to.</p>
-</section>
-<section id="sec-matrix-products" class="slide level2" data-number="1">
-<h2><span class="header-section-number">1</span> Products</h2>
+  <p class="date">Last modified: 2026-12-12 02:29:10 (PST)</p>
+</section><section class="slide level2"><p>Fitting and using a linear model comes down to products of matrices and vectors and to solving systems of linear equations. This page counts the arithmetic operations each one takes, in the <a href="./asymptotic-notation.html">asymptotic notation</a> of the previous page, so that a claim such as “fitting costs <span class="math inline">\({O\mathopen{}\left(nD^2\right)\mathclose{}}\)</span>” has a derivation to point to.</p>
+</section><section id="sec-matrix-products" class="slide level2" data-number="1"><h2>
+<span class="header-section-number">1</span> Products</h2>
 <!-- No slidebreak here: the heading shares its slide with the exm-matrix-vector-cost div. -->
 <div id="exm-matrix-vector-cost" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Counting the operations in a matrix-vector product)</strong></span> Let <span class="math inline">\(\mathbf{A} \in \mathbb{R}^{n \times D}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^D\)</span>. Entry <span class="math inline">\(i\)</span> of <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the inner product of row <span class="math inline">\(i\)</span> of <span class="math inline">\(\mathbf{A}\)</span> with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, which takes <span class="math inline">\(2D - 1\)</span> arithmetic operations (<a href="./asymptotic-notation.html#exm-inner-product-cost">inner product cost</a>). The product has <span class="math inline">\(n\)</span> entries, so it takes <span class="math inline">\(n (2D - 1)\)</span> operations in all. For every <span class="math inline">\(n, D \ge 1\)</span>,</p>
 <p><span id="eq-matrix-vector-count"><span class="math display">\[n D \le n (2D - 1) \le 2 n D, \tag{1}\]</span></span></p>
 <p>so the cost is <span class="math inline">\({\Theta\mathopen{}\left(nD\right)\mathclose{}}\)</span>: one operation, up to a constant factor, for each entry of <span class="math inline">\(\mathbf{A}\)</span>. So computing the fitted values <span class="math inline">\(\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> of a linear model, with <span class="math inline">\(n\)</span> observations and <span class="math inline">\(D\)</span> coefficients in <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, costs <span class="math inline">\({\Theta\mathopen{}\left(nD\right)\mathclose{}}\)</span>.</p>
+<!-- no-figure: an operation count; the inner-product example measures the inner products it is built from -->
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-matrix-product-cost" class="theorem example">
+</section><section class="slide level2"><div id="exm-matrix-product-cost" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Counting the operations in a matrix product)</strong></span> Let <span class="math inline">\(\mathbf{A} \in \mathbb{R}^{n \times D}\)</span> and <span class="math inline">\(\mathbf{B} \in \mathbb{R}^{D \times m}\)</span>. Entry <span class="math inline">\((i, j)\)</span> of <span class="math inline">\(\mathbf{A} \mathbf{B}\)</span> is the inner product of row <span class="math inline">\(i\)</span> of <span class="math inline">\(\mathbf{A}\)</span> with column <span class="math inline">\(j\)</span> of <span class="math inline">\(\mathbf{B}\)</span>, which takes <span class="math inline">\(2D - 1\)</span> arithmetic operations. The product has <span class="math inline">\(n m\)</span> entries, so it takes <span class="math inline">\(n m (2D - 1)\)</span> operations in all. For every <span class="math inline">\(n, m, D \ge 1\)</span>,</p>
 <p><span id="eq-matrix-product-count"><span class="math display">\[n m D \le n m (2D - 1) \le 2 n m D, \tag{2}\]</span></span></p>
 <p>so the cost is <span class="math inline">\({\Theta\mathopen{}\left(nmD\right)\mathclose{}}\)</span>. For two square matrices, with <span class="math inline">\(n = m = D\)</span>, the cost is <span class="math inline">\({\Theta\mathopen{}\left(n^3\right)\mathclose{}}\)</span>.</p>
+<p><a href="#/fig-matrix-product-timing" class="quarto-xref">Figure&nbsp;1</a> times R’s <code>%*%</code> on random square matrices of size <span class="math inline">\(n\)</span> from 64 to 1024, taking the median of 5 runs at each size, beside the line <span class="math inline">\(c n^3\)</span> for the smallest <span class="math inline">\(c\)</span> that keeps it on or above every time. R hands <code>%*%</code> to a linear-algebra library, so the times depend on that library and on the machine that rendered this page.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">201</span>)</span>
+<span id="cb1-2"><a aria-label="2"></a>time_matrix_product <span class="ot">&lt;-</span> <span class="cf">function</span>(n, <span class="at">reps =</span> <span class="dv">5</span>) {</span>
+<span id="cb1-3"><a aria-label="3"></a>  a <span class="ot">&lt;-</span> <span class="fu">matrix</span>(stats<span class="sc">::</span><span class="fu">rnorm</span>(n<span class="sc">^</span><span class="dv">2</span>), n, n)</span>
+<span id="cb1-4"><a aria-label="4"></a>  b <span class="ot">&lt;-</span> <span class="fu">matrix</span>(stats<span class="sc">::</span><span class="fu">rnorm</span>(n<span class="sc">^</span><span class="dv">2</span>), n, n)</span>
+<span id="cb1-5"><a aria-label="5"></a>  <span class="co"># Repeat small products so each timed run lasts long enough to measure.</span></span>
+<span id="cb1-6"><a aria-label="6"></a>  repeats <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="dv">1</span>, <span class="fu">round</span>(<span class="fl">1e8</span> <span class="sc">/</span> n<span class="sc">^</span><span class="dv">3</span>))</span>
+<span id="cb1-7"><a aria-label="7"></a>  seconds <span class="ot">&lt;-</span> <span class="fu">replicate</span>(reps, {</span>
+<span id="cb1-8"><a aria-label="8"></a>    start <span class="ot">&lt;-</span> <span class="fu">proc.time</span>()[[<span class="st">"elapsed"</span>]]</span>
+<span id="cb1-9"><a aria-label="9"></a>    <span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(repeats)) a <span class="sc">%*%</span> b</span>
+<span id="cb1-10"><a aria-label="10"></a>    <span class="fu">proc.time</span>()[[<span class="st">"elapsed"</span>]] <span class="sc">-</span> start</span>
+<span id="cb1-11"><a aria-label="11"></a>  })</span>
+<span id="cb1-12"><a aria-label="12"></a>  stats<span class="sc">::</span><span class="fu">median</span>(seconds) <span class="sc">/</span> repeats</span>
+<span id="cb1-13"><a aria-label="13"></a>}</span>
+<span id="cb1-14"><a aria-label="14"></a></span>
+<span id="cb1-15"><a aria-label="15"></a>timing <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">size =</span> <span class="dv">2</span><span class="sc">^</span>(<span class="dv">6</span><span class="sc">:</span><span class="dv">10</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-16"><a aria-label="16"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">seconds =</span> <span class="fu">vapply</span>(size, time_matrix_product, <span class="fu">numeric</span>(<span class="dv">1</span>)))</span>
+<span id="cb1-17"><a aria-label="17"></a>constant <span class="ot">&lt;-</span> <span class="fu">max</span>(timing<span class="sc">$</span>seconds <span class="sc">/</span> timing<span class="sc">$</span>size<span class="sc">^</span><span class="dv">3</span>)</span>
+<span id="cb1-18"><a aria-label="18"></a></span>
+<span id="cb1-19"><a aria-label="19"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(timing, ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> size, <span class="at">y =</span> seconds)) <span class="sc">+</span></span>
+<span id="cb1-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(</span>
+<span id="cb1-21"><a aria-label="21"></a>    <span class="at">fun =</span> <span class="cf">function</span>(n) constant <span class="sc">*</span> n<span class="sc">^</span><span class="dv">3</span>,</span>
+<span id="cb1-22"><a aria-label="22"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb1-23"><a aria-label="23"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb1-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_log10</span>(<span class="at">breaks =</span> timing<span class="sc">$</span>size) <span class="sc">+</span></span>
+<span id="cb1-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_log10</span>() <span class="sc">+</span></span>
+<span id="cb1-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"matrix size n"</span>, <span class="at">y =</span> <span class="st">"seconds per product"</span>) <span class="sc">+</span></span>
+<span id="cb1-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-matrix-product-timing" class="quarto-float quarto-figure quarto-figure-center" alt="Log-log plot of seconds per matrix product against matrix size n from 64 to 1024, with a dashed straight line of slope 3 that lies on or above every point.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-matrix-product-timing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Measured time of one product of two random <span class="math inline">\(n \times n\)</span> matrices, on logarithmic axes, with the line <span class="math inline">\(c n^3\)</span> (dashed) for the smallest <span class="math inline">\(c\)</span> that keeps it on or above every point.
+</figcaption><div aria-describedby="fig-matrix-product-timing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="matrix-operations_files/figure-html/fig-matrix-product-timing-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Measured time of one product of two random n \times n matrices, on logarithmic axes, with the line c n^3 (dashed) for the smallest c that keeps it on or above every point."><img data-src="matrix-operations_files/figure-html/fig-matrix-product-timing-1.png" alt="Log-log plot of seconds per matrix product against matrix size n from 64 to 1024, with a dashed straight line of slope 3 that lies on or above every point." width="672"></a>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-strassen" class="proof remark">
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="rem-strassen" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Faster matrix products). </span>The count in <a href="#/exm-matrix-product-cost" class="quarto-xref">Example&nbsp;2</a> is for the method that computes each entry as an inner product. Strassen’s algorithm multiplies two <span class="math inline">\(n \times n\)</span> matrices with <span class="math inline">\({\Theta\mathopen{}\left(n^{\log_2 7}\right)\mathclose{}}\)</span> arithmetic operations, where <span class="math inline">\(\log_2 7 \approx 2.81\)</span>, by splitting each matrix into four blocks and forming the product from seven block products instead of eight <span class="citation" data-cites="cormen2009introduction">(<a href="#/references" role="doc-biblioref" onclick="">Cormen et al. 2009, sec. 4.2</a>)</span>. The inner-product method is still often the one used in practice, since the constant factor hidden in Strassen’s bound is larger and Strassen’s algorithm is less numerically stable <span class="citation" data-cites="cormen2009introduction">(<a href="#/references" role="doc-biblioref" onclick="">Cormen et al. 2009, sec. 4.2</a>)</span>.</p>
 </div>
-</section>
-<section id="sec-linear-systems" class="slide level2" data-number="2">
-<h2><span class="header-section-number">2</span> Linear systems and least squares</h2>
+</section><section id="sec-linear-systems" class="slide level2" data-number="2"><h2>
+<span class="header-section-number">2</span> Linear systems and least squares</h2>
 <!-- No slidebreak here: the heading shares its slide with the thm-linear-system-cost div. -->
 <div id="thm-linear-system-cost" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (Solving a linear system takes cubic time)</strong></span> Let <span class="math inline">\(\mathbf{A} \in \mathbb{R}^{n \times n}\)</span> be nonsingular, that is, <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix">invertible</a>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \in \mathbb{R}^n\)</span>. Gaussian elimination subtracts multiples of one equation from the others until the system is triangular. In the form of an LUP decomposition, which is an <a href="https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-lu">LU factorization</a> of a row permutation of <span class="math inline">\(\mathbf{A}\)</span>, it finds the solution <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> of <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}\)</span> with <span class="math inline">\({\Theta\mathopen{}\left(n^3\right)\mathclose{}}\)</span> arithmetic operations. Once the decomposition is computed, solving for each further right-hand side takes <span class="math inline">\({\Theta\mathopen{}\left(n^2\right)\mathclose{}}\)</span> operations <span class="citation" data-cites="cormen2009introduction">(<a href="#/references" role="doc-biblioref" onclick="">Cormen et al. 2009, sec. 28.1</a>)</span>.</p>
 </div>
-</section>
-<section class="slide level2 scrollable">
-
-<div id="exm-least-squares-cost" class="theorem example">
+</section><section class="slide level2 scrollable"><div id="exm-least-squares-cost" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (The cost of least squares by the normal equations)</strong></span> Let <span class="math inline">\(\mathbf{X}\in \mathbb{R}^{n \times D}\)</span> have <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent">linearly independent</a> columns, so that no column is a linear combination of the others, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^n\)</span>. The coefficient vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> that minimizes <span class="math inline">\(\|\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\|_2\)</span> solves the <a href="https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations">normal equations</a></p>
 <p><span id="eq-normal-equations"><span class="math display">\[{\mathbf{X}}^{\top} \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \tag{3}\]</span></span></p>
 <p><span class="citation" data-cites="cormen2009introduction">(<a href="#/references" role="doc-biblioref" onclick="">Cormen et al. 2009, sec. 28.3</a>)</span>. Solving them this way has three steps:</p>
@@ -312,10 +407,9 @@
 <li>Solve the <span class="math inline">\(D \times D\)</span> system <a href="#/eq-normal-equations" class="quarto-xref">Equation&nbsp;3</a>. Because the columns of <span class="math inline">\(\mathbf{X}\)</span> are linearly independent, <span class="math inline">\({\mathbf{X}}^{\top} \mathbf{X}\)</span> is <a href="https://morrison-lab.github.io/lads/linear-algebra-projections.html#thm-gram-invertible">nonsingular</a> <span class="citation" data-cites="cormen2009introduction">(<a href="#/references" role="doc-biblioref" onclick="">Cormen et al. 2009, sec. 28.3</a>)</span>, so this step takes <span class="math inline">\({\Theta\mathopen{}\left(D^3\right)\mathclose{}}\)</span> operations by <a href="#/thm-linear-system-cost" class="quarto-xref">Theorem&nbsp;1</a>.</li>
 </ol>
 <p>Since <span class="math inline">\(nD \le nD^2\)</span>, the second step costs no more than the first, up to a constant factor, and the whole solve costs <span class="math inline">\({\Theta\mathopen{}\left(nD^2 + D^3\right)\mathclose{}}\)</span>. Linearly independent columns need <span class="math inline">\(n \ge D\)</span>, so <span class="math inline">\(D^3 = D \cdot D^2 \le n D^2\)</span>, and the cost is <span class="math inline">\({\Theta\mathopen{}\left(nD^2\right)\mathclose{}}\)</span>: linear in the number of observations, and quadratic in the number of coefficients.</p>
+<!-- no-figure: a sum of three operation counts, shown in the list; there is no data to plot -->
 </div>
-</section>
-<section id="references" class="slide level2 unnumbered smaller scrollable">
-<h2>References</h2>
+</section><section id="references" class="slide level2 unnumbered smaller scrollable"><h2>References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-cormen2009introduction" class="csl-entry" role="listitem">
 Cormen, Thomas H., Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein. 2009. <em>Introduction to Algorithms</em>. 3rd ed. MIT Press.
@@ -395,9 +489,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 window.addEventListener("load", alignEquationAnchorsWithDefault);
-</script>
-
-<script>
+</script><script>
 (function () {
   var css = [
     "#revealjs-html-link {",
@@ -511,33 +603,15 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
     initRevealJsHtmlLink();
   }
 })();
-</script>
-
-</section>
-    </div>
+</script></section>
+</div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
 
 </div>
 </div></div>
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="site_libs/revealjs/dist/reveal.js"></script>
-  <!-- reveal.js plugins -->
-  <script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="site_libs/revealjs/plugin/quarto-support/support.js"></script>
-  
-
-  <script src="site_libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="site_libs/revealjs/plugin/search/search.js"></script>
-  <script src="site_libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="site_libs/revealjs/plugin/math/math.js"></script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
-
-  <script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="site_libs/revealjs/plugin/notes/notes.js"></script><script src="site_libs/revealjs/plugin/search/search.js"></script><script src="site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
 
       // Full list of configuration options available at:
       // https://revealjs.com/config/
@@ -728,8 +802,7 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
           RevealZoom
         ]
       });
-    </script>
-    <script id="quarto-html-after-body" type="application/javascript">
+    </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
         tabsets.forEach(function(tabset) {
@@ -959,7 +1032,38 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
           }
         }
       });
-      </script>
-    
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
+
 
 </body></html>
