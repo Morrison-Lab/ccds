@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-12 00:46:23 (PST)
+Last modified: 2026-12-12 00:50:56 (PST)
 
 A reduction turns every question about one problem into a question about another, so that a fast algorithm for the second gives one for the first. Reductions compare the difficulty of the problems in [NP](p-and-np.llms.md#def-class-np), and single out the hardest of them.
 
@@ -109,6 +119,64 @@ A reduction turns every question about one problem into a question about another
 > $$(G, k) \in \text{INDSET}
 > \quad \text{if and only if} \quad
 > (\bar G, k) \in \text{CLIQUE}.$$
+>
+> [Figure 1](#fig-indset-to-clique) shows the reduction on one graph.
+>
+> Show code
+>
+> ``` downlit
+> m <- 6
+> angle <- pi / 2 - 2 * pi * (seq_len(m) - 1) / m
+> vertices <- tibble::tibble(
+>   vertex = seq_len(m),
+>   x = cos(angle),
+>   y = sin(angle),
+>   marked = vertex %in% c(1, 3, 5)
+> )
+> pairs <- tidyr::expand_grid(from = seq_len(m), to = seq_len(m)) |>
+>   dplyr::filter(from < to) |>
+>   dplyr::mutate(
+>     in_cycle = (to - from) %in% c(1, m - 1),
+>     graph = dplyr::if_else(in_cycle, "G", "complement of G"),
+>     x = vertices$x[from], y = vertices$y[from],
+>     xend = vertices$x[to], yend = vertices$y[to]
+>   )
+> panels <- c("G", "complement of G")
+> pairs$graph <- factor(pairs$graph, levels = panels)
+> vertex_panels <- tidyr::expand_grid(
+>   graph = factor(panels, levels = panels),
+>   vertices
+> )
+>
+> ggplot2::ggplot() +
+>   ggplot2::geom_segment(
+>     data = pairs,
+>     ggplot2::aes(x = x, y = y, xend = xend, yend = yend)
+>   ) +
+>   ggplot2::geom_point(
+>     data = vertex_panels,
+>     ggplot2::aes(x = x, y = y, fill = marked),
+>     shape = 21, size = 9, stroke = 1
+>   ) +
+>   ggplot2::geom_text(
+>     data = vertex_panels,
+>     ggplot2::aes(x = x, y = y, label = vertex)
+>   ) +
+>   ggplot2::scale_fill_manual(
+>     values = c(`TRUE` = "steelblue", `FALSE` = "white"),
+>     labels = c(`TRUE` = "in S", `FALSE` = "not in S"),
+>     name = NULL
+>   ) +
+>   ggplot2::facet_wrap(ggplot2::vars(graph)) +
+>   ggplot2::scale_x_continuous(expand = ggplot2::expansion(add = 0.25)) +
+>   ggplot2::scale_y_continuous(expand = ggplot2::expansion(add = 0.25)) +
+>   ggplot2::coord_equal() +
+>   ggplot2::theme_void()
+> ```
+>
+> [![Two panels with the same six vertices on a hexagon. In the left panel, G, each vertex is joined to its two neighbors, and the filled vertices 1, 3 and 5 share no edge. In the right panel, the complement, each vertex is joined to the three vertices it is not joined to in G, and vertices 1, 3 and 5 form a triangle.](reductions_files/figure-html/fig-indset-to-clique-1.png)](reductions_files/figure-html/fig-indset-to-clique-1.png "Figure 1: The cycle G of 6 vertices and its complement \bar G. The vertices 1, 3 and 5 (filled) form an independent set in G and a clique in \bar G.")
+>
+> Figure 1: The cycle $G$ of 6 vertices and its complement $\bar G$. The vertices 1, 3 and 5 (filled) form an independent set in $G$ and a clique in $\bar G$.
 >
 > With $m$ vertices, computing $\bar G$ flips the $m(m - 1)$ off-diagonal entries of the adjacency matrix, which takes ${O\mathopen{}\left(m^2\right)\mathclose{}}$ steps. So [INDSET](p-and-np.llms.md#def-indset) $\le_p$ CLIQUE ([Definition 1](#def-reduction)). CLIQUE is in NP, since a clique is its own certificate, as in [the INDSET example](p-and-np.llms.md#exm-indset-in-np). INDSET is [NP-complete](reductions.llms.md#def-np-complete) ([Theorem 6](#thm-indset-np-complete)), so CLIQUE is NP-complete too, by [Theorem 4](#thm-np-complete-by-reduction).
 

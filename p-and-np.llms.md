@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-12 00:46:23 (PST)
+Last modified: 2026-12-12 00:50:56 (PST)
 
 Some problems have fast algorithms; for others, the best known algorithms take time that grows exponentially with the size of the input. This page defines the [class P](p-and-np.llms.md#def-class-p) of problems with fast algorithms, and the [class NP](p-and-np.llms.md#def-class-np) of problems whose yes answers can be checked fast, measuring speed with [asymptotic notation](asymptotic-notation.llms.md).
 
@@ -35,6 +45,78 @@ Some problems have fast algorithms; for others, the best known algorithms take t
 > **NOTE:**
 >
 > **Example 1 (Reachability is in P)** Breadth-first search [decides](models-of-computation.llms.md#def-tm-computes) [PATH](#def-path). It starts at $s$, and, for each vertex it reaches, scans that vertex’s row of the matrix for neighbors not yet reached. It handles each vertex at most once and scans each row in ${O\mathopen{}\left(m\right)\mathclose{}}$ steps, so it takes ${O\mathopen{}\left(m^2\right)\mathclose{}}$ steps in all, and it answers yes exactly when it reaches $t$. The input has length at least $m^2$, so this [running time](p-and-np.llms.md#def-running-time) is ${O\mathopen{}\left(n\right)\mathclose{}}$ in the input length $n$, and PATH is in P ([Definition 3](#def-class-p)).
+>
+> The code below runs this search on a graph of 7 vertices from $s = 1$ to $t = 6$, and [Figure 1](#fig-path-bfs) shows the round in which it reaches each vertex.
+>
+> ``` downlit
+> m <- 7
+> edge_list <- rbind(
+>   c(1, 2), c(1, 3), c(2, 4), c(3, 4), c(3, 5), c(4, 5), c(5, 6)
+> )
+> adjacency <- matrix(FALSE, m, m)
+> adjacency[edge_list] <- TRUE
+> adjacency[edge_list[, 2:1]] <- TRUE
+>
+> bfs_rounds <- function(adjacency, s) {
+>   round <- rep(NA_integer_, nrow(adjacency))
+>   round[s] <- 0L
+>   queue <- s
+>   while (length(queue) > 0) {
+>     v <- queue[1]
+>     queue <- queue[-1]
+>     new <- which(adjacency[v, ] & is.na(round))
+>     round[new] <- round[v] + 1L
+>     queue <- c(queue, new)
+>   }
+>   round
+> }
+>
+> rounds <- bfs_rounds(adjacency, s = 1)
+> rounds
+> #> [1]  0  1  1  2  2  3 NA
+>
+> vertices <- tibble::tibble(
+>   vertex = seq_len(m),
+>   x = c(0, 1, 1, 2, 2, 3, 3),
+>   y = c(0, 0.6, -0.6, 0.6, -0.6, -0.6, 0.6),
+>   round = factor(dplyr::coalesce(as.character(rounds), "not reached"))
+> )
+> edges <- tibble::tibble(from = edge_list[, 1], to = edge_list[, 2]) |>
+>   dplyr::mutate(
+>     x = vertices$x[from], y = vertices$y[from],
+>     xend = vertices$x[to], yend = vertices$y[to]
+>   )
+>
+> ggplot2::ggplot() +
+>   ggplot2::geom_segment(
+>     data = edges,
+>     ggplot2::aes(x = x, y = y, xend = xend, yend = yend)
+>   ) +
+>   ggplot2::geom_point(
+>     data = vertices,
+>     ggplot2::aes(x = x, y = y, fill = round),
+>     shape = 21, size = 10, stroke = 1
+>   ) +
+>   ggplot2::geom_text(
+>     data = vertices,
+>     ggplot2::aes(x = x, y = y, label = vertex)
+>   ) +
+>   ggplot2::scale_fill_manual(
+>     values = c(
+>       `0` = "#4292c6", `1` = "#6baed6", `2` = "#9ecae1",
+>       `3` = "#c6dbef", `not reached` = "white"
+>     ),
+>     name = "round"
+>   ) +
+>   ggplot2::scale_x_continuous(expand = ggplot2::expansion(add = 0.25)) +
+>   ggplot2::scale_y_continuous(expand = ggplot2::expansion(add = 0.25)) +
+>   ggplot2::coord_equal() +
+>   ggplot2::theme_void()
+> ```
+>
+> [![A graph of 7 numbered vertices. Vertex 1 is joined to 2 and 3, vertex 4 to 2 and 3, vertex 5 to 3 and 4, and vertex 6 to 5; vertex 7 has no edges. The vertices are shaded by the round in which the search reaches them: 1 in round 0, 2 and 3 in round 1, 4 and 5 in round 2, 6 in round 3, and vertex 7 is not reached.](p-and-np_files/figure-html/fig-path-bfs-1.png)](p-and-np_files/figure-html/fig-path-bfs-1.png "Figure 1: Breadth-first search from s = 1 on a graph of 7 vertices. Each vertex shows the round in which the search reaches it. The search reaches t = 6 in round 3, so it answers yes. It never reaches vertex 7.")
+>
+> Figure 1: Breadth-first search from $s = 1$ on a graph of 7 vertices. Each vertex shows the round in which the search reaches it. The search reaches $t = 6$ in round 3, so it answers yes. It never reaches vertex 7.
 
 ## 3 The class NP
 
@@ -58,7 +140,57 @@ Some problems have fast algorithms; for others, the best known algorithms take t
 
 > **NOTE:**
 >
-> **Example 2 (Independent set is in NP)** Let $x$ be an input to [INDSET](#def-indset), with a graph of $m$ vertices. Its adjacency matrix has $m^2 \ge m$ entries, so $m \le |x|$. Take $q(n) = n$ in [Definition 5](#def-class-np), so a certificate $u$ has $|x|$ binary digits. Its first $m$ digits mark the vertices of a proposed independent set, and the verifier ignores the rest. The verifier checks that $k$ of those $m$ digits are $1$ and that no two marked vertices are adjacent. That takes ${O\mathopen{}\left(m^2\right)\mathclose{}}$ lookups in the adjacency matrix, which is polynomial in $|x|$. $G$ has an independent set of $k$ vertices exactly when some such $u$ passes, so INDSET is in NP ([Definition 5](#def-class-np)). No [polynomial-time](p-and-np.llms.md#def-runs-in-time) algorithm that [decides](models-of-computation.llms.md#def-tm-computes) INDSET is known. Arora and Barak ([2009, sec. 2.1](#ref-arora2009computational)) use the same example.
+> **Example 2 (Independent set is in NP)** Let $x$ be an input to [INDSET](#def-indset), with a graph of $m$ vertices. Its adjacency matrix has $m^2 \ge m$ entries, so $m \le |x|$. Take $q(n) = n$ in [Definition 5](#def-class-np), so a certificate $u$ has $|x|$ binary digits. Its first $m$ digits mark the vertices of a proposed independent set, and the verifier ignores the rest. The verifier checks that $k$ of those $m$ digits are $1$ and that no two marked vertices are adjacent. That takes ${O\mathopen{}\left(m^2\right)\mathclose{}}$ lookups in the adjacency matrix, which is polynomial in $|x|$. $G$ has an independent set of $k$ vertices exactly when some such $u$ passes, so INDSET is in NP ([Definition 5](#def-class-np)).
+>
+> [Figure 2](#fig-indset-certificate) shows a certificate for one input.
+>
+> Show code
+>
+> ``` downlit
+> m <- 6
+> angle <- pi / 2 - 2 * pi * (seq_len(m) - 1) / m
+> vertices <- tibble::tibble(
+>   vertex = seq_len(m),
+>   x = cos(angle),
+>   y = sin(angle),
+>   marked = vertex %in% c(1, 3, 5)
+> )
+> edges <- tibble::tibble(from = seq_len(m), to = c(2:m, 1)) |>
+>   dplyr::mutate(
+>     x = vertices$x[from], y = vertices$y[from],
+>     xend = vertices$x[to], yend = vertices$y[to]
+>   )
+>
+> ggplot2::ggplot() +
+>   ggplot2::geom_segment(
+>     data = edges,
+>     ggplot2::aes(x = x, y = y, xend = xend, yend = yend)
+>   ) +
+>   ggplot2::geom_point(
+>     data = vertices,
+>     ggplot2::aes(x = x, y = y, fill = marked),
+>     shape = 21, size = 10, stroke = 1
+>   ) +
+>   ggplot2::geom_text(
+>     data = vertices,
+>     ggplot2::aes(x = x, y = y, label = vertex)
+>   ) +
+>   ggplot2::scale_fill_manual(
+>     values = c(`TRUE` = "steelblue", `FALSE` = "white"),
+>     labels = c(`TRUE` = "marked", `FALSE` = "not marked"),
+>     name = NULL
+>   ) +
+>   ggplot2::scale_x_continuous(expand = ggplot2::expansion(add = 0.25)) +
+>   ggplot2::scale_y_continuous(expand = ggplot2::expansion(add = 0.25)) +
+>   ggplot2::coord_equal() +
+>   ggplot2::theme_void()
+> ```
+>
+> [![Six vertices numbered 1 to 6 placed on a hexagon, each joined to its two neighbors. Vertices 1, 3 and 5 are filled and vertices 2, 4 and 6 are hollow.](p-and-np_files/figure-html/fig-indset-certificate-1.png)](p-and-np_files/figure-html/fig-indset-certificate-1.png "Figure 2: A certificate for INDSET on the cycle of 6 vertices with k = 3. The certificate marks vertices 1, 3 and 5 (filled). No edge joins two marked vertices, so the verifier accepts.")
+>
+> Figure 2: A certificate for INDSET on the cycle of 6 vertices with $k = 3$. The certificate marks vertices 1, 3 and 5 (filled). No edge joins two marked vertices, so the verifier accepts.
+>
+> No [polynomial-time](p-and-np.llms.md#def-runs-in-time) algorithm that [decides](models-of-computation.llms.md#def-tm-computes) INDSET is known. Arora and Barak ([2009, sec. 2.1](#ref-arora2009computational)) use the same example.
 
 > **NOTE:**
 >
