@@ -2,12 +2,12 @@
 #### Solving a linear system takes cubic time
 
 Let $\matr{A} \in \reals^{n \times n}$ be nonsingular,
-that is, invertible,
+that is, [invertible](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix),
 and let $\vecf{c} \in \reals^n$.
 Gaussian elimination subtracts multiples of one equation from the others
 until the system is triangular.
 In the form of an LUP decomposition,
-which factors a row permutation of $\matr{A}$ into a lower and an upper triangular matrix,
+which is an [LU factorization](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-lu) of a row permutation of $\matr{A}$,
 it finds the solution $\vx$ of $\matr{A} \vx = \vecf{c}$
 with $\asymtb{n^3}$ arithmetic operations.
 Once the decomposition is computed,

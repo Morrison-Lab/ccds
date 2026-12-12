@@ -1,11 +1,11 @@
 :::{#exm-least-squares-cost}
 #### The cost of least squares by the normal equations
 
-Let $\mX \in \reals^{n \times D}$ have linearly independent columns,
+Let $\mX \in \reals^{n \times D}$ have [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent) columns,
 so that no column is a linear combination of the others,
 and let $\vy \in \reals^n$.
 The coefficient vector $\vb$ that minimizes $\|\mX \vb - \vy\|_2$
-solves the normal equations
+solves the [normal equations](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations)
 
 $$\tp{\mX} \mX \vb = \tp{\mX} \vy$$ {#eq-normal-equations}
 
@@ -22,7 +22,7 @@ Solving them this way has three steps:
    this takes $D (2n - 1)$ operations, which is $\asymtb{nD}$.
 3. Solve the $D \times D$ system @eq-normal-equations.
    Because the columns of $\mX$ are linearly independent,
-   $\tp{\mX} \mX$ is nonsingular [@cormen2009introduction, Section 28.3],
+   $\tp{\mX} \mX$ is [nonsingular](https://morrison-lab.github.io/lads/linear-algebra-projections.html#thm-gram-invertible) [@cormen2009introduction, Section 28.3],
    so this step takes $\asymtb{D^3}$ operations by @thm-linear-system-cost.
 
 Since $nD \le nD^2$,
