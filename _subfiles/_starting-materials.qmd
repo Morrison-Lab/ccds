@@ -1,0 +1,19 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+- *Computational Complexity: A Modern Approach* [@arora2009computational],
+  the main starting point for complexity theory.
+  A free draft is on [the authors' book page](https://theory.cs.princeton.edu/complexity/).
+- [CS154: Introduction to the Theory of Computation](https://theory.stanford.edu/~liyang/teaching/computability.html) (Omer Reingold and Li-Yang Tan),
+  which covers automata, computability and complexity,
+  using Michael Sipser's *Introduction to the Theory of Computation*,
+  with lecture slides and videos.
+- [CS154: Introduction to Automata and Complexity Theory](https://theory.stanford.edu/~rajeev/cs154.html) (Spring 2009, with Rajeev Motwani among the course staff),
+  with handouts, homework and a reading list.
+- [*Introduction to Automata Theory, Languages, and Computation*](http://infolab.stanford.edu/~ullman/ialc.html) (Jeff Ullman's home page for the book),
+  the textbook the 2009 CS154 page links.
+  The page has solutions to starred exercises, errata, slides, and past CS154 course materials.
+- [CS254: Computational Complexity](https://theory.stanford.edu/~liyang/teaching/complexity.html) (Li-Yang Tan),
+  which covers space complexity, the polynomial hierarchy,
+  randomized and non-uniform computation, and interactive proofs.
+  It uses Arora and Barak and Avi Wigderson's *Mathematics and Computation*,
+  and links a reading for each lecture.

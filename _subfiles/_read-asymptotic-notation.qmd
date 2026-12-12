@@ -1,0 +1,5 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @cormen2009introduction [chapter 3]: asymptotic notation and the growth of common functions.
+:::

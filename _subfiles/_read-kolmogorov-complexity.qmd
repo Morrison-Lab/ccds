@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @cover2006elements [chapter 14]: [Kolmogorov complexity](kolmogorov-complexity.qmd#def-kolmogorov-complexity) and its relation to [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
+- @li2019introduction [{chapters 2 and 6}]: plain and prefix Kolmogorov complexity.
+:::
