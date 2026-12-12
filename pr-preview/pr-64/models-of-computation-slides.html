@@ -264,7 +264,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-12 00:13:48 (PST)</p>
+  <p class="date">Last modified: 2026-12-12 00:44:37 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -399,6 +399,15 @@
 
 <div id="rem-universal-tm" class="proof remark">
 <p><span class="proof-title"><em>Remark 5</em> (Interpreters are universal machines). </span>A Python interpreter is a universal machine in the sense of <a href="#/thm-universal-tm" class="quarto-xref">Theorem&nbsp;2</a>: one fixed program that runs any other program it is given as input. <span class="citation" data-cites="arora2009computational">Arora and Barak (<a href="#/references" role="doc-biblioref" onclick="">2009, sec. 1.4</a>)</span> state <a href="#/thm-universal-tm" class="quarto-xref">Theorem&nbsp;2</a> with the bound <span class="math inline">\(C \, T \log_2 T\)</span>. The <span class="math inline">\({\mathopen{}\left|w\right|\mathclose{}}\)</span> term added here counts the steps <span class="math inline">\(U\)</span> spends reading past <span class="math inline">\(w\)</span>, which can be long because of padding, and <span class="math inline">\(T + 1\)</span> keeps the bound positive when <span class="math inline">\(T = 1\)</span>. They prove a version with <span class="math inline">\(C \, T^2\)</span> in place of <span class="math inline">\(C \, T \log_2 T\)</span> by an argument like that of <a href="#/rem-tm-robustness-proof" class="quarto-xref">Remark&nbsp;3</a>, and they prove the stronger bound in section 1.7. The <a href="./kolmogorov-complexity.html#def-kolmogorov-complexity">Kolmogorov complexity</a> of a string is defined with a universal machine that, unlike the one of <a href="#/thm-universal-tm" class="quarto-xref">Theorem&nbsp;2</a>, reads a single program, and <a href="#/def-turing-machine">halts</a> only on programs none of which is a prefix of another.</p>
+</div>
+</section>
+<section id="further-reading" class="slide level2 unnumbered">
+<h2>Further reading</h2>
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+<div class="reading">
+<ul>
+<li><span class="citation" data-cites="arora2009computational">Arora and Barak (<a href="#/references" role="doc-biblioref" onclick="">2009, sec. 1.2</a> to 1.4)</span>: <a href="./models-of-computation.html#def-turing-machine">Turing machines</a>, their <a href="./p-and-np.html#def-running-time">running time</a>, and the universal machine. A free draft is on <a href="https://theory.cs.princeton.edu/complexity/">the authors’ book page</a>.</li>
+</ul>
 </div>
 </section>
 <section id="references" class="slide level2 unnumbered smaller scrollable">

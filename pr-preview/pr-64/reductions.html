@@ -103,6 +103,7 @@ div.csl-indent {
 <link href="site_libs/bootstrap/bootstrap-dark-e3d608924d8f07ebdc6daf50948dfd29.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="site_libs/bootstrap/bootstrap-945790fbee74b2190a3a110e90abeebf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/fontawesome-7-free-7.2.0/fontawesome.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
@@ -192,45 +193,39 @@ div.csl-indent {
 })();
 </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-cor.callout {
-  border-left-color: #00838F;
+div.callout-lem.callout {
+  border-left-color: #1565C0;
 }
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
 }
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
+div.callout-reading.callout {
+  border-left-color: #00695C;
 }
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
+div.callout-reading.callout-style-default .callout-header {
+  background-color: rgba(0, 105, 92, 0.13);
 }
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f518' !important;
+  background-image: none;
 }
-div.callout-def.callout {
-  border-left-color: #1B5E20;
+div.callout-solution.callout {
+  border-left-color: #4E342E;
 }
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
 }
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exr.callout {
   border-left-color: #FFA500;
@@ -242,16 +237,6 @@ div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-proof.callout {
   border-left-color: #37474F;
 }
@@ -262,15 +247,15 @@ div.callout-proof .callout-toggle::before {  background-image: url('data:image/s
 div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-lem.callout {
-  border-left-color: #1565C0;
+div.callout-def.callout {
+  border-left-color: #1B5E20;
 }
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
 }
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exm.callout {
   border-left-color: #6A1B9A;
@@ -282,15 +267,45 @@ div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-solution.callout {
-  border-left-color: #4E342E;
+div.callout-cor.callout {
+  border-left-color: #00838F;
 }
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
 }
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -637,6 +652,7 @@ window.Quarto = {
   <li><a href="#sec-np-completeness" id="toc-sec-np-completeness" class="nav-link" data-scroll-target="#sec-np-completeness"><span class="header-section-number">2</span> NP-completeness</a></li>
   <li><a href="#sec-worked-reductions" id="toc-sec-worked-reductions" class="nav-link" data-scroll-target="#sec-worked-reductions"><span class="header-section-number">3</span> Worked reductions</a></li>
   <li><a href="#sec-hardness-data-science" id="toc-sec-hardness-data-science" class="nav-link" data-scroll-target="#sec-hardness-data-science"><span class="header-section-number">4</span> Hardness in data science</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further reading</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul><div class="toc-actions"><ul><li><a href="https://github.com/Morrison-Lab/ccds/edit/main/reductions.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/ccds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/ccds/blob/main/reductions.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="reductions-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li><li><a href="reductions-handout.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="reductions.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
     </div>
@@ -660,7 +676,7 @@ window.Quarto = {
 <!-- gha-preview-page-banner:start -->
 <div class="preview-page-changes-banner" style="background: #f8f9fa; border-left: 4px solid #0d6efd; padding: 10px 15px; margin: 15px 0; border-radius: 4px;">
     <p style="margin: 0;">
-        <strong>📝 Preview Changes:</strong> This page has been modified in this pull request (~16% of content changed).
+        <strong>📝 Preview Changes:</strong> This page has been modified in this pull request (~17% of content changed).
         <br>
         <strong>🎨 Highlighting Legend:</strong> 
         <mark class="preview-text-changed" style="background-color: #fff3cd; color: inherit; padding: 1px 3px; border-radius: 2px;">Modified text (yellow)</mark> shows changed words/phrases, 
@@ -681,7 +697,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-12 00:13:48 (PST)</p>
+      <p class="date">Last modified: 2026-12-12 00:44:37 (PST)</p>
     </div>
   </div>
   
@@ -733,7 +749,7 @@ window.Quarto = {
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(f\)</span> be the reduction. A big-O bound holds from some <span class="math inline">\(N\)</span> on, and raising its constant to cover the finitely many lengths below <span class="math inline">\(N\)</span> turns it into a bound for every length. So there are constants <span class="math inline">\(a, b \ge 1\)</span> and <span class="math inline">\(c, d \ge 0\)</span> such that, on inputs of every length <span class="math inline">\(n \ge 0\)</span>, computing <span class="math inline">\(f\)</span> takes at most <span class="math inline">\(a (n + 1)^{c}\)</span> steps, and some algorithm decides <span class="math inline">\(L'\)</span> within <span class="math inline">\(b (n + 1)^{d}\)</span> steps.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(f\)</span> be the reduction. A <a href="./asymptotic-notation.html#def-big-o">big-O</a> bound holds from some <span class="math inline">\(N\)</span> on, and raising its constant to cover the finitely many lengths below <span class="math inline">\(N\)</span> turns it into a bound for every length. So there are constants <span class="math inline">\(a, b \ge 1\)</span> and <span class="math inline">\(c, d \ge 0\)</span> such that, on inputs of every length <span class="math inline">\(n \ge 0\)</span>, computing <span class="math inline">\(f\)</span> takes at most <span class="math inline">\(a (n + 1)^{c}\)</span> steps, and some algorithm <a href="./models-of-computation.html#def-tm-computes">decides</a> <span class="math inline">\(L'\)</span> within <span class="math inline">\(b (n + 1)^{d}\)</span> steps.</p>
 <p>On input <span class="math inline">\(x\)</span> of length <span class="math inline">\(n\)</span>, compute <span class="math inline">\(f(x)\)</span> and then decide whether <span class="math inline">\(f(x) \in L'\)</span>. The answer is correct because <span class="math inline">\(x \in L\)</span> exactly when <span class="math inline">\(f(x) \in L'\)</span>.</p>
 <p>Each step writes at most some fixed number <span class="math inline">\(k\)</span> of output bits, so <span class="math inline">\(|f(x)| \le k a (n + 1)^{c}\)</span>. Since <span class="math inline">\((n + 1)^{c} \ge 1\)</span>,</p>
 <p><span class="math display">\[
@@ -781,7 +797,7 @@ a (n + 1)^{c} + b \mathopen{}\left(|f(x)| + 1\right)\mathclose{}^{d}
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(f\)</span> reduce <span class="math inline">\(L\)</span> to <span class="math inline">\(L'\)</span> and <span class="math inline">\(g\)</span> reduce <span class="math inline">\(L'\)</span> to <span class="math inline">\(L''\)</span>. For every <span class="math inline">\(x\)</span>, <span class="math inline">\(x \in L\)</span> exactly when <span class="math inline">\(f(x) \in L'\)</span>, which is exactly when <span class="math inline">\(g(f(x)) \in L''\)</span>. Computing <span class="math inline">\(f(x)\)</span> and then <span class="math inline">\(g\)</span> of the result takes polynomial time, by the same count as in the proof of <a href="#thm-reduction-preserves-p" class="quarto-xref">Theorem&nbsp;1</a>, with the algorithm for <span class="math inline">\(g\)</span> in place of the algorithm for <span class="math inline">\(L'\)</span>. So <span class="math inline">\(x \mapsto g(f(x))\)</span> reduces <span class="math inline">\(L\)</span> to <span class="math inline">\(L''\)</span>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(f\)</span> reduce <span class="math inline">\(L\)</span> to <span class="math inline">\(L'\)</span> and <span class="math inline">\(g\)</span> reduce <span class="math inline">\(L'\)</span> to <span class="math inline">\(L''\)</span>. For every <span class="math inline">\(x\)</span>, <span class="math inline">\(x \in L\)</span> exactly when <span class="math inline">\(f(x) \in L'\)</span>, which is exactly when <span class="math inline">\(g(f(x)) \in L''\)</span>. Computing <span class="math inline">\(f(x)\)</span> and then <span class="math inline">\(g\)</span> of the result takes <a href="./p-and-np.html#def-runs-in-time">polynomial time</a>, by the same count as in the proof of <a href="#thm-reduction-preserves-p" class="quarto-xref">Theorem&nbsp;1</a>, with the algorithm for <span class="math inline">\(g\)</span> in place of the algorithm for <span class="math inline">\(L'\)</span>. So <span class="math inline">\(x \mapsto g(f(x))\)</span> reduces <span class="math inline">\(L\)</span> to <span class="math inline">\(L''\)</span>.</p>
 </div>
 </div>
 </div>
@@ -796,7 +812,7 @@ a (n + 1)^{c} + b \mathopen{}\left(|f(x)| + 1\right)\mathclose{}^{d}
 </div>
 <div class="callout-body-container">
 <div id="def-np-complete" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (NP-hard and NP-complete)</strong></span> A decision problem <span class="math inline">\(L'\)</span> is <strong>NP-hard</strong> if <span class="math inline">\(L \le_p L'\)</span> (<a href="#def-reduction" class="quarto-xref">Definition&nbsp;1</a>) for every decision problem <span class="math inline">\(L\)</span> in <a href="./p-and-np.html#def-class-np">NP</a>. It is <strong>NP-complete</strong> if it is NP-hard and also in NP <span class="citation" data-cites="arora2009computational">(<a href="#ref-arora2009computational" role="doc-biblioref">Arora and Barak 2009, sec. 2.2</a>)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 2 (NP-hard and NP-complete)</strong></span> A <a href="./p-and-np.html#def-decision-problem">decision problem</a> <span class="math inline">\(L'\)</span> is <strong>NP-hard</strong> if <span class="math inline">\(L \le_p L'\)</span> (<a href="#def-reduction" class="quarto-xref">Definition&nbsp;1</a>) for every decision problem <span class="math inline">\(L\)</span> in <a href="./p-and-np.html#def-class-np">NP</a>. It is <strong>NP-complete</strong> if it is NP-hard and also in NP <span class="citation" data-cites="arora2009computational">(<a href="#ref-arora2009computational" role="doc-biblioref">Arora and Barak 2009, sec. 2.2</a>)</span>.</p>
 </div>
 </div>
 </div>
@@ -808,7 +824,7 @@ a (n + 1)^{c} + b \mathopen{}\left(|f(x)| + 1\right)\mathclose{}^{d}
 </div>
 <div class="callout-body-container">
 <div id="thm-np-complete-in-p" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3 (One NP-hard problem in P puts all of NP in P)</strong></span> If any NP-hard problem (<a href="#def-np-complete" class="quarto-xref">Definition&nbsp;2</a>) is in <a href="./p-and-np.html#def-class-p">P</a>, then every problem in NP is in P.</p>
+<p><span class="theorem-title"><strong>Theorem 3 (One NP-hard problem in P puts all of NP in P)</strong></span> If any <a href="./reductions.html#def-np-complete">NP-hard</a> problem (<a href="#def-np-complete" class="quarto-xref">Definition&nbsp;2</a>) is in <a href="./p-and-np.html#def-class-p">P</a>, then every problem in NP is in P.</p>
 </div>
 </div>
 </div>
@@ -826,7 +842,7 @@ a (n + 1)^{c} + b \mathopen{}\left(|f(x)| + 1\right)\mathclose{}^{d}
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(L'\)</span> be NP-hard and in P, and let <span class="math inline">\(L\)</span> be any problem in NP. Then <span class="math inline">\(L \le_p L'\)</span> by <a href="#def-np-complete" class="quarto-xref">Definition&nbsp;2</a>, so <span class="math inline">\(L\)</span> is in P by <a href="#thm-reduction-preserves-p" class="quarto-xref">Theorem&nbsp;1</a>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(L'\)</span> be <a href="./reductions.html#def-np-complete">NP-hard</a> and in P, and let <span class="math inline">\(L\)</span> be any problem in NP. Then <span class="math inline">\(L \le_p L'\)</span> by <a href="#def-np-complete" class="quarto-xref">Definition&nbsp;2</a>, so <span class="math inline">\(L\)</span> is in P by <a href="#thm-reduction-preserves-p" class="quarto-xref">Theorem&nbsp;1</a>.</p>
 </div>
 </div>
 </div>
@@ -838,7 +854,7 @@ a (n + 1)^{c} + b \mathopen{}\left(|f(x)| + 1\right)\mathclose{}^{d}
 </div>
 <div class="callout-body-container">
 <div id="thm-np-complete-by-reduction" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 4 (New NP-complete problems from old)</strong></span> If <span class="math inline">\(L\)</span> is NP-complete (<a href="#def-np-complete" class="quarto-xref">Definition&nbsp;2</a>), <span class="math inline">\(L \le_p L'\)</span> (<a href="#def-reduction" class="quarto-xref">Definition&nbsp;1</a>), and <span class="math inline">\(L'\)</span> is in <a href="./p-and-np.html#def-class-np">NP</a>, then <span class="math inline">\(L'\)</span> is NP-complete.</p>
+<p><span class="theorem-title"><strong>Theorem 4 (New NP-complete problems from old)</strong></span> If <span class="math inline">\(L\)</span> is <a href="./reductions.html#def-np-complete">NP-complete</a>, <span class="math inline">\(L \le_p L'\)</span> (<a href="#def-reduction" class="quarto-xref">Definition&nbsp;1</a>), and <span class="math inline">\(L'\)</span> is in <a href="./p-and-np.html#def-class-np">NP</a>, then <span class="math inline">\(L'\)</span> is NP-complete.</p>
 </div>
 </div>
 </div>
@@ -856,7 +872,7 @@ a (n + 1)^{c} + b \mathopen{}\left(|f(x)| + 1\right)\mathclose{}^{d}
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><span class="math inline">\(L'\)</span> is in NP by assumption. For any <span class="math inline">\(L_0\)</span> in NP, <span class="math inline">\(L_0 \le_p L\)</span> because <span class="math inline">\(L\)</span> is NP-hard, so <span class="math inline">\(L_0 \le_p L'\)</span> by <a href="#thm-reduction-transitive" class="quarto-xref">Theorem&nbsp;2</a>. So <span class="math inline">\(L'\)</span> is NP-hard, and hence NP-complete.</p>
+<p><span class="proof-title"><em>Proof</em>. </span><span class="math inline">\(L'\)</span> is in NP by assumption. For any <span class="math inline">\(L_0\)</span> in NP, <span class="math inline">\(L_0 \le_p L\)</span> because <span class="math inline">\(L\)</span> is <a href="./reductions.html#def-np-complete">NP-hard</a>, so <span class="math inline">\(L_0 \le_p L'\)</span> by <a href="#thm-reduction-transitive" class="quarto-xref">Theorem&nbsp;2</a>. So <span class="math inline">\(L'\)</span> is NP-hard, and hence <a href="./reductions.html#def-np-complete">NP-complete</a>.</p>
 </div>
 </div>
 </div>
@@ -868,7 +884,7 @@ a (n + 1)^{c} + b \mathopen{}\left(|f(x)| + 1\right)\mathclose{}^{d}
 </div>
 <div class="callout-body-container">
 <div id="def-sat" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (The satisfiability problem SAT)</strong></span> The decision problem <strong>SAT</strong> asks: given a Boolean formula built from variables with AND, OR and NOT, is there an assignment of true and false to its variables that makes the formula true?</p>
+<p><span class="theorem-title"><strong>Definition 3 (The satisfiability problem SAT)</strong></span> <strong>SAT</strong> is the <a href="./p-and-np.html#def-decision-problem">decision problem</a> that asks: given a Boolean formula built from variables with AND, OR and NOT, is there an assignment of true and false to its variables that makes the formula true?</p>
 </div>
 </div>
 </div>
@@ -880,7 +896,7 @@ a (n + 1)^{c} + b \mathopen{}\left(|f(x)| + 1\right)\mathclose{}^{d}
 </div>
 <div class="callout-body-container">
 <div id="thm-cook-levin" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 5 (Cook–Levin theorem)</strong></span> <a href="#def-sat">SAT</a> is NP-complete (<a href="#def-np-complete" class="quarto-xref">Definition&nbsp;2</a>).</p>
+<p><span class="theorem-title"><strong>Theorem 5 (Cook–Levin theorem)</strong></span> <a href="#def-sat">SAT</a> is <a href="./reductions.html#def-np-complete">NP-complete</a>.</p>
 </div>
 </div>
 </div>
@@ -892,7 +908,7 @@ a (n + 1)^{c} + b \mathopen{}\left(|f(x)| + 1\right)\mathclose{}^{d}
 </div>
 <div class="callout-body-container">
 <div id="thm-indset-np-complete" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 6 (Independent set is NP-complete)</strong></span> <a href="./p-and-np.html#def-indset">INDSET</a> is NP-complete (<a href="#def-np-complete" class="quarto-xref">Definition&nbsp;2</a>) <span class="citation" data-cites="arora2009computational">(<a href="#ref-arora2009computational" role="doc-biblioref">Arora and Barak 2009, sec. 2.4</a>)</span>.</p>
+<p><span class="theorem-title"><strong>Theorem 6 (Independent set is NP-complete)</strong></span> <a href="./p-and-np.html#def-indset">INDSET</a> is <a href="./reductions.html#def-np-complete">NP-complete</a> <span class="citation" data-cites="arora2009computational">(<a href="#ref-arora2009computational" role="doc-biblioref">Arora and Barak 2009, sec. 2.4</a>)</span>.</p>
 </div>
 </div>
 </div>
@@ -904,7 +920,7 @@ a (n + 1)^{c} + b \mathopen{}\left(|f(x)| + 1\right)\mathclose{}^{d}
 </div>
 <div class="callout-body-container">
 <div id="rem-cook-levin-source" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Where NP-completeness comes from). </span>Stephen Cook and Leonid Levin proved <a href="#thm-cook-levin" class="quarto-xref">Theorem&nbsp;5</a> independently in the early 1970s; <span class="citation" data-cites="arora2009computational">Arora and Barak (<a href="#ref-arora2009computational" role="doc-biblioref">2009, sec. 2.3</a>)</span> give a proof. Once one problem is known to be NP-complete, <a href="#thm-np-complete-by-reduction" class="quarto-xref">Theorem&nbsp;4</a> gives others, one reduction at a time. <span class="citation" data-cites="arora2009computational">Arora and Barak (<a href="#ref-arora2009computational" role="doc-biblioref">2009, sec. 2.4</a>)</span> prove <a href="#thm-indset-np-complete" class="quarto-xref">Theorem&nbsp;6</a> this way, reducing a version of SAT to INDSET.</p>
+<p><span class="proof-title"><em>Remark 1</em> (Where NP-completeness comes from). </span>Stephen Cook and Leonid Levin proved <a href="#thm-cook-levin" class="quarto-xref">Theorem&nbsp;5</a> independently in the early 1970s; <span class="citation" data-cites="arora2009computational">Arora and Barak (<a href="#ref-arora2009computational" role="doc-biblioref">2009, sec. 2.3</a>)</span> give a proof. Once one problem is known to be <a href="./reductions.html#def-np-complete">NP-complete</a>, <a href="#thm-np-complete-by-reduction" class="quarto-xref">Theorem&nbsp;4</a> gives others, one reduction at a time. <span class="citation" data-cites="arora2009computational">Arora and Barak (<a href="#ref-arora2009computational" role="doc-biblioref">2009, sec. 2.4</a>)</span> prove <a href="#thm-indset-np-complete" class="quarto-xref">Theorem&nbsp;6</a> this way, reducing a version of <a href="./reductions.html#def-sat">SAT</a> to <a href="./p-and-np.html#def-indset">INDSET</a>.</p>
 </div>
 </div>
 </div>
@@ -919,7 +935,7 @@ a (n + 1)^{c} + b \mathopen{}\left(|f(x)| + 1\right)\mathclose{}^{d}
 </div>
 <div class="callout-body-container">
 <div id="def-clique" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (The clique problem CLIQUE)</strong></span> A <em>clique</em> in a graph is a set of vertices every two of which are joined by an edge. The decision problem <strong>CLIQUE</strong> asks: given a graph <span class="math inline">\(G\)</span> and an integer <span class="math inline">\(k \ge 0\)</span>, does <span class="math inline">\(G\)</span> have a clique of <span class="math inline">\(k\)</span> vertices?</p>
+<p><span class="theorem-title"><strong>Definition 4 (The clique problem CLIQUE)</strong></span> A <em>clique</em> in a graph is a set of vertices every two of which are joined by an edge. The <a href="./p-and-np.html#def-decision-problem">decision problem</a> <strong>CLIQUE</strong> asks: given a graph <span class="math inline">\(G\)</span> and an integer <span class="math inline">\(k \ge 0\)</span>, does <span class="math inline">\(G\)</span> have a clique of <span class="math inline">\(k\)</span> vertices?</p>
 </div>
 </div>
 </div>
@@ -1009,7 +1025,7 @@ Figure&nbsp;1: The cycle <span class="math inline">\(G\)</span> of 6 vertices an
 </div>
 </div>
 </div>
-<p>With <span class="math inline">\(m\)</span> vertices, computing <span class="math inline">\(\bar G\)</span> flips the <span class="math inline">\(m(m - 1)\)</span> off-diagonal entries of the adjacency matrix, which takes <span class="math inline">\({O\mathopen{}\left(m^2\right)\mathclose{}}\)</span> steps. So INDSET <span class="math inline">\(\le_p\)</span> CLIQUE (<a href="#def-reduction" class="quarto-xref">Definition&nbsp;1</a>). CLIQUE is in NP, since a clique is its own certificate, as in <a href="./p-and-np.html#exm-indset-in-np">the INDSET example</a>. INDSET is NP-complete (<a href="#thm-indset-np-complete" class="quarto-xref">Theorem&nbsp;6</a>), so CLIQUE is NP-complete too, by <a href="#thm-np-complete-by-reduction" class="quarto-xref">Theorem&nbsp;4</a>.</p>
+<p>With <span class="math inline">\(m\)</span> vertices, computing <span class="math inline">\(\bar G\)</span> flips the <span class="math inline">\(m(m - 1)\)</span> off-diagonal entries of the adjacency matrix, which takes <span class="math inline">\({O\mathopen{}\left(m^2\right)\mathclose{}}\)</span> steps. So <a href="./p-and-np.html#def-indset">INDSET</a> <span class="math inline">\(\le_p\)</span> CLIQUE (<a href="#def-reduction" class="quarto-xref">Definition&nbsp;1</a>). CLIQUE is in NP, since a clique is its own certificate, as in <a href="./p-and-np.html#exm-indset-in-np">the INDSET example</a>. INDSET is <a href="./reductions.html#def-np-complete">NP-complete</a> (<a href="#thm-indset-np-complete" class="quarto-xref">Theorem&nbsp;6</a>), so CLIQUE is NP-complete too, by <a href="#thm-np-complete-by-reduction" class="quarto-xref">Theorem&nbsp;4</a>.</p>
 </div>
 </div>
 </div>
@@ -1021,7 +1037,7 @@ Figure&nbsp;1: The cycle <span class="math inline">\(G\)</span> of 6 vertices an
 </div>
 <div class="callout-body-container">
 <div id="def-vertex-cover" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (The vertex cover problem VERTEX-COVER)</strong></span> A <em>vertex cover</em> of a graph is a set of vertices that contains at least one end of every edge. The decision problem <strong>VERTEX-COVER</strong> asks: given a graph <span class="math inline">\(G\)</span> with <span class="math inline">\(m\)</span> vertices and an integer <span class="math inline">\(k \ge 0\)</span>, does <span class="math inline">\(G\)</span> have a vertex cover of at most <span class="math inline">\(k\)</span> vertices?</p>
+<p><span class="theorem-title"><strong>Definition 6 (The vertex cover problem VERTEX-COVER)</strong></span> A <em>vertex cover</em> of a graph is a set of vertices that contains at least one end of every edge. The <a href="./p-and-np.html#def-decision-problem">decision problem</a> <strong>VERTEX-COVER</strong> asks: given a graph <span class="math inline">\(G\)</span> with <span class="math inline">\(m\)</span> vertices and an integer <span class="math inline">\(k \ge 0\)</span>, does <span class="math inline">\(G\)</span> have a vertex cover of at most <span class="math inline">\(k\)</span> vertices?</p>
 </div>
 </div>
 </div>
@@ -1036,7 +1052,7 @@ Figure&nbsp;1: The cycle <span class="math inline">\(G\)</span> of 6 vertices an
 <p><span class="theorem-title"><strong>Exercise 1 (From independent sets to vertex covers)</strong></span> &nbsp;</p>
 <ol type="1">
 <li><p>Show that a set <span class="math inline">\(S\)</span> of vertices is independent if and only if the set <span class="math inline">\(\bar S\)</span> of the vertices not in <span class="math inline">\(S\)</span> is a <a href="#def-vertex-cover">vertex cover</a>.</p></li>
-<li><p>Use part 1 to give a polynomial-time reduction (<a href="#def-reduction" class="quarto-xref">Definition&nbsp;1</a>) from INDSET to VERTEX-COVER.</p></li>
+<li><p>Use part 1 to give a <a href="./reductions.html#def-reduction">polynomial-time reduction</a> from <a href="./p-and-np.html#def-indset">INDSET</a> to VERTEX-COVER.</p></li>
 </ol>
 </div>
 </div>
@@ -1057,8 +1073,8 @@ Figure&nbsp;1: The cycle <span class="math inline">\(G\)</span> of 6 vertices an
 <div id="sol-indset-to-vertex-cover" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span></p>
 <ol type="1">
-<li><p><span class="math inline">\(S\)</span> fails to be independent exactly when some edge has both its ends in <span class="math inline">\(S\)</span>, which is exactly when some edge has no end in <span class="math inline">\(\bar S\)</span>, that is, when <span class="math inline">\(\bar S\)</span> fails to be a vertex cover.</p></li>
-<li><p>Map <span class="math inline">\((G, k)\)</span> to <span class="math inline">\((G, m - k)\)</span> when <span class="math inline">\(k \le m\)</span>, and to a fixed no-instance, such as a single edge with <span class="math inline">\(k = 0\)</span>, when <span class="math inline">\(k &gt; m\)</span>. If <span class="math inline">\(G\)</span> has an independent set <span class="math inline">\(S\)</span> of <span class="math inline">\(k\)</span> vertices, then by part 1, <span class="math inline">\(\bar S\)</span> is a vertex cover of <span class="math inline">\(m - k\)</span> vertices. If <span class="math inline">\(G\)</span> has a vertex cover <span class="math inline">\(C\)</span> of at most <span class="math inline">\(m - k\)</span> vertices, then by part 1, <span class="math inline">\(\bar C\)</span> is independent with at least <span class="math inline">\(k\)</span> vertices, and any <span class="math inline">\(k\)</span> of them still form an independent set. So <span class="math inline">\((G, k) \in \text{INDSET}\)</span> if and only if <span class="math inline">\((G, m - k) \in \text{VERTEX-COVER}\)</span>. The map copies <span class="math inline">\(G\)</span> and computes <span class="math inline">\(m - k\)</span>, which takes polynomial time.</p></li>
+<li><p><span class="math inline">\(S\)</span> fails to be independent exactly when some edge has both its ends in <span class="math inline">\(S\)</span>, which is exactly when some edge has no end in <span class="math inline">\(\bar S\)</span>, that is, when <span class="math inline">\(\bar S\)</span> fails to be a <a href="./reductions.html#def-vertex-cover">vertex cover</a>.</p></li>
+<li><p>Map <span class="math inline">\((G, k)\)</span> to <span class="math inline">\((G, m - k)\)</span> when <span class="math inline">\(k \le m\)</span>, and to a fixed no-instance, such as a single edge with <span class="math inline">\(k = 0\)</span>, when <span class="math inline">\(k &gt; m\)</span>. If <span class="math inline">\(G\)</span> has an independent set <span class="math inline">\(S\)</span> of <span class="math inline">\(k\)</span> vertices, then by part 1, <span class="math inline">\(\bar S\)</span> is a vertex cover of <span class="math inline">\(m - k\)</span> vertices. If <span class="math inline">\(G\)</span> has a vertex cover <span class="math inline">\(C\)</span> of at most <span class="math inline">\(m - k\)</span> vertices, then by part 1, <span class="math inline">\(\bar C\)</span> is independent with at least <span class="math inline">\(k\)</span> vertices, and any <span class="math inline">\(k\)</span> of them still form an independent set. So <span class="math inline">\((G, k) \in \text{INDSET}\)</span> if and only if <span class="math inline">\((G, m - k) \in \text{VERTEX-COVER}\)</span>. The map copies <span class="math inline">\(G\)</span> and computes <span class="math inline">\(m - k\)</span>, which takes <a href="./p-and-np.html#def-runs-in-time">polynomial time</a>.</p></li>
 </ol>
 </div>
 </div>
@@ -1074,7 +1090,30 @@ Figure&nbsp;1: The cycle <span class="math inline">\(G\)</span> of 6 vertices an
 </div>
 <div class="callout-body-container">
 <div id="rem-best-subset-hard" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Sparse regression is NP-hard). </span>Best-subset selection looks for the regression with the fewest nonzero coefficients that fits the data to a given tolerance. Its decision version asks: given a matrix <span class="math inline">\(\mathbf{X}\)</span>, a vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>, a tolerance <span class="math inline">\(\epsilon\)</span> and an integer <span class="math inline">\(k\)</span>, is there a vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> with at most <span class="math inline">\(k\)</span> nonzero entries and <span class="math inline">\(\|\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\|_2 \le \epsilon\)</span>? <span class="citation" data-cites="natarajan1995sparse">Natarajan (<a href="#ref-natarajan1995sparse" role="doc-biblioref">1995</a>)</span> showed, by a reduction from an NP-complete problem, that this decision problem is NP-hard (<a href="#def-np-complete" class="quarto-xref">Definition&nbsp;2</a>). An algorithm that finds a sparsest <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> would decide it, by checking whether that <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> has at most <span class="math inline">\(k\)</span> nonzero entries. If such an algorithm ran in polynomial time, <a href="#thm-np-complete-in-p" class="quarto-xref">Theorem&nbsp;3</a> would put every problem in NP into P, and since <a href="./p-and-np.html#thm-p-subset-np">P is contained in NP</a>, P would equal NP. That is one reason practical methods use greedy forward selection or replace the count of nonzero coefficients with a convex penalty, as the lasso does.</p>
+<p><span class="proof-title"><em>Remark 2</em> (Sparse regression is NP-hard). </span>Best-subset selection looks for the regression with the fewest nonzero coefficients that fits the data to a given tolerance. Its decision version asks: given a matrix <span class="math inline">\(\mathbf{X}\)</span>, a vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>, a tolerance <span class="math inline">\(\epsilon\)</span> and an integer <span class="math inline">\(k\)</span>, is there a vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> with at most <span class="math inline">\(k\)</span> nonzero entries and <span class="math inline">\(\|\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\|_2 \le \epsilon\)</span>? <span class="citation" data-cites="natarajan1995sparse">Natarajan (<a href="#ref-natarajan1995sparse" role="doc-biblioref">1995</a>)</span> showed, by a reduction from an <a href="./reductions.html#def-np-complete">NP-complete</a> problem, that this <a href="./p-and-np.html#def-decision-problem">decision problem</a> is <a href="./reductions.html#def-np-complete">NP-hard</a>. An algorithm that finds a sparsest <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> would decide it, by checking whether that <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> has at most <span class="math inline">\(k\)</span> nonzero entries. If such an algorithm ran in <a href="./p-and-np.html#def-runs-in-time">polynomial time</a>, <a href="#thm-np-complete-in-p" class="quarto-xref">Theorem&nbsp;3</a> would put every problem in NP into P, and since <a href="./p-and-np.html#thm-p-subset-np">P is contained in NP</a>, P would equal NP. This hardness is one reason practical methods use greedy forward selection or replace the count of nonzero coefficients with a convex penalty, as the lasso does.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section id="further-reading" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="further-reading"><mark class="preview-element-added" style="background-color: #cff4fc; color: inherit; padding: 1px 2px; border-radius: 2px;">Further reading</mark></h2>
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+<div id="read-the-authors-book-page" class="watch-anchor">
+<div class="callout callout-style-default callout-reading callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Reading</span>Read
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<ul>
+<li><mark class="preview-element-added" style="background-color: #cff4fc; color: inherit; padding: 1px 2px; border-radius: 2px;">
+<span class="citation" data-cites="arora2009computational">Arora and Barak (<a href="#ref-arora2009computational" role="doc-biblioref">2009, sec. 2.2</a> to 2.4)</span>: reductions and NP-completeness. A free draft is on <a href="https://theory.cs.princeton.edu/complexity/">the authors’ book page</a>.</mark></li>
+</ul>
 </div>
 </div>
 </div>
@@ -2135,10 +2174,14 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
 <span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a>{{&lt; include ccds/_subfiles/_rem-best-subset-hard.qmd &gt;}}</span>
 <span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a><span class="fu">## References {.unnumbered}</span></span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a><span class="fu">## Further reading {.unnumbered}</span></span>
 <span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a>{{&lt; include ccds/_subfiles/_read-reductions.qmd &gt;}}</span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a><span class="fu">## References {.unnumbered}</span></span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">

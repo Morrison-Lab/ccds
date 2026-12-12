@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-12 00:13:48 (PST)
+Last modified: 2026-12-12 00:44:37 (PST)
 
 The cost of an algorithm depends on the size $n$ of its input. Asymptotic notation compares how two costs grow as $n$ grows, ignoring constant factors and small inputs.
 
@@ -26,7 +26,7 @@ The cost of an algorithm depends on the size $n$ of its input. Asymptotic notati
 >
 > - [big-O](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o), written $f(n) = {O\mathopen{}\left(g(n)\right)\mathclose{}}$: $f$ is at most a constant multiple of $g$;
 > - [big-Omega](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-omega), written $f(n) = {\Omega\mathopen{}\left(g(n)\right)\mathclose{}}$: $f$ is at least a positive constant multiple of $g$;
-> - [big-Theta](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-theta), written $f(n) = {\Theta\mathopen{}\left(g(n)\right)\mathclose{}}$: both of these at once;
+> - [big-Theta](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-theta), written $f(n) = {\Theta\mathopen{}\left(g(n)\right)\mathclose{}}$: both the big-O and the big-Omega bound at once;
 > - [little-o](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-little-o), written $f(n) = o(g(n))$: $f$ is at most any fixed fraction of $g$. Then we say that $g$ dominates $f$.
 >
 > The equals sign in this notation [is one-way](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#rem-big-o-equals-sign). So $n = {O\mathopen{}\left(n^2\right)\mathclose{}}$ is true. But $n^2 = {O\mathopen{}\left(n\right)\mathclose{}}$ is false.
@@ -109,12 +109,20 @@ Figure 1: Five common growth rates for input sizes $n$ from 1 to 20. The vertic
 
 > **NOTE:**
 >
-> **Example 2 (Counting the operations in an inner product)** The inner product of two vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\in \mathbb{R}^D$ is
+> **Example 2 (Counting the operations in an inner product)** For two vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\in \mathbb{R}^D$, the inner product is
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^\top \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}= x_1 z_1 + x_2 z_2 + \cdots + x_D z_D.$$
 >
 > Computing it takes $D$ multiplications, one for each product $x_d z_d$, and $D - 1$ additions to sum the $D$ products: $2D - 1$ arithmetic operations in all. Since $2D - 1 \le 2D$ for every $D \ge 1$, the cost is ${O\mathopen{}\left(D\right)\mathclose{}}$, with $D$ in the role of $n$, $c = 2$ and $N = 1$ in the definition of [big-O](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-o). Since $2D - 1 \ge D$ for every $D \ge 1$, it is also ${\Omega\mathopen{}\left(D\right)\mathclose{}}$ ([big-Omega](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-omega)), so it is ${\Theta\mathopen{}\left(D\right)\mathclose{}}$ ([big-Theta](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-theta)). When a machine learning text says an inner product “costs ${O\mathopen{}\left(D\right)\mathclose{}}$”, it means this count of operations, up to a constant factor.
 
+## Further reading
+
+> **NOTE:**
+>
+> - Cormen et al. ([2009, chap. 3](#ref-cormen2009introduction)): asymptotic notation and the growth of common functions.
+
 ## References
+
+Cormen, Thomas H., Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein. 2009. *Introduction to Algorithms*. 3rd ed. MIT Press.
 
 Back to top

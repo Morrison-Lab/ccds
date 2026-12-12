@@ -372,14 +372,14 @@
    "external": false
   },
   {
-   "id": "pds/expectation#def-entropy",
+   "id": "pds/entropy#def-entropy",
    "site": "pds",
-   "page": "expectation",
+   "page": "entropy",
    "div": "def-entropy",
    "kind": "def",
    "title": "entropy",
    "external": true,
-   "url": "https://morrison-lab.github.io/pds/expectation.html#def-entropy"
+   "url": "https://morrison-lab.github.io/pds/entropy.html#def-entropy"
   }
  ],
  "edges": [
@@ -468,12 +468,16 @@
    "ccds/kolmogorov-complexity#def-kolmogorov-complexity"
   ],
   [
+   "ccds/kolmogorov-complexity#def-conditional-kolmogorov-complexity",
+   "ccds/models-of-computation#def-turing-machine"
+  ],
+  [
    "ccds/kolmogorov-complexity#def-kolmogorov-complexity",
    "ccds/models-of-computation#def-turing-machine"
   ],
   [
    "ccds/kolmogorov-complexity#thm-kolmogorov-entropy",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ccds/kolmogorov-complexity#thm-kolmogorov-invariance",
@@ -532,12 +536,36 @@
    "ccds/p-and-np#def-decision-problem"
   ],
   [
+   "ccds/p-and-np#def-class-np",
+   "ccds/p-and-np#def-runs-in-time"
+  ],
+  [
+   "ccds/p-and-np#def-class-p",
+   "ccds/models-of-computation#def-tm-computes"
+  ],
+  [
    "ccds/p-and-np#def-class-p",
    "ccds/p-and-np#def-decision-problem"
   ],
   [
    "ccds/p-and-np#def-class-p",
    "ccds/p-and-np#def-runs-in-time"
+  ],
+  [
+   "ccds/p-and-np#def-decision-problem",
+   "ccds/models-of-computation#def-turing-machine"
+  ],
+  [
+   "ccds/p-and-np#def-indset",
+   "ccds/p-and-np#def-decision-problem"
+  ],
+  [
+   "ccds/p-and-np#def-path",
+   "ccds/p-and-np#def-decision-problem"
+  ],
+  [
+   "ccds/p-and-np#def-runs-in-time",
+   "ccds/models-of-computation#def-turing-machine"
   ],
   [
    "ccds/p-and-np#thm-p-subset-np",
@@ -548,8 +576,20 @@
    "ccds/p-and-np#def-class-p"
   ],
   [
+   "ccds/p-and-np#thm-p-subset-np",
+   "ccds/p-and-np#def-decision-problem"
+  ],
+  [
+   "ccds/reductions#def-clique",
+   "ccds/p-and-np#def-decision-problem"
+  ],
+  [
    "ccds/reductions#def-np-complete",
    "ccds/p-and-np#def-class-np"
+  ],
+  [
+   "ccds/reductions#def-np-complete",
+   "ccds/p-and-np#def-decision-problem"
   ],
   [
    "ccds/reductions#def-np-complete",
@@ -562,6 +602,14 @@
   [
    "ccds/reductions#def-reduction",
    "ccds/p-and-np#def-runs-in-time"
+  ],
+  [
+   "ccds/reductions#def-sat",
+   "ccds/p-and-np#def-decision-problem"
+  ],
+  [
+   "ccds/reductions#def-vertex-cover",
+   "ccds/p-and-np#def-decision-problem"
   ],
   [
    "ccds/reductions#thm-cook-levin",
