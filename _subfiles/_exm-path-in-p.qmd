@@ -12,4 +12,89 @@ The input has length at least $m^2$,
 so this running time is $\asymub{n}$ in the input length $n$,
 and PATH is in P (@def-class-p).
 
+The code below runs this search on a graph of 7 vertices
+from $s = 1$ to $t = 6$,
+and @fig-path-bfs shows the round in which it reaches each vertex.
+
+```{r}
+#| label: fig-path-bfs
+#| code-fold: false
+#| fig-cap: >-
+#|   Breadth-first search from $s = 1$ on a graph of 7 vertices.
+#|   Each vertex shows the round in which the search reaches it.
+#|   The search reaches $t = 6$ in round 3, so it answers yes.
+#|   It never reaches vertex 7.
+#| fig-alt: >-
+#|   A graph of 7 numbered vertices.
+#|   Vertex 1 is joined to 2 and 3, vertex 4 to 2 and 3, vertex 5 to 3 and 4,
+#|   and vertex 6 to 5; vertex 7 has no edges.
+#|   The vertices are shaded by the round in which the search reaches them:
+#|   1 in round 0, 2 and 3 in round 1, 4 and 5 in round 2, 6 in round 3,
+#|   and vertex 7 is not reached.
+#| fig-height: 3.5
+
+m <- 7
+edge_list <- rbind(
+  c(1, 2), c(1, 3), c(2, 4), c(3, 4), c(3, 5), c(4, 5), c(5, 6)
+)
+adjacency <- matrix(FALSE, m, m)
+adjacency[edge_list] <- TRUE
+adjacency[edge_list[, 2:1]] <- TRUE
+
+bfs_rounds <- function(adjacency, s) {
+  round <- rep(NA_integer_, nrow(adjacency))
+  round[s] <- 0L
+  queue <- s
+  while (length(queue) > 0) {
+    v <- queue[1]
+    queue <- queue[-1]
+    new <- which(adjacency[v, ] & is.na(round))
+    round[new] <- round[v] + 1L
+    queue <- c(queue, new)
+  }
+  round
+}
+
+rounds <- bfs_rounds(adjacency, s = 1)
+rounds
+
+vertices <- tibble::tibble(
+  vertex = seq_len(m),
+  x = c(0, 1, 1, 2, 2, 3, 3),
+  y = c(0, 0.6, -0.6, 0.6, -0.6, -0.6, 0.6),
+  round = factor(dplyr::coalesce(as.character(rounds), "not reached"))
+)
+edges <- tibble::tibble(from = edge_list[, 1], to = edge_list[, 2]) |>
+  dplyr::mutate(
+    x = vertices$x[from], y = vertices$y[from],
+    xend = vertices$x[to], yend = vertices$y[to]
+  )
+
+ggplot2::ggplot() +
+  ggplot2::geom_segment(
+    data = edges,
+    ggplot2::aes(x = x, y = y, xend = xend, yend = yend)
+  ) +
+  ggplot2::geom_point(
+    data = vertices,
+    ggplot2::aes(x = x, y = y, fill = round),
+    shape = 21, size = 10, stroke = 1
+  ) +
+  ggplot2::geom_text(
+    data = vertices,
+    ggplot2::aes(x = x, y = y, label = vertex)
+  ) +
+  ggplot2::scale_fill_manual(
+    values = c(
+      `0` = "#4292c6", `1` = "#6baed6", `2` = "#9ecae1",
+      `3` = "#c6dbef", `not reached` = "white"
+    ),
+    name = "round"
+  ) +
+  ggplot2::scale_x_continuous(expand = ggplot2::expansion(add = 0.25)) +
+  ggplot2::scale_y_continuous(expand = ggplot2::expansion(add = 0.25)) +
+  ggplot2::coord_equal() +
+  ggplot2::theme_void()
+```
+
 :::
