@@ -1,0 +1,9 @@
+::: {#sol-pair-encoding}
+
+Writing each digit of $01$ twice gives $0011$,
+then comes $01$,
+then $11$:
+
+$$\angb{01, 11} = 00110111.$$
+
+:::

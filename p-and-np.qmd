@@ -72,6 +72,16 @@ measuring speed with [asymptotic notation](asymptotic-notation.qmd).
 
 {{< include ccds/_subfiles/_rem-p-vs-np.qmd >}}
 
+## Exercises {#sec-p-and-np-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-composite-in-np div. -->
+
+{{< include ccds/_subfiles/_exr-composite-in-np.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ccds/_subfiles/_sol-composite-in-np.qmd >}}
+
 ## Further reading {.unnumbered}
 
 {{< include ccds/_subfiles/_read-p-and-np.qmd >}}

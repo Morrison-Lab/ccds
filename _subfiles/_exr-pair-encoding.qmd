@@ -1,0 +1,6 @@
+::: {#exr-pair-encoding}
+#### Encoding a pair
+
+Write out the [pair encoding](#def-pair-encoding) $\angb{01, 11}$.
+
+:::

@@ -1,0 +1,12 @@
+::: {#sol-palindrome-steps}
+
+For the input $0100$, $n = 4$.
+The copy phase takes $n + 1 = 5$ steps and the rewind phase $n + 2 = 6$
+([palindromes in linear time](#exm-palindromes-linear-time)).
+The compare phase reads the input from the left and the copy from the right.
+Its first step reads $0$ from both and moves on,
+and its second step reads $1$ from the input and $0$ from the copy,
+so the machine writes $0$ and [halts](#def-turing-machine).
+The machine takes $5 + 6 + 2 = 13$ steps, and $0100$ is not a palindrome.
+
+:::

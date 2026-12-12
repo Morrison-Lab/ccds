@@ -36,6 +36,16 @@ ignoring constant factors and small inputs.
 
 {{< include ccds/_subfiles/_exm-inner-product-cost.qmd >}}
 
+## Exercises {#sec-asymptotic-notation-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-horner-cost div. -->
+
+{{< include ccds/_subfiles/_exr-horner-cost.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ccds/_subfiles/_sol-horner-cost.qmd >}}
+
 ## Further reading {.unnumbered}
 
 {{< include ccds/_subfiles/_read-asymptotic-notation.qmd >}}

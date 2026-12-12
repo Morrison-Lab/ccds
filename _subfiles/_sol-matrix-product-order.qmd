@@ -1,0 +1,26 @@
+::: {#sol-matrix-product-order}
+
+By @exm-matrix-vector-cost with $D = n$,
+each product of $\matr{A}$ with a vector takes $n (2n - 1)$ operations.
+Computing $\matr{A} \paren{\matr{A} \vx}$ takes two such products,
+so $2n (2n - 1) = 4n^2 - 2n$ operations.
+For every $n \ge 1$,
+
+$$2n^2 \le 4n^2 - 2n \le 4n^2,$$
+
+so this order costs $\asymtb{n^2}$.
+
+By @exm-matrix-product-cost with $m = D = n$,
+the product $\matr{A} \matr{A}$ takes $n^2 (2n - 1)$ operations,
+and multiplying the result by $\vx$ takes $n (2n - 1)$ more,
+so $\paren{n^2 + n} (2n - 1)$ in all.
+For every $n \ge 1$,
+$n^2 + n \le 2n^2$ and $2n - 1 \le 2n$ give the upper bound,
+and $n^2 + n \ge n^2$ and $2n - 1 \ge n$ give the lower bound:
+
+$$n^3 \le \paren{n^2 + n} (2n - 1) \le 4n^3,$$
+
+and this order costs $\asymtb{n^3}$.
+Multiplying the vector first takes fewer operations, by a factor of order $n$.
+
+:::

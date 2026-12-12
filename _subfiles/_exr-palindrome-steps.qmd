@@ -1,0 +1,8 @@
+::: {#exr-palindrome-steps}
+#### Running the palindrome machine
+
+Evaluate by hand how many steps the machine of
+[the palindrome example](#exm-palindrome-machine)
+takes on the input $0100$.
+
+:::

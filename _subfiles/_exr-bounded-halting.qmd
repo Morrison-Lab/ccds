@@ -1,0 +1,10 @@
+::: {#exr-bounded-halting}
+#### Halting within a time limit
+
+Let BH be the [decision problem](p-and-np.qmd#def-decision-problem)
+whose yes inputs are the strings $w$ such that
+the machine $M_w$ that $w$ [describes](models-of-computation.qmd#def-tm-description)
+[halts](models-of-computation.qmd#def-turing-machine) on the input $0$ within $100$ steps.
+Show that BH is [decidable](#def-decidable).
+
+:::

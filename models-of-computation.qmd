@@ -99,6 +99,24 @@ The $\asymub{\cdot}$ notation used here is
 
 {{< include ccds/_subfiles/_rem-universal-tm.qmd >}}
 
+## Exercises {#sec-models-of-computation-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-palindrome-steps div. -->
+
+{{< include ccds/_subfiles/_exr-palindrome-steps.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ccds/_subfiles/_sol-palindrome-steps.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ccds/_subfiles/_exr-pair-encoding.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ccds/_subfiles/_sol-pair-encoding.qmd >}}
+
 ## Further reading {.unnumbered}
 
 {{< include ccds/_subfiles/_read-models-of-computation.qmd >}}

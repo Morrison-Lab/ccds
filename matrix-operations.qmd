@@ -42,6 +42,16 @@ so that a claim such as "fitting costs $\asymub{nD^2}$" has a derivation to poin
 
 {{< include ccds/_subfiles/_exm-least-squares-cost.qmd >}}
 
+## Exercises {#sec-matrix-operations-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-matrix-product-order div. -->
+
+{{< include ccds/_subfiles/_exr-matrix-product-order.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ccds/_subfiles/_sol-matrix-product-order.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}
