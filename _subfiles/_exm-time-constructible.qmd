@@ -12,4 +12,60 @@ Time-constructibility rules out functions such as $\ceil{\log_2 (n + 1)}$,
 which is smaller than $n$ once $n \ge 3$,
 so a machine cannot even read its whole input in that many steps.
 
+@fig-time-constructible plots the four examples and $\ceil{\log_2 (n + 1)}$.
+From $n = 3$ on, the last lies below $n$,
+the number of steps needed to read the input.
+
+```{r}
+#| label: fig-time-constructible
+#| fig-cap: >-
+#|   The four time-constructible functions of this example
+#|   and $\ceil{\log_2 (n + 1)}$ (dashed), which is not,
+#|   for $n$ from 1 to 12, on a logarithmic vertical axis.
+#| fig-alt: >-
+#|   Line plot of five functions of n from 1 to 12
+#|   on a logarithmic vertical axis.
+#|   2 to the n rises fastest, then n squared, then n times the ceiling of
+#|   log base 2 of n plus 1, then n.
+#|   A dashed step curve for the ceiling of log base 2 of n plus 1
+#|   lies below the line for n from n equal to 3 on,
+#|   and equals it at n equal to 1 and 2.
+
+bits <- function(n) ceiling(log2(n + 1))
+functions <- tibble::tibble(size = 1:12) |>
+  dplyr::mutate(
+    `ceiling(log2(n + 1))` = bits(size),
+    n = size,
+    `n ceiling(log2(n + 1))` = size * bits(size),
+    `n^2` = size^2,
+    `2^n` = 2^size
+  ) |>
+  tidyr::pivot_longer(-size, names_to = "function", values_to = "value") |>
+  dplyr::mutate(
+    `function` = factor(`function`, levels = c(
+      "ceiling(log2(n + 1))", "n", "n ceiling(log2(n + 1))", "n^2", "2^n"
+    )),
+    constructible = `function` != "ceiling(log2(n + 1))"
+  )
+
+ggplot2::ggplot(
+  functions,
+  ggplot2::aes(
+    x = size, y = value, color = `function`, linetype = constructible
+  )
+) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::scale_y_log10(labels = scales::label_comma()) +
+  ggplot2::scale_x_continuous(breaks = 1:12) +
+  ggplot2::scale_linetype_manual(
+    values = c(`TRUE` = "solid", `FALSE` = "dashed"),
+    labels = c(`TRUE` = "yes", `FALSE` = "no")
+  ) +
+  ggplot2::labs(
+    x = "input length n", y = "value (log scale)",
+    color = NULL, linetype = "time-constructible"
+  ) +
+  ggplot2::theme_minimal()
+```
+
 :::

@@ -35,4 +35,6 @@ Each phase is a few states of the machine,
 and each state of a phase checks which symbols the heads read
 to decide whether to stay in the phase or move to the next.
 
+<!-- no-figure: the machine is described in words; the next example plots its step counts -->
+
 :::
