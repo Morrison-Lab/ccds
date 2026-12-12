@@ -2,7 +2,7 @@
 #### Time complexity class
 
 Let $T$ be a function from the nonnegative integers to the nonnegative real numbers.
-The class $\text{DTIME}(T(n))$ is the set of
+The class $\dtimeclassf{T(n)}$ is the set of
 [decision problems](p-and-np.qmd#def-decision-problem) $L$
 such that some [Turing machine](models-of-computation.qmd#def-turing-machine)
 [decides](models-of-computation.qmd#def-tm-computes) $L$

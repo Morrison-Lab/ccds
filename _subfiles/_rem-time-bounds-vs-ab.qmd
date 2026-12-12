@@ -11,7 +11,7 @@ The $\asymub{\cdot}$ version allows for those few extra steps,
 and the [time complexity class](computability.qmd#def-dtime) uses $\asymub{\cdot}$ for the same reason.
 Read literally, a bound of $c \, T(n)$ steps for every $n$,
 as @arora2009computational [section 1.6] write it,
-would leave the class $\text{DTIME}(n)$ empty,
+would leave the class $\dtimeclassf{n}$ empty,
 because of the empty input alone.
 The two versions agree whenever $T(n) > 0$ for every $n$.
 

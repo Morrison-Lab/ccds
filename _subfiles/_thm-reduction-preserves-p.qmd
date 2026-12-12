@@ -42,6 +42,6 @@ a (n + 1)^{c} + b \paren{|f(x)| + 1}^{d}
 \end{aligned}
 $$
 
-steps, which is $O(n^{\max(c, cd)})$, a polynomial bound.
+steps, which is $\asymub{n^{\max(c, cd)}}$, a polynomial bound.
 
 :::
