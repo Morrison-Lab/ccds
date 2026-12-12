@@ -18,8 +18,14 @@ $$
 
 ```{r}
 #| label: fig-quadratic-big-o
-#| fig-cap: "The quadratic $f(n) = 3n^2 + 5n$ between $3n^2$ and $4n^2$. The dashed line marks $N = 5$, from which $f(n) \\le 4n^2$ holds."
-#| fig-alt: "Line plot for n from 0 to 15 of 3 n squared, 3 n squared plus 5 n, and 4 n squared. The middle curve lies below 4 n squared from n equal to 5 on, where a dashed vertical line is drawn."
+#| fig-cap: >-
+#|   The quadratic $f(n) = 3n^2 + 5n$ between $3n^2$ and $4n^2$.
+#|   The dashed line marks $N = 5$, from which $f(n) \le 4n^2$ holds.
+#| fig-alt: >-
+#|   Line plot for n from 0 to 15 of 3 n squared, 3 n squared plus 5 n, and 4 n
+#|   squared.
+#|   The middle curve lies below 4 n squared from n equal to 5 on, where a
+#|   dashed vertical line is drawn.
 
 quadratic <- tibble::tibble(n = 0:15) |>
   dplyr::mutate(
