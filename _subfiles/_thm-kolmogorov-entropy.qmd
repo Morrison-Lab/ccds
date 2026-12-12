@@ -18,7 +18,7 @@ $$
 $$
 
 So $\frac{1}{n} \E{\ckolmf{X^n}{n}} \to \entropyf{X}$ as $n \to \infty$.
-This is Theorem 14.3.1 of @cover2006elements.
+This result is Theorem 14.3.1 of @cover2006elements.
 
 :::
 
@@ -27,7 +27,7 @@ For the lower bound, send each outcome $x^n$ of $X^n$
 to a shortest program that outputs it given $n$.
 Different outcomes get different programs, because a program determines its output,
 and no halting program is a prefix of another,
-so this is a prefix code for $X^n$, which makes it
+so this assignment is a prefix code for $X^n$, which makes it
 [uniquely decodable](https://morrison-lab.github.io/itds/source-coding.html#def-uniquely-decodable).
 Its [expected length](https://morrison-lab.github.io/itds/source-coding.html#def-expected-length)
 is $\E{\ckolmf{X^n}{n}}$.

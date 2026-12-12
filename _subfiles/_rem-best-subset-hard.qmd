@@ -15,7 +15,7 @@ If such an algorithm ran in polynomial time,
 @thm-np-complete-in-p would put every problem in NP into P,
 and since [P is contained in NP](p-and-np.qmd#thm-p-subset-np),
 P would equal NP.
-That is one reason practical methods use greedy forward selection
+This hardness is one reason practical methods use greedy forward selection
 or replace the count of nonzero coefficients with a convex penalty, as the lasso does.
 
 :::
