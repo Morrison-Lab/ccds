@@ -3,7 +3,7 @@
 
 Let the universal computer $U$ of @def-kolmogorov-complexity
 also receive an integer $n$ as an input,
-so that it outputs $U(p, n)$ if it halts on program $p$.
+so that it outputs $U(p, n)$ if it [halts](models-of-computation.qmd#def-turing-machine) on program $p$.
 Assume that, for each fixed $n$,
 no program on which $U$ halts is a proper prefix of another.
 The **conditional Kolmogorov complexity** of a binary string $x$ given $n$ is

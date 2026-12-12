@@ -1,7 +1,7 @@
 :::{#def-np-complete}
 #### NP-hard and NP-complete
 
-A decision problem $L'$ is **NP-hard**
+A [decision problem](p-and-np.qmd#def-decision-problem) $L'$ is **NP-hard**
 if $L \le_p L'$ (@def-reduction)
 for every decision problem $L$ in [NP](p-and-np.qmd#def-class-np).
 It is **NP-complete** if it is NP-hard and also in NP

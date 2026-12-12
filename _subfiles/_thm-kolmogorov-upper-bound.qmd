@@ -19,11 +19,11 @@ and its fixed part has some length $c_1$.
 So $\ckolmf{x}{n} \le n + c_1$.
 
 For the second bound, the program must also describe $n$
-in a way that shows where the description ends.
+in a way that shows where the description ends. <!-- check-term-links: allow: a description of a number or string, not of a Turing machine -->
 Write $n$ in binary, which takes $\floor{\log_2 n} + 1$ digits,
 repeat each digit twice, and end with the pair $01$.
 This takes $2 \floor{\log_2 n} + 4 \le 2 \log_2 n + 4$ digits.
-A program that reads this description of $n$ and then prints the next $n$ digits
+A program that reads this description of $n$ and then prints the next $n$ digits <!-- check-term-links: allow: a description of a number or string, not of a Turing machine -->
 has length at most $n + 2 \log_2 n + 4 + c_2$
 for a constant $c_2$.
 Take $c = \max(c_1, c_2 + 4)$.

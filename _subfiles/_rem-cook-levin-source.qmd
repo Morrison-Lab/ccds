@@ -3,10 +3,10 @@
 
 Stephen Cook and Leonid Levin proved @thm-cook-levin independently in the early 1970s;
 @arora2009computational [section 2.3] give a proof.
-Once one problem is known to be NP-complete,
+Once one problem is known to be [NP-complete](reductions.qmd#def-np-complete),
 @thm-np-complete-by-reduction gives others,
 one reduction at a time.
 @arora2009computational [section 2.4] prove @thm-indset-np-complete this way,
-reducing a version of SAT to INDSET.
+reducing a version of [SAT](reductions.qmd#def-sat) to [INDSET](p-and-np.qmd#def-indset).
 
 :::

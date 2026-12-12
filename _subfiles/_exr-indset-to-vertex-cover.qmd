@@ -5,7 +5,7 @@
    if and only if the set $\bar S$ of the vertices not in $S$
    is a [vertex cover](#def-vertex-cover).
 
-2. Use part 1 to give a polynomial-time reduction (@def-reduction)
-   from INDSET to VERTEX-COVER.
+2. Use part 1 to give a [polynomial-time reduction](reductions.qmd#def-reduction)
+   from [INDSET](p-and-np.qmd#def-indset) to VERTEX-COVER.
 
 :::

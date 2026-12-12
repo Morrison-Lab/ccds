@@ -3,7 +3,7 @@
 1. $S$ fails to be independent
    exactly when some edge has both its ends in $S$,
    which is exactly when some edge has no end in $\bar S$,
-   that is, when $\bar S$ fails to be a vertex cover.
+   that is, when $\bar S$ fails to be a [vertex cover](reductions.qmd#def-vertex-cover).
 
 2. Map $(G, k)$ to $(G, m - k)$ when $k \le m$,
    and to a fixed no-instance, such as a single edge with $k = 0$, when $k > m$.
@@ -14,6 +14,6 @@
    and any $k$ of them still form an independent set.
    So $(G, k) \in \text{INDSET}$ if and only if
    $(G, m - k) \in \text{VERTEX-COVER}$.
-   The map copies $G$ and computes $m - k$, which takes polynomial time.
+   The map copies $G$ and computes $m - k$, which takes [polynomial time](p-and-np.qmd#def-runs-in-time).
 
 :::

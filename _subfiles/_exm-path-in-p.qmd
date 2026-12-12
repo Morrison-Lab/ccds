@@ -1,7 +1,7 @@
 :::{#exm-path-in-p}
 #### Reachability is in P
 
-Breadth-first search decides [PATH](#def-path).
+Breadth-first search [decides](models-of-computation.qmd#def-tm-computes) [PATH](#def-path).
 It starts at $s$,
 and, for each vertex it reaches, scans that vertex's row of the matrix
 for neighbors not yet reached.
@@ -9,7 +9,7 @@ It handles each vertex at most once and scans each row in $\asymub{m}$ steps,
 so it takes $\asymub{m^2}$ steps in all,
 and it answers yes exactly when it reaches $t$.
 The input has length at least $m^2$,
-so this running time is $\asymub{n}$ in the input length $n$,
+so this [running time](p-and-np.qmd#def-running-time) is $\asymub{n}$ in the input length $n$,
 and PATH is in P (@def-class-p).
 
 :::
