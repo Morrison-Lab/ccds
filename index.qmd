@@ -72,3 +72,8 @@ through a `ccds` symlink that points at the repository root.
 Quarto resolves `@id` cross-references only within one rendered page,
 so a host site that links to a result here
 uses an explicit link to the page and anchor.
+
+## References {.unnumbered}
+
+::: {#refs}
+:::
