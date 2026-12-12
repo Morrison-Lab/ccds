@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-12 00:50:56 (PST)
+Last modified: 2026-12-12 01:06:54 (PST)
 
 ## Welcome
 
@@ -13,6 +13,7 @@ Computational complexity asks how much time, memory or randomness a problem need
 These notes collect the computational complexity that data science courses use. They are new. The pages written so far are:
 
 - [Asymptotic notation](asymptotic-notation.llms.md): links to the definitions of [big-O](asymptotic-notation.llms.md#def-big-o), [big-Omega](asymptotic-notation.llms.md#def-big-omega) and [big-Theta](asymptotic-notation.llms.md#def-big-theta), and what it means for a computation to cost $O(D)$
+- [The cost of matrix operations](matrix-operations.llms.md): operation counts for matrix products, solving a linear system, and least squares by the [normal equations](matrix-operations.llms.md#eq-normal-equations)
 - [Models of computation](models-of-computation.llms.md): [Turing machines](models-of-computation.llms.md#def-turing-machine), why the details of the model hardly matter, and the universal machine that runs every other machine
 - [Computability](computability.llms.md): problems that no algorithm [decides](models-of-computation.llms.md#def-tm-computes), such as the [halting problem](computability.llms.md#def-halting-problem), and the theorem that more time decides more problems
 - [P and NP](p-and-np.llms.md): [decision problems](p-and-np.llms.md#def-decision-problem), polynomial [running time](p-and-np.llms.md#def-running-time), and the classes P and NP

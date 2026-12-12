@@ -138,6 +138,15 @@
    "external": false
   },
   {
+   "id": "ccds/matrix-operations#thm-linear-system-cost",
+   "site": "ccds",
+   "page": "matrix-operations",
+   "div": "thm-linear-system-cost",
+   "kind": "thm",
+   "title": "Solving a linear system takes cubic time",
+   "external": false
+  },
+  {
    "id": "ccds/models-of-computation#def-pair-encoding",
    "site": "ccds",
    "page": "models-of-computation",
@@ -372,6 +381,26 @@
    "external": false
   },
   {
+   "id": "lads/linear-algebra-least-squares#def-lu",
+   "site": "lads",
+   "page": "linear-algebra-least-squares",
+   "div": "def-lu",
+   "kind": "def",
+   "title": "lu",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-lu"
+  },
+  {
+   "id": "lads/linear-algebra-special-matrices#def-invertible-matrix",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "def-invertible-matrix",
+   "kind": "def",
+   "title": "invertible matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix"
+  },
+  {
    "id": "pds/entropy#def-entropy",
    "site": "pds",
    "page": "entropy",
@@ -486,6 +515,14 @@
   [
    "ccds/kolmogorov-complexity#thm-kolmogorov-invariance",
    "ccds/kolmogorov-complexity#def-kolmogorov-complexity"
+  ],
+  [
+   "ccds/matrix-operations#thm-linear-system-cost",
+   "lads/linear-algebra-least-squares#def-lu"
+  ],
+  [
+   "ccds/matrix-operations#thm-linear-system-cost",
+   "lads/linear-algebra-special-matrices#def-invertible-matrix"
   ],
   [
    "ccds/models-of-computation#def-time-constructible",
