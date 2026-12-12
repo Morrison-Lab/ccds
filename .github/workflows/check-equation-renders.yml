@@ -1,0 +1,30 @@
+# Fourth leg of the PR-preview family, delegated to the reusable workflow in
+# Morrison-Lab/gha. Triggered when the build workflow finishes, it downloads the
+# build artifact and crawls it with a headless browser to catch equations
+# MathJax can't render -- invisible in the Quarto/pandoc build log, since
+# MathJax only typesets client-side (see Morrison-Lab/rme#972).
+#
+# NOTE: the `workflows:` value below MUST match the `name:` of the build
+# workflow (preview.yml). `workflow_run` triggers only fire when this file
+# lives on the default branch, so it first runs after this file merges.
+#
+# `workflow_run` is deliberate: the preview family builds in the PR context
+# with `contents: read` and no secrets, and this check runs from the base
+# repository on `workflow_run`, rather than merging the two halves into one
+# `pull_request_target` job.
+name: Quarto Check Equation Renders
+
+on:  # zizmor: ignore[dangerous-triggers] -- build and check are split on purpose; see header
+  workflow_run:
+    workflows: ["Quarto Preview Build"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    permissions:
+      contents: read
+      actions: read  # needed to download the build artifact
+    uses: Morrison-Lab/gha/.github/workflows/check-equation-renders.yml@v3

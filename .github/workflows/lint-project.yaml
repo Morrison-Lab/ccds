@@ -16,6 +16,8 @@ jobs:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       # `ccds` is a self-referential symlink (`ccds -> .`, see CLAUDE.md) that
       # lets include paths written as `ccds/...` resolve when this repo
