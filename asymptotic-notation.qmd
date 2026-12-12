@@ -36,6 +36,10 @@ ignoring constant factors and small inputs.
 
 {{< include ccds/_subfiles/_exm-inner-product-cost.qmd >}}
 
+## Further reading {.unnumbered}
+
+{{< include ccds/_subfiles/_read-asymptotic-notation.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}

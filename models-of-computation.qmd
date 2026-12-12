@@ -99,6 +99,10 @@ The $\asymub{\cdot}$ notation used here is
 
 {{< include ccds/_subfiles/_rem-universal-tm.qmd >}}
 
+## Further reading {.unnumbered}
+
+{{< include ccds/_subfiles/_read-models-of-computation.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}

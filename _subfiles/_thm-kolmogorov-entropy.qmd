@@ -5,7 +5,7 @@ Let $X_1, X_2, \ldots$ be independent copies of a random variable $X$
 that takes values in a finite set $\srcalph$,
 each value written as a different binary string of one fixed length,
 and let $\entropyf{X}$ be the
-[entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy)
+[entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy)
 of $X$ with base-2 logarithms.
 Write $X^n = (X_1, \ldots, X_n)$.
 There is a constant $c$, which depends on $\srcalph$ and $U$ but not on $n$,

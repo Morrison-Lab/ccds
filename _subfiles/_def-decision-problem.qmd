@@ -8,7 +8,7 @@ and write $|x|$ for its length.
 The decision problem is then the set $L \subseteq \{0, 1\}^*$
 of inputs whose answer is yes,
 and an algorithm **decides** $L$ if,
-on every input $x$, it halts and outputs $1$ if $x \in L$ and $0$ if $x \notin L$.
+on every input $x$, it [halts](models-of-computation.qmd#def-turing-machine) and outputs $1$ if $x \in L$ and $0$ if $x \notin L$.
 @arora2009computational [chapter 1] call such a set $L$ a *language*.
 
 :::

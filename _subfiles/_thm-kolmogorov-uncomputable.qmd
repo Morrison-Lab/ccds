@@ -6,7 +6,7 @@ No program takes a binary string $x$ as input and outputs $\kolmf{x}$.
 :::
 
 ::: {.proof}
-Suppose a program $Q$ halts on every binary string $x$ and outputs $\kolmf{x}$.
+Suppose a program $Q$ [halts](models-of-computation.qmd#def-turing-machine) on every binary string $x$ and outputs $\kolmf{x}$.
 For each integer $m \ge 1$, consider the program $P_m$ that does the following:
 list binary strings in order of length,
 and in lexicographic order within each length,
@@ -16,7 +16,7 @@ Such an $x$ exists, because fewer than $2^m$ programs are shorter than $m$,
 so $P_m$ halts, and its output $x$ has $\kolmf{x} \ge m$.
 
 The program $P_m$ consists of a fixed part, of some length $c$,
-and a description of $m$ that shows where it ends,
+and a description of $m$ that shows where it ends, <!-- check-term-links: allow: a description of a number or string, not of a Turing machine -->
 which the proof of @thm-kolmogorov-upper-bound writes in at most $2 \log_2 m + 4$ digits.
 So the output $x$ of $P_m$ also has $\kolmf{x} \le 2 \log_2 m + 4 + c$, and together
 

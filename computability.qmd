@@ -91,6 +91,10 @@ and the universal machine.
 
 {{< include ccds/_subfiles/_rem-time-hierarchy-general.qmd >}}
 
+## Further reading {.unnumbered}
+
+{{< include ccds/_subfiles/_read-computability.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}

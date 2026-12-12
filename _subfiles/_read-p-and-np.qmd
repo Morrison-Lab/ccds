@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @arora2009computational [{sections 1.6 and 2.1}]: the classes P and NP.
+  A free draft is on [the authors' book page](https://theory.cs.princeton.edu/complexity/).
+:::

@@ -174,11 +174,20 @@ custom-callout:
     color: "#4E342E"  # dark cocoa
   remark:
     color: "#AD1457"  # dark magenta
+  # The "Read" box each topic page ends with (ccds#37), written by
+  # tools/reading_list.py; title, icon and color as in mcs and lds.
+  reading:
+    title: "Read"
+    icon-symbol: "fa-book-open"
+    color: "#00695C"  # dark teal
 
 format:
   html:
     filters:
       - sun123zxy/callouty-theorem
+      # Folds and anchors each Read (`.reading`) callout;
+      # must precede custom-callout. A copy of lds's filter, as mcs keeps.
+      - filters/watch-callouts.lua
       - coatless-quarto/custom-callout
     theme:
       light: [cosmo, offwhite.scss]
